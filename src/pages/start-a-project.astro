@@ -4,32 +4,12 @@ import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
 import Accordion from "../components/ui/Accordion.astro";
-import Button from "../components/ui/Button.astro";
-import Media from "../components/Media.astro";
-import { projects } from "../data/projects";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mvzennjv";
 
 const pageTitle = "Start a Project | Ryan Sheridan, Austin Web & Brand Designer";
 const pageDescription =
   "Need a new website, a redesign, or a logo? Tell me about your business and goals. Web design, development, and branding from Austin, TX, with technical SEO built in.";
-
-// Small business work, the closest match to who lands here: mostly sites,
-// with a branding project so a logo request feels welcome too. A one-liner
-// each, since the project descriptions are written for search results.
-const featuredWork = [
-  { slug: "ohio-golf-club", blurb: "Website redesign, a CMS the staff update themselves, and search fixes" },
-  { slug: "rhow-coffee", blurb: "Brand identity for a coffee shop: swan mark, logo suite, and palette" },
-  { slug: "mc-salon-spa-studio", blurb: "Website rebuilt from Wix with an online store for salon products" },
-]
-  .map(({ slug, blurb }) => ({ project: projects.find((p) => p.slug === slug), blurb }))
-  .filter((w): w is { project: NonNullable<typeof w.project>; blurb: string } => Boolean(w.project));
-
-const steps = [
-  { title: "Tell me about it", body: "Five minutes on the form below, or one big brain dump. Skip anything you're unsure of." },
-  { title: "We talk", body: "I'll reply within two business days to set up a quick call about your goals." },
-  { title: "You get a plan", body: "A proposal with scope, timeline, and cost. No obligation." },
-];
 
 const faqs = [
   {
@@ -110,61 +90,18 @@ const structuredData = [
     />
 
     <header class="questions-hero">
-      <div class="hello">
-        <img class="hello-photo" src="/profile-photo.webp" alt="" width="56" height="56" />
-        <div>
-          <p class="hello-name">Ryan Sheridan</p>
-          <p class="hello-status"><span class="status-dot" aria-hidden="true"></span>Taking on new projects</p>
-        </div>
-      </div>
-      <p class="overline" id="hero-overline">Websites, logos &amp; branding</p>
-      <h1>Tell me what you're working on.</h1>
+      <p class="overline">Website design &amp; development</p>
+      <h1>Let's talk about your project.</h1>
       <p class="intro">
-        I'm Ryan, a designer near Austin. I design and build websites and
-        create logos and brand identities, mostly for small businesses. Share
-        a few details about what you need and I'll get back to you within two
-        business days.
+        Tell me about your business and what you need the site to do. It'll
+        help make our first conversation more useful. I take a design-first
+        approach, with technical SEO built in from the start.
       </p>
-      <div class="hero-ctas">
-        <Button href="#start" size="lg" arrow="right">Tell me about your project</Button>
-      </div>
+      <p class="aside hero-aside">
+        Websites are my main focus, but I also take on branding and marketing
+        design. Feel free to use this form for those projects, too.
+      </p>
     </header>
-
-    {featuredWork.length > 0 && (
-      <section class="recent-work" aria-labelledby="work-heading">
-        <div class="section-head">
-          <h2 id="work-heading">Recent work</h2>
-          <a href="/work" class="link-quiet">All work <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        </div>
-        <ul class="work-grid">
-          {featuredWork.map(({ project, blurb }) => (
-            <li class="work-card">
-              <div class="work-thumb"><Media src={project.thumbnail} alt="" /></div>
-              <h3><a href={`/work/${project.slug}`}>{project.title}</a></h3>
-              <p>{blurb}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-
-    <section class="how" aria-labelledby="how-heading">
-      <h2 id="how-heading">How it works</h2>
-      <ol class="steps">
-        {steps.map((step, i) => (
-          <li>
-            <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-            <h3>{step.title}</h3>
-            <p>{step.body}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <div class="form-intro" id="start">
-      <h2>Tell me about your project</h2>
-      <p>A few short steps, about two to five minutes. Only your email is required.</p>
-    </div>
 
     <form
       id="questions-form"
@@ -174,21 +111,15 @@ const structuredData = [
     >
       <input type="hidden" name="_subject" value="New project inquiry" />
 
-      <div class="form-progress" hidden>
-        <p class="progress-label" aria-live="polite">
-          <span class="progress-count"></span>
-          <span class="progress-name"></span>
-        </p>
-        <div class="progress-track" aria-hidden="true"><span class="progress-fill"></span></div>
-      </div>
+      <p class="form-note">Fields marked <span class="required-marker">*</span> are required. Skip anything you're not sure about.</p>
 
-      <section class="form-section" aria-labelledby="step-basics" data-step-name="The basics">
-        <h2 id="step-basics" tabindex="-1">The basics</h2>
+      <section class="form-section" aria-labelledby="step-basics">
+        <h2 id="step-basics"><span class="step">1</span> The basics</h2>
 
         <div class="field-row">
           <div class="field">
-            <label class="field-label" for="contact-name">Your name</label>
-            <input type="text" class="input" id="contact-name" name="Name" autocomplete="name" />
+            <label class="field-label" for="contact-name">Your name <span class="required-marker">*</span></label>
+            <input type="text" class="input" id="contact-name" name="Name" autocomplete="name" required />
           </div>
           <div class="field">
             <label class="field-label" for="reply-email">Email <span class="required-marker">*</span></label>
@@ -197,9 +128,20 @@ const structuredData = [
           </div>
         </div>
 
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="business-name">Business name</label>
+            <input type="text" class="input" id="business-name" name="Business name" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="current-site">Current website or social page</label>
+            <input type="text" class="input" id="current-site" name="Current website" inputmode="url" placeholder="yourbusiness.com" />
+          </div>
+        </div>
+
         <fieldset class="field">
-          <legend class="field-label">What do you need help with?</legend>
-          <div class="choice-group cols-2">
+          <legend class="field-label">What do you need help with? <span class="required-marker">*</span></legend>
+          <div class="choice-group cols-2" aria-describedby="type-error">
             <label class="choice">
               <input type="checkbox" name="Project type" value="New website" data-website />
               New website
@@ -225,16 +167,17 @@ const structuredData = [
               Not sure yet
             </label>
           </div>
+          <p class="field-error" id="type-error"></p>
         </fieldset>
       </section>
 
-      <section class="form-section" aria-labelledby="step-route" data-step-name="How to share">
-        <h2 id="step-route" tabindex="-1">How do you want to share the details?</h2>
+      <section class="form-section" aria-labelledby="step-route">
+        <h2 id="step-route"><span class="step">2</span> How do you want to share the details?</h2>
 
         <fieldset class="field route-picker">
           <legend class="visually-hidden">Choose how to share project details</legend>
           <label class="choice-card">
-            <input type="radio" name="Route" value="Guided questions" required />
+            <input type="radio" name="Route" value="Guided questions" />
             <span class="choice-card-title">Answer a few questions</span>
             <span class="choice-card-desc">About five minutes. Mostly checkboxes, skip anything you're unsure of.</span>
           </label>
@@ -248,22 +191,15 @@ const structuredData = [
 
       <fieldset id="route-dump" class="route-panel" hidden disabled>
         <legend class="visually-hidden">Tell me everything</legend>
-        <section class="form-section" aria-labelledby="step-dump" data-step-name="Your project">
-          <h2 id="step-dump" tabindex="-1">Tell me everything</h2>
+        <section class="form-section">
           <div class="field">
             <label class="field-label" for="brain-dump">Tell me about the project <span class="required-marker">*</span></label>
             <p class="field-note">
-              Paste in an existing brief, use your phone's dictation, or just
-              start typing. Helpful things to touch on: what your business
-              does, who it's for, what you need, examples you like the look
-              of, your timeline, and a rough budget.
+              Paste in a brief, use your phone's dictation, or just tell me
+              what you're thinking. Include whatever details you have. No need
+              to have everything figured out.
             </p>
             <textarea class="input" id="brain-dump" name="Brain dump" rows="14" required></textarea>
-          </div>
-
-          <div class="field">
-            <label class="field-label" for="dump-current-site">Current website or social page, if you have one</label>
-            <input type="text" class="input" id="dump-current-site" name="Current website" inputmode="url" placeholder="yourbusiness.com" />
           </div>
         </section>
       </fieldset>
@@ -271,19 +207,8 @@ const structuredData = [
       <fieldset id="route-guided" class="route-panel" hidden disabled>
         <legend class="visually-hidden">Guided questions</legend>
 
-        <section class="form-section" aria-labelledby="step-business" data-step-name="Your business">
-          <h2 id="step-business" tabindex="-1">Your business</h2>
-
-          <div class="field-row">
-            <div class="field">
-              <label class="field-label" for="business-name">Business name</label>
-              <input type="text" class="input" id="business-name" name="Business name" autocomplete="organization" />
-            </div>
-            <div class="field">
-              <label class="field-label" for="current-site">Current website or social page</label>
-              <input type="text" class="input" id="current-site" name="Current website" inputmode="url" placeholder="yourbusiness.com" />
-            </div>
-          </div>
+        <section class="form-section" aria-labelledby="step-business">
+          <h2 id="step-business"><span class="step">3</span> Your business</h2>
 
           <div class="field">
             <label class="field-label" for="business-description">What do you do, and who is it for?</label>
@@ -296,8 +221,8 @@ const structuredData = [
           </div>
         </section>
 
-        <fieldset id="website-section" class="form-section route-panel" aria-labelledby="step-site" data-step-name="The website">
-          <h2 id="step-site" tabindex="-1">The website</h2>
+        <fieldset id="website-section" class="form-section route-panel" aria-labelledby="step-site">
+          <h2 id="step-site"><span class="step">4</span> The website</h2>
 
           <fieldset class="field">
             <legend class="field-label">What should the site help you do?</legend>
@@ -363,7 +288,7 @@ const structuredData = [
               </label>
             </div>
             <div class="field field-nested">
-              <label class="field-label" for="pages-other">Anything else?</label>
+              <label class="field-label" for="pages-other">Any other pages?</label>
               <input type="text" class="input" id="pages-other" name="Other pages" placeholder="e.g. Pricing, FAQ, Careers" />
             </div>
           </fieldset>
@@ -405,8 +330,8 @@ const structuredData = [
           </fieldset>
         </fieldset>
 
-        <section class="form-section" aria-labelledby="step-look" data-step-name="Look & feel">
-          <h2 id="step-look" tabindex="-1">Look &amp; feel</h2>
+        <section class="form-section" aria-labelledby="step-look">
+          <h2 id="step-look"><span class="step">5</span> Look &amp; feel</h2>
 
           <fieldset class="field">
             <legend class="field-label">Where is your branding at? (logo, colors, fonts)</legend>
@@ -442,8 +367,8 @@ const structuredData = [
           </div>
         </section>
 
-        <section class="form-section" aria-labelledby="step-logistics" data-step-name="Logistics">
-          <h2 id="step-logistics" tabindex="-1">Logistics</h2>
+        <section class="form-section" aria-labelledby="step-logistics">
+          <h2 id="step-logistics"><span class="step">6</span> Logistics</h2>
 
           <fieldset class="field">
             <legend class="field-label">When do you need it?</legend>
@@ -499,25 +424,19 @@ const structuredData = [
           </fieldset>
 
           <div class="field">
-            <label class="field-label" for="anything-else">Anything else?</label>
-            <p class="field-note">Rant, ramble, or paste. I'll follow up with any other questions.</p>
+            <label class="field-label" for="anything-else">Anything else you'd like me to know?</label>
+            <p class="field-note">Anything you haven't covered above is welcome.</p>
             <textarea class="input" id="anything-else" name="Anything else" rows="5"></textarea>
           </div>
         </section>
       </fieldset>
 
-      <div class="form-nav">
-        <button type="button" class="btn btn-secondary nav-back" hidden>
-          <span class="arrow" aria-hidden="true">&larr;</span> Back
-        </button>
-        <button type="button" class="btn btn-primary nav-next">
-          Next <span class="arrow" aria-hidden="true">&rarr;</span>
-        </button>
-        <button type="submit" class="submit-button btn btn-primary" hidden>
+      <div class="submit-wrap" hidden>
+        <button type="submit" class="submit-button btn btn-primary btn-lg">
           Send it over <span class="arrow" aria-hidden="true">&rarr;</span>
         </button>
+        <p class="submit-status" role="status" aria-live="polite"></p>
       </div>
-      <p class="submit-status" role="status" aria-live="polite"></p>
     </form>
 
     <div class="thank-you" hidden tabindex="-1">
@@ -535,9 +454,12 @@ const structuredData = [
 
 <script>
   const form = document.getElementById("questions-form") as HTMLFormElement | null;
+  const status = document.querySelector(".submit-status");
+  const thankYou = document.querySelector<HTMLElement>(".thank-you");
+  const submitWrap = document.querySelector<HTMLElement>(".submit-wrap");
 
-  // Links printed on the business card carry ?ref=card. Greet those visitors
-  // and tag the inquiry so it's clear where the lead came from.
+  // Links printed on the business card carry ?ref=card. Tag the inquiry so
+  // it's clear where the lead came from.
   const params = new URLSearchParams(location.search);
   const ref = (params.get("ref") || params.get("utm_source") || "").trim().slice(0, 60);
   if (ref && form) {
@@ -547,12 +469,6 @@ const structuredData = [
     source.value = ref === "card" ? "Business card" : ref;
     form.prepend(source);
   }
-  if (ref === "card") {
-    const overline = document.getElementById("hero-overline");
-    if (overline) overline.textContent = "Nice to meet you";
-  }
-  const status = document.querySelector(".submit-status");
-  const thankYou = document.querySelector<HTMLElement>(".thank-you");
 
   const emailField = document.getElementById("reply-email") as HTMLInputElement | null;
   const emailError = document.getElementById("email-error");
@@ -566,8 +482,23 @@ const structuredData = [
     if (emailError?.textContent) syncEmailError();
   });
 
+  // At least one project type is required. Checkboxes have no native group
+  // "required", so the first box carries the message for the browser's own
+  // validation, and the inline error appears once the browser flags it.
+  const typeBoxes = [...document.querySelectorAll<HTMLInputElement>('input[name="Project type"]')];
+  const typeError = document.getElementById("type-error");
+  function syncTypeValidity() {
+    const picked = typeBoxes.some((b) => b.checked);
+    typeBoxes[0]?.setCustomValidity(picked ? "" : "Pick at least one, or Not sure yet.");
+    if (picked && typeError) typeError.textContent = "";
+  }
+  typeBoxes[0]?.addEventListener("invalid", () => {
+    if (typeError) typeError.textContent = "Pick at least one, or Not sure yet.";
+  });
+
   // Inactive route panels stay disabled so their fields never reach Formspree
-  // and their required fields never block submission.
+  // and their required fields never block submission. Disabling keeps what
+  // was typed, so switching back brings it all back.
   const panels: Record<string, HTMLFieldSetElement | null> = {
     "Guided questions": document.getElementById("route-guided") as HTMLFieldSetElement | null,
     "Brain dump": document.getElementById("route-dump") as HTMLFieldSetElement | null,
@@ -579,106 +510,35 @@ const structuredData = [
         panel?.toggleAttribute("hidden", !active);
         if (panel) panel.disabled = !active;
       }
-      renderStep();
+      submitWrap?.removeAttribute("hidden");
     });
   });
 
   // The website questions show only when a website is on the table, or
   // nothing is picked yet. Hidden means disabled, so those answers never
-  // reach Formspree.
+  // reach Formspree. The guided steps are renumbered to stay in order.
   const websiteSection = document.getElementById("website-section") as HTMLFieldSetElement | null;
-  const typeBoxes = document.querySelectorAll<HTMLInputElement>('input[name="Project type"]');
   function syncWebsiteSection() {
     if (!websiteSection) return;
-    const checked = [...typeBoxes].filter((b) => b.checked);
+    const checked = typeBoxes.filter((b) => b.checked);
     const show = checked.length === 0 || checked.some((b) => b.hasAttribute("data-website") || b.value === "Not sure yet");
     websiteSection.hidden = !show;
     websiteSection.disabled = !show;
+    let n = 3;
+    document.querySelectorAll<HTMLElement>("#route-guided .form-section").forEach((section) => {
+      if (section.hidden) return;
+      const step = section.querySelector(".step");
+      if (step) step.textContent = String(n++);
+    });
   }
   typeBoxes.forEach((box) =>
     box.addEventListener("change", () => {
+      syncTypeValidity();
       syncWebsiteSection();
-      renderStep();
     }),
   );
-
-  // One section per screen, with a step count and bar, so it's clear how
-  // long the form is. Until a route is picked, the count assumes the guided
-  // questions, the longer of the two.
-  const progress = form?.querySelector<HTMLElement>(".form-progress");
-  const progressCount = form?.querySelector(".progress-count");
-  const progressName = form?.querySelector(".progress-name");
-  const progressFill = form?.querySelector<HTMLElement>(".progress-fill");
-  const backButton = form?.querySelector<HTMLButtonElement>(".nav-back");
-  const nextButton = form?.querySelector<HTMLButtonElement>(".nav-next");
-  const sendButton = form?.querySelector<HTMLButtonElement>(".submit-button");
-  const allSteps = [...(form?.querySelectorAll<HTMLElement>(".form-section") ?? [])];
-  let current = 0;
-
-  function stepList(): HTMLElement[] {
-    const route = form?.querySelector<HTMLInputElement>('input[name="Route"]:checked')?.value ?? "Guided questions";
-    const panel = panels[route];
-    return allSteps.filter((step) => {
-      if (step.hidden) return false;
-      const routePanel = step.closest<HTMLElement>(".route-panel:not(.form-section)");
-      return !routePanel || routePanel === panel;
-    });
-  }
-
-  function renderStep(focus = false) {
-    if (!form) return;
-    const list = stepList();
-    current = Math.min(current, list.length - 1);
-    const step = list[current];
-    allSteps.forEach((s) => s.classList.toggle("is-current", s === step));
-    // Show the active route's panel while one of its steps is on screen.
-    for (const panel of Object.values(panels)) {
-      if (panel && !panel.disabled) panel.hidden = !panel.contains(step);
-    }
-    const last = current === list.length - 1;
-    if (progressCount) progressCount.textContent = `Step ${current + 1} of ${list.length}`;
-    if (progressName) progressName.textContent = step?.dataset.stepName ?? "";
-    if (progressFill) progressFill.style.width = `${((current + 1) / list.length) * 100}%`;
-    if (backButton) backButton.hidden = current === 0;
-    if (nextButton) nextButton.hidden = last;
-    if (sendButton) sendButton.hidden = !last;
-    if (focus) {
-      step?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
-      const top = form.getBoundingClientRect().top;
-      if (top < 0 || top > window.innerHeight * 0.4) form.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-
-  function stepIsValid(): boolean {
-    const step = stepList()[current];
-    const fields = step?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea") ?? [];
-    for (const field of fields) {
-      if (!field.disabled && !field.checkValidity()) {
-        field.reportValidity();
-        if (field === emailField) syncEmailError();
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function goNext() {
-    if (!stepIsValid()) return;
-    current++;
-    renderStep(true);
-  }
-
-  if (form) {
-    form.classList.add("is-stepped");
-    progress?.removeAttribute("hidden");
-    syncWebsiteSection();
-    renderStep();
-  }
-  nextButton?.addEventListener("click", goNext);
-  backButton?.addEventListener("click", () => {
-    current = Math.max(0, current - 1);
-    renderStep(true);
-  });
+  syncTypeValidity();
+  syncWebsiteSection();
 
   const toolsWrap = document.getElementById("tools-wrap");
   const toolTriggers = document.querySelectorAll<HTMLInputElement>('input[data-reveals="tools"]');
@@ -696,10 +556,6 @@ const structuredData = [
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (current < stepList().length - 1) {
-      goNext();
-      return;
-    }
 
     const submitButton = form.querySelector<HTMLButtonElement>(".submit-button");
     if (submitButton) submitButton.disabled = true;
@@ -745,9 +601,6 @@ const structuredData = [
 
   .page-crumbs,
   .questions-hero,
-  .recent-work,
-  .how,
-  .form-intro,
   .questions-form,
   .thank-you,
   .faq {
@@ -773,183 +626,18 @@ const structuredData = [
     color: var(--color-text-muted);
   }
 
-  .hello {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    margin-bottom: var(--space-6);
-  }
-
-  .hello-photo {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: var(--color-surface);
-  }
-
-  .hello-name {
-    font-weight: var(--weight-medium);
-  }
-
-  .hello-status {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--text-s);
-    color: var(--color-text-muted);
-  }
-
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--color-positive);
-    box-shadow: 0 0 0 3px var(--color-positive-bg);
-  }
-
-  .hero-ctas {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-4) var(--space-5);
-    margin-top: var(--space-6);
-  }
-
-  .hero-ctas .link-quiet {
-    font-size: var(--text-s);
-    overflow-wrap: anywhere;
+  .hero-aside {
+    margin-top: var(--space-4);
   }
 
   .questions-hero {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-7);
   }
 
-  .recent-work,
-  .how,
-  .form-intro {
-    margin-top: var(--space-8);
-    padding-top: var(--space-7);
-    border-top: var(--border-width) solid var(--color-border);
-  }
-
-  .recent-work {
-    margin-top: 0;
-  }
-
-  .recent-work h2,
-  .how h2,
-  .form-intro h2 {
-    font-size: var(--text-h5);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-snug);
-    margin-bottom: var(--space-5);
-  }
-
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-4);
-  }
-
-  .section-head .link-quiet {
+  .form-note {
     font-size: var(--text-s);
-  }
-
-  .work-grid,
-  .steps {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-5);
-  }
-
-  .work-card {
-    position: relative;
-  }
-
-  .work-thumb {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: var(--radius-xs);
-    background: var(--color-surface);
-    margin-bottom: var(--space-3);
-  }
-
-  .work-thumb :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    aspect-ratio: auto;
-  }
-
-  .work-card h3,
-  .steps h3 {
-    font-size: var(--text-m);
-    font-weight: var(--weight-medium);
-    margin-bottom: var(--space-1);
-  }
-
-  .work-card h3 a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  /* The title link covers the whole card. */
-  .work-card h3 a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-
-  .work-card h3 a:focus-visible {
-    outline: none;
-  }
-
-  .work-card:has(a:focus-visible) {
-    outline: 2px solid var(--color-text);
-    outline-offset: 4px;
-    border-radius: var(--radius-xs);
-  }
-
-  @media (hover: hover) {
-    .work-card:hover h3 a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-  }
-
-  .work-card p,
-  .steps p,
-  .form-intro p {
-    font-size: var(--text-s);
-    line-height: var(--leading-relaxed);
     color: var(--color-text-muted);
-  }
-
-  .step-num {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-2);
-  }
-
-  .form-intro {
-    scroll-margin-top: var(--space-6);
-    margin-bottom: var(--space-5);
-  }
-
-  .form-intro h2 {
-    font-size: var(--text-h4);
-    margin-bottom: var(--space-3);
-  }
-
-  .form-intro .aside {
-    margin-top: var(--space-4);
+    margin-bottom: var(--space-6);
   }
 
   .route-panel {
@@ -1005,84 +693,8 @@ const structuredData = [
     gap: var(--space-3);
   }
 
-  /* The form sits in a card, one step at a time, with a progress bar. */
-  .questions-form {
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: var(--space-5);
-    background: var(--color-bg);
-    scroll-margin-top: var(--space-8);
-  }
-
-  .form-progress {
-    margin-bottom: var(--space-5);
-  }
-
-  .progress-label {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-3);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-2);
-  }
-
-  .progress-track {
-    height: 4px;
-    border-radius: 2px;
-    background: var(--color-surface);
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    display: block;
-    height: 100%;
-    width: 0;
-    background: var(--color-text);
-    border-radius: inherit;
-    transition: width var(--duration-moderate) var(--ease-standard);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .progress-fill {
-      transition: none;
-    }
-  }
-
-  .questions-form.is-stepped .form-section:not(.is-current) {
-    display: none;
-  }
-
-  .questions-form.is-stepped .form-section {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: none;
-  }
-
-  .questions-form .form-section h2:focus {
-    outline: none;
-  }
-
-  .form-nav {
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--space-3);
-    margin-top: var(--space-6);
-    padding-top: var(--space-4);
-    border-top: var(--border-width) solid var(--color-border);
-  }
-
-  .form-nav .nav-back {
-    margin-right: auto;
-  }
-
-  .form-nav [hidden] {
-    display: none;
-  }
-
-  .submit-status:empty {
-    display: none;
+  .submit-wrap {
+    margin-top: var(--space-7);
   }
 
   .submit-status {
@@ -1118,40 +730,34 @@ const structuredData = [
   }
 
   @media (max-width: 640px) {
-    .questions-form {
-      padding: var(--space-4);
-      margin-inline: calc(var(--space-2) * -1);
-    }
-
-    .route-picker,
-    .steps {
+    .route-picker {
       grid-template-columns: 1fr;
     }
 
-    .work-grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
+    /* Checkbox and radio rows are only as tall as their text, too small to
+       tap reliably. Give each row a 44px target and tighten the gap so the
+       groups don't grow much taller. */
+    .questions-form :global(.choice-group) {
+      gap: 0;
     }
 
-    /* Compact rows on a phone, so the form stays close. */
-    .work-card {
-      display: grid;
-      grid-template-columns: 112px minmax(0, 1fr);
-      column-gap: var(--space-3);
+    .questions-form :global(.choice) {
+      min-height: 44px;
       align-items: center;
     }
 
-    .work-thumb {
-      grid-row: span 2;
-      margin-bottom: 0;
+    .questions-form :global(.choice input) {
+      margin-top: 0;
     }
 
-    .work-card h3 {
-      align-self: end;
+    .form-section {
+      margin-top: var(--space-6);
+      padding-top: var(--space-6);
     }
 
-    .work-card p {
-      align-self: start;
+    .submit-button {
+      width: 100%;
+      justify-content: center;
     }
   }
 </style>
