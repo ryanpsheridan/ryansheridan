@@ -92,8 +92,10 @@ const year = new Date().getFullYear();
     transition: color var(--duration-fast) var(--ease-standard);
   }
 
-  .footer-nav a:hover {
-    color: var(--color-text);
+  @media (hover: hover) {
+    .footer-nav a:hover {
+      color: var(--color-text);
+    }
   }
 
   .arrow {
@@ -132,9 +134,14 @@ const year = new Date().getFullYear();
     transition: color var(--duration-fast) var(--ease-standard);
   }
 
-  .footer-peek:hover,
   .footer-peek[aria-pressed="true"] {
     color: var(--color-text);
+  }
+
+  @media (hover: hover) {
+    .footer-peek:hover {
+      color: var(--color-text);
+    }
   }
 
   .footer-peek-key {

@@ -26,7 +26,7 @@ const sample = getHomepageProjects()[0];
       <table class="ds-table">
         <thead><tr><th scope="col">Part</th><th scope="col">Spec</th></tr></thead>
         <tbody>
-          <tr><td>Frame</td><td>16:10, cropped to fill, <code>--radius-xs</code> corners, <code>--color-surface</code> behind it while it loads. Scales to 103% on hover over <code>--duration-slow</code>; still under reduced motion.</td></tr>
+          <tr><td>Frame</td><td>16:10, cropped to fill, <code>--radius-xs</code> corners, <code>--color-surface</code> behind it while it loads. Scales to 103% on hover over <code>--duration-moderate</code>; still under reduced motion.</td></tr>
           <tr><td>Title</td><td><code>--text-h5</code>, light, 24px below the frame.</td></tr>
           <tr><td>Badges</td><td>Project tags, 16px below the title.</td></tr>
           <tr><td>Rhythm</td><td>96px between cards on desktop, 32 on phones.</td></tr>
@@ -112,7 +112,7 @@ const sample = getHomepageProjects()[0];
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--duration-slow) var(--ease-standard);
+    transition: transform var(--duration-moderate) var(--ease-standard);
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {

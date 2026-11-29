@@ -637,10 +637,18 @@ const schema = [
     pointer-events: all;
   }
 
+  /* The image grows the last few percent into place as the scrim fades
+     up, so it reads as the picture you clicked coming forward. */
   .lightbox-img {
     width: min(var(--max-width), 92vw);
     height: auto;
     cursor: zoom-out;
+    transform: scale(0.96);
+    transition: transform var(--duration-moderate) var(--ease-emphasized);
+  }
+
+  .lightbox.open .lightbox-img {
+    transform: none;
   }
 
   .lightbox-close {
@@ -671,6 +679,11 @@ const schema = [
 
   @media (prefers-reduced-motion: reduce) {
     .lightbox {
+      transition: opacity var(--duration-fast) var(--ease-standard);
+    }
+
+    .lightbox-img {
+      transform: none;
       transition: none;
     }
   }

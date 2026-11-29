@@ -38,8 +38,10 @@ const { class: className } = Astro.props;
     transition: color var(--duration-fast) var(--ease-standard);
   }
 
-  .theme-btn:hover {
-    color: var(--color-text-muted);
+  @media (hover: hover) {
+    .theme-btn:hover {
+      color: var(--color-text-muted);
+    }
   }
 
   .theme-icon {

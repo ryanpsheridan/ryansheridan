@@ -40,7 +40,7 @@
     display: grid;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity var(--duration-fast) var(--ease-standard);
   }
 
   html.blueprint-on .blueprint-columns {
@@ -56,6 +56,14 @@
      with the document (everything in main, and the footer). */
   div.blueprint-tags {
     pointer-events: none;
+  }
+
+  /* A layer inside a [data-blueprint-scope] (the homepage's sticky headline,
+     for one) covers its scope, so its tags travel with it. */
+  [data-blueprint-scope] > div.blueprint-tags {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
   }
 
   div.blueprint-tags.bp-screen {
@@ -85,14 +93,14 @@
     font-weight: 400;
     line-height: 1.3;
     letter-spacing: 0.01em;
-    animation: blueprint-in 0.25s ease both;
+    animation: blueprint-in var(--duration-fast) var(--ease-standard) both;
   }
 
   .blueprint-line {
     position: absolute;
     width: 1px;
     background: var(--blueprint);
-    animation: blueprint-in 0.25s ease both;
+    animation: blueprint-in var(--duration-fast) var(--ease-standard) both;
   }
 
   /* End caps, so a line reads as a measurement rather than a rule. */
@@ -119,7 +127,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    animation: blueprint-in 0.25s ease both;
+    animation: blueprint-in var(--duration-fast) var(--ease-standard) both;
   }
 
   /* Hatched, the way a design tool marks space that holds nothing. */
@@ -183,14 +191,19 @@
     opacity: 0;
     visibility: hidden;
     transform: translate(-50%, 8px);
-    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+    transition:
+      opacity var(--duration-moderate) var(--ease-standard),
+      transform var(--duration-moderate) var(--ease-emphasized),
+      visibility 0s linear var(--duration-moderate);
   }
 
   html.blueprint-on .blueprint-bar {
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition:
+      opacity var(--duration-moderate) var(--ease-standard),
+      transform var(--duration-moderate) var(--ease-emphasized);
   }
 
   .blueprint-bar-label {
@@ -247,173 +260,49 @@
     border-radius: var(--radius-sm);
   }
 
-  /* The inline toggle: the shortcut in a sentence, a real button. */
-  .kbd-toggle {
-    display: inline-block;
-    margin: 0 1px 0 0;
-    padding: 0 var(--space-1);
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    line-height: 1.5;
-    white-space: nowrap;
-    color: var(--color-text);
-    background: color-mix(in srgb, var(--color-text) 6%, transparent);
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    appearance: none;
-    -webkit-appearance: none;
-    cursor: pointer;
-    transition:
-      background var(--duration-fast) var(--ease-standard),
-      transform var(--duration-instant) var(--ease-standard);
-  }
-
-  .kbd-toggle:hover {
-    background: color-mix(in srgb, var(--color-text) 11%, transparent);
-  }
-
-  .kbd-toggle:active {
-    transform: translateY(1px);
-  }
-
-  .kbd-toggle[aria-pressed="true"] {
-    color: var(--color-on-blueprint);
-    background: var(--blueprint);
-  }
-
-  .kbd-toggle:focus-visible {
-    outline-offset: 3px;
+  /* Under reduced motion the bar fades in place rather than rising. */
+  @media (prefers-reduced-motion: reduce) {
+    .blueprint-bar,
+    html.blueprint-on .blueprint-bar {
+      transform: translate(-50%, 0);
+    }
   }
 </style>
 
 <script>
-  const page = document.querySelector<HTMLElement>("main");
-  const toggle = document.querySelector<HTMLButtonElement>("[data-blueprint-toggle]");
-  const columns = document.querySelector<HTMLElement>("[data-blueprint-columns]");
+  import { initBlueprint } from "../scripts/blueprint";
+
+  // The default measure, for a page marked up with [data-spec-columns] and
+  // [data-spec-flow]. The homepage has its own layout and its own measure
+  // (see index.astro), so it carries no [data-spec-columns].
   const layout = document.querySelector<HTMLElement>("[data-spec-columns]");
 
-  if (page && toggle && columns && layout) {
-    const tokens = getComputedStyle(document.documentElement);
-    const space = new Map<number, string>();
-    for (let n = 1; n <= 8; n++) {
-      const value = parseFloat(tokens.getPropertyValue(`--space-${n}`));
-      if (!Number.isNaN(value)) space.set(value, `space-${n}`);
-    }
-
-    const px = (value: number) => Math.round(value);
-
-    // The bar, the columns, and the tag layers hang off the body, above the
-    // sticky nav, so they cover the whole canvas rather than just main.
-    const bar = document.querySelector<HTMLElement>("[data-blueprint-bar]");
-    if (bar) document.body.append(bar);
-    document.body.append(columns);
-    const [screenLayer, docLayer] = ["bp-screen", "bp-doc"].map((name) => {
-      const layer = document.createElement("div");
-      layer.className = `blueprint-tags ${name}`;
-      layer.setAttribute("aria-hidden", "true");
-      document.body.append(layer);
-      return layer;
-    });
-
-    const nav = document.querySelector<HTMLElement>("nav:not(.footer-nav)");
-    const footer = document.querySelector<HTMLElement>("footer");
-    const outlined: Element[] = [];
-    function outline(el: Element | null | undefined, kind: "type" | "box") {
-      if (!el) return;
-      el.classList.add(`bp-outline-${kind}`);
-      outlined.push(el);
-    }
-
-    function spacingLabel(distance: number) {
-      const d = px(distance);
-      if (space.has(d)) return `${space.get(d)} · ${d}`;
-      if (d % 2 === 0 && space.has(d / 2)) return `${space.get(d / 2)} × 2 · ${d}`;
-      return `${d}`;
-    }
-
-    function typeLabel(el: HTMLElement, name?: string) {
-      const s = getComputedStyle(el);
-      const size = parseFloat(s.fontSize);
-      const lineHeight = s.lineHeight === "normal" ? "auto" : px(parseFloat(s.lineHeight));
-      const tracking = parseFloat(s.letterSpacing);
-      const em = Number.isNaN(tracking) ? "0" : (tracking / size).toFixed(2);
-      const family = s.fontFamily.split(",")[0].replace(/["']/g, "");
-      return `${name ?? el.dataset.specName ?? "Text"} · ${family} ${s.fontWeight} · ${px(size)}/${lineHeight} · ${em}em`;
-    }
-
-    function tag(layer: HTMLElement, text: string, x: number, y: number, shift = "") {
-      const el = document.createElement("span");
-      el.className = "blueprint-tag";
-      el.textContent = text;
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      if (shift) el.style.transform = shift;
-      layer.appendChild(el);
-      return el;
-    }
-
-    function vertical(layer: HTMLElement, x: number, top: number, length: number) {
-      const el = document.createElement("span");
-      el.className = "blueprint-line";
-      el.style.left = `${x}px`;
-      el.style.top = `${top}px`;
-      el.style.height = `${length}px`;
-      layer.appendChild(el);
-      tag(layer, spacingLabel(length), x + 8, top + length / 2, "translateY(-50%)");
-    }
-
-    // Bounds in document coordinates, so the doc layer scrolls with the page.
-    function at(el: Element) {
-      const b = el.getBoundingClientRect();
-      return { left: b.left + scrollX, right: b.right + scrollX, top: b.top + scrollY, bottom: b.bottom + scrollY, width: b.width, height: b.height };
-    }
-
-    function build() {
-      screenLayer.replaceChildren();
-      docLayer.replaceChildren();
-      outlined.splice(0).forEach((el) => el.classList.remove("bp-outline-type", "bp-outline-box"));
-      if (!document.documentElement.classList.contains("blueprint-on")) return;
-
+  if (layout) {
+    initBlueprint(({ page, docLayer, px, at, vertical, tag, setColumns, drawSpecs }) => {
       // Columns: the layout's real ones. Side by side on desktop, stacked
       // into one on a phone.
-      const inner = layout!.getBoundingClientRect();
-      const kids = Array.from(layout!.children) as HTMLElement[];
+      const inner = layout.getBoundingClientRect();
+      const kids = Array.from(layout.children) as HTMLElement[];
       const sideBySide = kids.length > 1 && kids[1].getBoundingClientRect().left >= kids[0].getBoundingClientRect().right - 1;
-      const count = sideBySide ? kids.length : 1;
-      columns!.style.left = `${inner.left}px`;
-      columns!.style.width = `${inner.width}px`;
-      columns!.style.gridTemplateColumns = sideBySide
-        ? kids.map((k) => `${k.getBoundingClientRect().width}px`).join(" ")
-        : "minmax(0, 1fr)";
-      if (columns!.childElementCount !== count) {
-        columns!.replaceChildren(...Array.from({ length: count }, () => document.createElement("span")));
-      }
-      const main = at(page!);
-      const lay = at(layout!);
+      const widths = sideBySide ? kids.map((k) => k.getBoundingClientRect().width) : [inner.width];
+      setColumns(inner, widths);
+
+      const main = at(page);
+      const lay = at(layout);
       tag(
         docLayer,
         sideBySide
-          ? `${count} col · ${kids.map((k) => px(k.getBoundingClientRect().width)).join(" + ")} · max ${px(inner.width)}`
+          ? `${widths.length} col · ${widths.map(px).join(" + ")} · max ${px(inner.width)}`
           : `1 col · ${px(inner.width)} wide`,
         lay.right,
         main.top + 8,
         "translateX(-100%)"
       );
 
-      page!.querySelectorAll<HTMLElement>('[data-spec="type"]').forEach((el) => {
-        const b = at(el);
-        outline(el, "type");
-        tag(docLayer, typeLabel(el), b.left, b.top - 24);
-      });
-
-      page!.querySelectorAll<HTMLElement>('[data-spec="box"]').forEach((el) => {
-        const b = at(el);
-        outline(el, "box");
-        tag(docLayer, `${px(b.width)} × ${px(b.height)}`, b.right - 8, b.bottom - 8, "translate(-100%, -100%)");
-      });
+      drawSpecs();
 
       // Spacing down the page: the gap from each flow block to the next.
-      const flow = Array.from(page!.querySelectorAll<HTMLElement>("[data-spec-flow]"));
+      const flow = Array.from(page.querySelectorAll<HTMLElement>("[data-spec-flow]"));
       flow.forEach((el, i) => {
         const next = flow[i + 1];
         if (!next) return;
@@ -422,144 +311,7 @@
         if (b.top - a.bottom > 1) vertical(docLayer, lay.left + 32, a.bottom, b.top - a.bottom);
       });
 
-      drawCanvas(inner);
-    }
-
-    function drawCanvas(inner: DOMRect) {
-      const vw = document.documentElement.clientWidth;
-      const vh = window.innerHeight;
-      const pad = parseFloat(tokens.getPropertyValue("--page-padding")) || 0;
-
-      // Gutters, edge of the screen to the content on each side: the page
-      // padding next to the content, and whatever auto margin centers the
-      // layout beyond it.
-      for (const [from, to] of [[0, inner.left], [inner.right, vw]]) {
-        const width = to - from;
-        if (width < 1) continue;
-        const band = document.createElement("span");
-        band.className = "bp-gutter";
-        band.style.left = `${from}px`;
-        band.style.width = `${width}px`;
-        const strip = document.createElement("span");
-        strip.className = "bp-pad";
-        strip.style.left = `${from === 0 ? to - Math.min(pad, width) : from}px`;
-        strip.style.width = `${Math.min(pad, width)}px`;
-        screenLayer.append(band, strip);
-        const margin = width - pad;
-        const label = margin > 1 ? `page-padding ${px(pad)} + margin ${px(margin)}` : `page-padding · ${px(pad)}`;
-        tag(screenLayer, label, from + width / 2, vh / 2, "translate(-50%, -50%) rotate(-90deg)");
-      }
-
-      // The nav: sticky, so it is drawn on the screen layer and stays put.
-      if (nav) {
-        const box = nav.getBoundingClientRect();
-        const navInner = nav.querySelector(".nav-inner")?.getBoundingClientRect();
-        const logo = nav.querySelector<HTMLElement>(".logo");
-        const menu = nav.querySelector<HTMLElement>(".hamburger");
-        outline(nav, "box");
-        if (logo) {
-          outline(logo, "type");
-          const b = logo.getBoundingClientRect();
-          if (vw > 700) tag(screenLayer, typeLabel(logo, "Logo"), b.right + 12, b.top + b.height / 2, "translateY(-50%)");
-        }
-        if (menu) {
-          outline(menu, "box");
-          const b = menu.getBoundingClientRect();
-          tag(screenLayer, `${px(b.width)} × ${px(b.height)}`, b.left - 10, b.top + b.height / 2, "translate(-100%, -50%)");
-        }
-        if (navInner && vw > 700) {
-          const lx = navInner.left + navInner.width * 0.6;
-          vertical(screenLayer, lx, box.top, navInner.top - box.top);
-          vertical(screenLayer, lx, navInner.bottom, box.bottom - navInner.bottom);
-        }
-      }
-
-      // The footer, in document coordinates so it scrolls with the page.
-      if (footer) {
-        const f = at(footer);
-        const fInner = footer.querySelector(".footer-inner");
-        const fTop = footer.querySelector(".footer-top");
-        const fBottom = footer.querySelector(".footer-bottom");
-        outline(footer, "box");
-        if (fInner && fTop && fBottom) {
-          const fi = at(fInner);
-          const ft = at(fTop);
-          const fb = at(fBottom);
-          const lx = fi.left + fi.width * 0.36;
-          const main = at(page!);
-          if (f.top - main.bottom > 1) vertical(docLayer, lx, main.bottom, f.top - main.bottom);
-          // Measured inside the top border, so it reads as the padding.
-          const inside = f.top + footer.clientTop;
-          vertical(docLayer, lx, inside, fi.top - inside);
-          vertical(docLayer, lx, ft.bottom, fb.top - ft.bottom);
-          vertical(docLayer, lx, fb.bottom, f.bottom - fb.bottom);
-        }
-        const texts: [string, string, boolean][] = [
-          [".footer-logo", "Logo", false],
-          [".footer-nav a", "Link", true],
-          [".footer-copyright", "Meta", false],
-        ];
-        for (const [selector, name, end] of texts) {
-          const el = footer.querySelector<HTMLElement>(selector);
-          if (!el) continue;
-          outline(el, "type");
-          const b = at(el);
-          tag(docLayer, typeLabel(el, name), end ? b.right : b.left, b.top - 24, end ? "translateX(-100%)" : "");
-        }
-      }
-    }
-
-    // Cmd on a Mac, Ctrl on other desktops. The page ships saying Cmd and
-    // corrects itself here, so the label always matches the key that works.
-    // Touch screens keep Cmd, since there the shortcut is only tapped.
-    const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
-    const isTouch = matchMedia("(hover: none) and (pointer: coarse)").matches;
-    const mod = isMac || isTouch ? "Cmd" : "Ctrl";
-    document.querySelectorAll("[data-shortcut-mod]").forEach((el) => (el.textContent = mod));
-    toggle.setAttribute("aria-label", `Show the specs (shortcut ${mod} + I)`);
-
-    const isOn = () => document.documentElement.classList.contains("blueprint-on");
-
-    function setBlueprint(on: boolean) {
-      document.documentElement.classList.toggle("blueprint-on", on);
-      toggle!.setAttribute("aria-pressed", String(on));
-      toggle!.setAttribute("aria-label", `${on ? "Hide" : "Show"} the specs (shortcut ${mod} + I)`);
-      build();
-    }
-
-    toggle.addEventListener("click", () => setBlueprint(!isOn()));
-    document.querySelector("[data-blueprint-off]")?.addEventListener("click", () => setBlueprint(false));
-
-    // Escape puts it away from anywhere, like any overlay, without moving focus.
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && isOn()) setBlueprint(false);
+      return inner;
     });
-
-    // Cmd + I (Ctrl + I off a Mac) toggles it in place, from anywhere on the
-    // page. Left alone while typing, where it means italic, and with Shift or
-    // Alt held, so Cmd + Opt + I still opens the dev tools.
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "i" && event.key !== "I") return;
-      if (!(isMac ? event.metaKey : event.ctrlKey)) return;
-      if (event.shiftKey || event.altKey || event.repeat) return;
-      const target = event.target as HTMLElement | null;
-      if (target?.closest("input, textarea, select, [contenteditable]")) return;
-      event.preventDefault();
-      setBlueprint(!isOn());
-    });
-
-    // Measurements are taken off the live page, so they redraw whenever it
-    // changes size, one frame at a time.
-    let queued = false;
-    const rebuild = () => {
-      if (queued || !isOn()) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        build();
-      });
-    };
-    addEventListener("resize", rebuild);
-    new ResizeObserver(rebuild).observe(document.body);
   }
 </script>
