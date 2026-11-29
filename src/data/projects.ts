@@ -404,7 +404,7 @@ const allProjects: Project[] = [
       {
         type: "text",
         heading: "The Project",
-        body: `<p><a href="https://www.ohiogolfclubindoor.com/" target="_blank" rel="noopener noreferrer">Ohio Golf Club Indoor</a> is an indoor golf facility in Akron, Ohio, with TrackMan simulators, lessons, memberships, leagues, and private events.</p><p>I redesigned the website and rebuilt it from scratch. I wanted it to be easier for golfers to find their way around, and easier for the club to keep up to date as it adds more to offer.</p><p>I built it with Claude Code. I decided how the site should look, how it’s organized, and how it works, and I reviewed and tested what Claude produced before anything shipped. The new site is <a href="https://www.ohiogolfclubindoor.com/" target="_blank" rel="noopener noreferrer">live now</a>.</p>`,
+        body: `<p>I redesigned and rebuilt the <a href="https://www.ohiogolfclubindoor.com/" target="_blank" rel="noopener noreferrer">Ohio Golf Club</a> website from the ground up, creating a more cohesive experience for golfers while giving the business a better way to manage its growing content and offerings.</p><p>The existing site had become difficult to navigate, maintain, and expand. Important information was buried, several pages lacked clear structure, and staff relied on a developer for routine content updates. With a second location opening, the website needed to support a growing business without adding unnecessary complexity.</p><p>I led the design, UX, site architecture, and implementation, using Claude Code to accelerate development. I established the visual system, structured the experience around the club’s offerings, and built a flexible CMS and component system that made the site easier to maintain and expand. The new site is <a href="https://www.ohiogolfclubindoor.com/" target="_blank" rel="noopener noreferrer">live now</a>.</p>`,
       },
       {
         type: "text",
@@ -454,7 +454,7 @@ const allProjects: Project[] = [
       },
       {
         type: "text",
-        body: `<h3>Designed for phones</h3><p>More than half of the clicks from Google search come from phones, so I gave every page a mobile pass: tighter spacing, larger tap targets, and motion that turns off for anyone whose device asks for less. In the first ${ogcTracked.days} days of site analytics, starting ${longDate(ogcAnalytics.from)}, ${ogcTracked.mobileShare}% of visitors were on a phone.</p><p>The menu needed the most care. With more pages to reach, a single list ran long on small screens, so the desktop dropdowns fold into sections that open in place, each on its own, so nothing jumps under your finger.</p>`,
+        body: `<h3>Designed for phones</h3><p>More than half of the clicks from Google search come from phones, so I gave every page a mobile pass: tighter spacing, larger tap targets, and motion that turns off for anyone whose device asks for less. In the first ${ogcTracked.days} days of site analytics, starting ${longDate(ogcAnalytics.from)}, ${ogcTracked.mobileShare}% of visitors were on a phone.</p><p>The expanded navigation needed more room on mobile. I reorganized it into collapsible sections, keeping everything accessible without an unnecessarily long menu or awkward scrolling.</p>`,
       },
       {
         type: "imageGrid",
@@ -485,7 +485,7 @@ const allProjects: Project[] = [
         rows: [
           {
             label: "A content change",
-            note: "No developer involved",
+            note: "without a developer",
             steps: [
               { label: "Staff edit a form in Pages CMS" },
               { label: "The site rebuilds" },
@@ -538,14 +538,14 @@ const allProjects: Project[] = [
       {
         type: "text",
         heading: "How it was built",
-        body: `<p>I built the site with Claude Code. Most of my time went into the experience, the architecture, and how the site should work, rather than writing code by hand. Claude turned those decisions into components, pages, and the CMS setup, and I reviewed, tested, and adjusted the results before anything shipped.</p><p>I started with an audit of the existing code and fixed a few issues before building anything new, including one that could keep contact form inquiries from arriving. Then I wrote the rules Claude follows in every session, kept in a CLAUDE.md file: build from shared components, name colors by their role, keep prices, hours, and FAQs in one place, and put accessibility first when goals conflict.</p><p>Every change went through the same GitHub workflow: its own branch, a Vercel preview link to review it, a final check on a staging site, and a release to production only after I signed off.</p>`,
+        body: `<p>I built the site with Claude Code. Most of my time went into the experience, the architecture, and how the site should work, rather than writing code by hand. Claude turned those decisions into components, pages, and the CMS setup, and I reviewed, tested, and adjusted the results before anything shipped.</p><p>Before rebuilding, I audited the existing site and addressed issues that could affect functionality, including a problem with contact form submissions. I also established shared rules for how Claude approached the work, from reusable components and consistent design tokens to accessibility and content organization.</p><p>Every change went through the same GitHub workflow: its own branch, a Vercel preview link to review it, a final check on a staging site, and a release to production only after I signed off.</p>`,
       },
       {
         type: "process",
         rows: [
           {
             label: "Every change",
-            note: "Nothing ships without review",
+            note: "reviewed before release",
             steps: [
               { label: "Its own branch" },
               { label: "Preview link" },
