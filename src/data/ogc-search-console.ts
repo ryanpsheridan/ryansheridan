@@ -178,6 +178,8 @@ export const ogcStats = {
     daysSinceLaunch: ogcWindow(ogcMilestones.rebuildLaunch > ogcLatestPeriod.from ? ogcMilestones.rebuildLaunch : ogcLatestPeriod.from, ogcLatestPeriod.to).days,
     previousAveragePosition: ogcPreviousPeriod.averagePosition,
     previousFrom: ogcPreviousPeriod.from,
+    /** Days the latest and previous exports share. */
+    overlapDays: ogcWindow(ogcLatestPeriod.from, ogcPreviousPeriod.to).days,
     previousTo: ogcPreviousPeriod.to,
     brandQuery: ogcLatestPeriod.brandQuery,
   },
