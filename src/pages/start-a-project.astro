@@ -4,12 +4,25 @@ import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
 import Accordion from "../components/ui/Accordion.astro";
+import { projects } from "../data/projects";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mvzennjv";
 
 const pageTitle = "Start a Project | Ryan Sheridan, Austin Web & Brand Designer";
 const pageDescription =
   "Need a new website, a redesign, or a logo? Tell me about your business and goals. Web design, development, and branding from Austin, TX, with technical SEO built in.";
+
+// A small taste of the work for someone arriving from the business card:
+// two sites and a brand, each a real still from its case study. Anything
+// missing or still a draft is simply left out.
+const workPreview = [
+  { slug: "ohio-golf-club", kind: "Website", image: "/project-ogc-featured.jpg" },
+  { slug: "rhow-coffee", kind: "Brand identity", image: "/project-rhow-coffee02.webp" },
+  { slug: "five-star-vacation-home-rental", kind: "Website", image: "/project-five-star1.webp" },
+].flatMap((item) => {
+  const project = projects.find((p) => p.slug === item.slug);
+  return project ? [{ ...item, title: project.title }] : [];
+});
 
 const faqs = [
   {
@@ -93,15 +106,27 @@ const structuredData = [
       <p class="overline">Website design &amp; development</p>
       <h1>Let's talk about your project.</h1>
       <p class="intro">
-        Tell me about your business and what you need the site to do. It'll
-        help make our first conversation more useful. I take a design-first
-        approach, with technical SEO built in from the start.
-      </p>
-      <p class="aside hero-aside">
-        Websites are my main focus, but I also take on branding and marketing
-        design. Feel free to use this form for those projects, too.
+        Tell me what you're working on. Websites are my main focus, but I also
+        take on branding and marketing design.
       </p>
     </header>
+
+    {workPreview.length > 0 && (
+      <section class="work-preview" aria-labelledby="work-heading">
+        <h2 id="work-heading">Recent work</h2>
+        <ul>
+          {workPreview.map((item) => (
+            <li>
+              <a href={`/work/${item.slug}`}>
+                <img src={item.image} alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+                <span class="work-name">{item.title}</span>
+                <span class="work-kind">{item.kind}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <form
       id="questions-form"
@@ -111,10 +136,8 @@ const structuredData = [
     >
       <input type="hidden" name="_subject" value="New project inquiry" />
 
-      <p class="form-note">Fields marked <span class="required-marker">*</span> are required. Skip anything you're not sure about.</p>
-
       <section class="form-section" aria-labelledby="step-basics">
-        <h2 id="step-basics"><span class="step">1</span> The basics</h2>
+        <h2 id="step-basics">The basics</h2>
 
         <div class="field-row">
           <div class="field">
@@ -172,25 +195,25 @@ const structuredData = [
       </section>
 
       <section class="form-section" aria-labelledby="step-route">
-        <h2 id="step-route"><span class="step">2</span> How do you want to share the details?</h2>
+        <h2 id="step-route">Tell me about your project</h2>
 
         <fieldset class="field route-picker">
           <legend class="visually-hidden">Choose how to share project details</legend>
           <label class="choice-card">
             <input type="radio" name="Route" value="Guided questions" />
             <span class="choice-card-title">Answer a few questions</span>
-            <span class="choice-card-desc">About five minutes. Mostly checkboxes, skip anything you're unsure of.</span>
+            <span class="choice-card-desc">A few quick questions to help me understand what you're looking for.</span>
           </label>
           <label class="choice-card">
             <input type="radio" name="Route" value="Brain dump" />
-            <span class="choice-card-title">Just tell me everything</span>
-            <span class="choice-card-desc">One big box. Paste a brief, dictate, or ramble. No structure needed.</span>
+            <span class="choice-card-title">Just tell me about it</span>
+            <span class="choice-card-desc">Write, paste, or use dictation. Whatever's easiest.</span>
           </label>
         </fieldset>
       </section>
 
       <fieldset id="route-dump" class="route-panel" hidden disabled>
-        <legend class="visually-hidden">Tell me everything</legend>
+        <legend class="visually-hidden">Just tell me about it</legend>
         <section class="form-section">
           <div class="field">
             <label class="field-label" for="brain-dump">Tell me about the project <span class="required-marker">*</span></label>
@@ -208,7 +231,7 @@ const structuredData = [
         <legend class="visually-hidden">Guided questions</legend>
 
         <section class="form-section" aria-labelledby="step-business">
-          <h2 id="step-business"><span class="step">3</span> Your business</h2>
+          <h2 id="step-business">Your business</h2>
 
           <div class="field">
             <label class="field-label" for="business-description">What do you do, and who is it for?</label>
@@ -222,7 +245,7 @@ const structuredData = [
         </section>
 
         <fieldset id="website-section" class="form-section route-panel" aria-labelledby="step-site">
-          <h2 id="step-site"><span class="step">4</span> The website</h2>
+          <h2 id="step-site">The website</h2>
 
           <fieldset class="field">
             <legend class="field-label">What should the site help you do?</legend>
@@ -331,7 +354,7 @@ const structuredData = [
         </fieldset>
 
         <section class="form-section" aria-labelledby="step-look">
-          <h2 id="step-look"><span class="step">5</span> Look &amp; feel</h2>
+          <h2 id="step-look">Look &amp; feel</h2>
 
           <fieldset class="field">
             <legend class="field-label">Where is your branding at? (logo, colors, fonts)</legend>
@@ -368,7 +391,7 @@ const structuredData = [
         </section>
 
         <section class="form-section" aria-labelledby="step-logistics">
-          <h2 id="step-logistics"><span class="step">6</span> Logistics</h2>
+          <h2 id="step-logistics">Logistics</h2>
 
           <fieldset class="field">
             <legend class="field-label">When do you need it?</legend>
@@ -516,7 +539,7 @@ const structuredData = [
 
   // The website questions show only when a website is on the table, or
   // nothing is picked yet. Hidden means disabled, so those answers never
-  // reach Formspree. The guided steps are renumbered to stay in order.
+  // reach Formspree.
   const websiteSection = document.getElementById("website-section") as HTMLFieldSetElement | null;
   function syncWebsiteSection() {
     if (!websiteSection) return;
@@ -524,12 +547,6 @@ const structuredData = [
     const show = checked.length === 0 || checked.some((b) => b.hasAttribute("data-website") || b.value === "Not sure yet");
     websiteSection.hidden = !show;
     websiteSection.disabled = !show;
-    let n = 3;
-    document.querySelectorAll<HTMLElement>("#route-guided .form-section").forEach((section) => {
-      if (section.hidden) return;
-      const step = section.querySelector(".step");
-      if (step) step.textContent = String(n++);
-    });
   }
   typeBoxes.forEach((box) =>
     box.addEventListener("change", () => {
@@ -601,6 +618,7 @@ const structuredData = [
 
   .page-crumbs,
   .questions-hero,
+  .work-preview,
   .questions-form,
   .thank-you,
   .faq {
@@ -626,18 +644,69 @@ const structuredData = [
     color: var(--color-text-muted);
   }
 
-  .hero-aside {
-    margin-top: var(--space-4);
+  .questions-hero {
+    margin-bottom: var(--space-6);
   }
 
-  .questions-hero {
+  /* Recent work: three small stills between the intro and the form, quiet
+     enough that the form is still the point of the page. */
+  .work-preview {
     margin-bottom: var(--space-7);
   }
 
-  .form-note {
+  .work-preview h2 {
     font-size: var(--text-s);
+    font-weight: var(--weight-medium);
+    margin-bottom: var(--space-3);
+  }
+
+  .work-preview ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .work-preview a {
+    display: grid;
+    color: var(--color-text);
+    text-decoration: none;
+    border-radius: var(--radius-xs);
+  }
+
+  .work-preview img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface);
+    margin-bottom: var(--space-2);
+  }
+
+  .work-name {
+    font-size: var(--text-s);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
+  .work-kind {
+    font-size: var(--text-xs);
     color: var(--color-text-muted);
-    margin-bottom: var(--space-6);
+  }
+
+  @media (hover: hover) {
+    .work-preview a:hover .work-name {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .work-preview a:focus-visible {
+    outline: var(--focus-width) solid var(--color-text);
+    outline-offset: 4px;
   }
 
   .route-panel {
@@ -655,25 +724,20 @@ const structuredData = [
 
   .questions-form > .form-section:first-of-type {
     margin-top: 0;
-    padding-top: 0;
-    border-top: none;
   }
 
   .form-section h2 {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-3);
     font-size: var(--text-h5);
     font-weight: var(--weight-medium);
     letter-spacing: var(--tracking-snug);
     margin-bottom: var(--space-5);
   }
 
-  .step {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-regular);
-    color: var(--color-text-muted);
+  /* Error slots stay collapsed until there's something to say, so the
+     space they reserve doesn't read as an uneven gap. */
+  .questions-form :global(.field-error:empty) {
+    min-height: 0;
+    margin-top: 0;
   }
 
   .field-nested {
@@ -732,6 +796,33 @@ const structuredData = [
   @media (max-width: 640px) {
     .route-picker {
       grid-template-columns: 1fr;
+    }
+
+    /* Rows on a phone: a small still beside the name, so long names wrap
+       next to the image instead of stacking three tall cards. */
+    .work-preview ul {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .work-preview a {
+      grid-template-columns: 96px minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: var(--space-3);
+      align-content: center;
+    }
+
+    .work-preview img {
+      grid-row: span 2;
+      margin-bottom: 0;
+    }
+
+    .work-name {
+      align-self: end;
+    }
+
+    .work-kind {
+      align-self: start;
     }
 
     /* Checkbox and radio rows are only as tall as their text, too small to
