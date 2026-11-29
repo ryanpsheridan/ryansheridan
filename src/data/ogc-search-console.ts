@@ -123,7 +123,13 @@ export const ogcMilestones = {
 export const ogcBaseline = { from: "2026-09-25", to: "2026-10-22" };
 
 /** The most recent Search Console export. */
-export const ogcLatestPeriod = { from: "2026-10-31", to: "2026-11-27", averagePosition: 15.79 };
+export const ogcLatestPeriod = {
+  from: "2026-10-31",
+  to: "2026-11-27",
+  averagePosition: 15.79,
+  /** The club's own name, from the export's Queries.csv. */
+  brandQuery: { query: "ohio golf club", position: 1.7 },
+};
 
 /** The export before it, kept so the copy can say which way average position moved. */
 export const ogcPreviousPeriod = { from: "2026-10-19", to: "2026-11-15", averagePosition: 10.82 };
@@ -171,5 +177,8 @@ export const ogcStats = {
     /** Days of the latest period on the rebuilt site. */
     daysSinceLaunch: ogcWindow(ogcMilestones.rebuildLaunch > ogcLatestPeriod.from ? ogcMilestones.rebuildLaunch : ogcLatestPeriod.from, ogcLatestPeriod.to).days,
     previousAveragePosition: ogcPreviousPeriod.averagePosition,
+    previousFrom: ogcPreviousPeriod.from,
+    previousTo: ogcPreviousPeriod.to,
+    brandQuery: ogcLatestPeriod.brandQuery,
   },
 };
