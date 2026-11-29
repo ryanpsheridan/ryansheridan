@@ -5,9 +5,11 @@
  *
  * To update with a new export:
  * 1. Append the new days to ogcSearchConsole in date order, one row per day.
- * 2. Set ogcLatestPeriod to the export's date range and its average position
- *    (the one figure the daily rows can't give). Clicks, impressions and CTR
- *    for that period are summed from the rows.
+ * 2. Move the old ogcLatestPeriod into ogcPreviousPeriod, then set
+ *    ogcLatestPeriod to the export's date range and its average position
+ *    (the one figure the daily rows can't give: weight each Chart.csv
+ *    Position by that day's impressions). Clicks, impressions and CTR for
+ *    that period are summed from the rows.
  * 3. Reread the "Search visibility" copy in projects.ts. The numbers fill in
  *    on their own, but the sentences around them may need a tweak.
  *
@@ -98,6 +100,18 @@ export const ogcSearchConsole: SearchConsoleDay[] = [
   { date: "2026-11-13", clicks: 10, impressions: 233 },
   { date: "2026-11-14", clicks: 11, impressions: 321 },
   { date: "2026-11-15", clicks: 13, impressions: 336 },
+  { date: "2026-11-16", clicks: 12, impressions: 310 },
+  { date: "2026-11-17", clicks: 7, impressions: 317 },
+  { date: "2026-11-18", clicks: 12, impressions: 299 },
+  { date: "2026-11-19", clicks: 13, impressions: 421 },
+  { date: "2026-11-20", clicks: 10, impressions: 326 },
+  { date: "2026-11-21", clicks: 12, impressions: 285 },
+  { date: "2026-11-22", clicks: 5, impressions: 308 },
+  { date: "2026-11-23", clicks: 10, impressions: 362 },
+  { date: "2026-11-24", clicks: 21, impressions: 461 },
+  { date: "2026-11-25", clicks: 11, impressions: 456 },
+  { date: "2026-11-26", clicks: 4, impressions: 396 },
+  { date: "2026-11-27", clicks: 20, impressions: 500 },
 ];
 
 export const ogcMilestones = {
@@ -109,7 +123,10 @@ export const ogcMilestones = {
 export const ogcBaseline = { from: "2026-09-25", to: "2026-10-22" };
 
 /** The most recent Search Console export. */
-export const ogcLatestPeriod = { from: "2026-10-19", to: "2026-11-15", averagePosition: 10.82 };
+export const ogcLatestPeriod = { from: "2026-10-31", to: "2026-11-27", averagePosition: 15.79 };
+
+/** The export before it, kept so the copy can say which way average position moved. */
+export const ogcPreviousPeriod = { from: "2026-10-19", to: "2026-11-15", averagePosition: 10.82 };
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const parts = (iso: string) => {
@@ -151,5 +168,8 @@ export const ogcStats = {
     averagePosition: ogcLatestPeriod.averagePosition,
     /** Days of the latest period that came before the first SEO update. */
     daysBeforeUpdate: ogcWindow(ogcLatestPeriod.from, dayBefore(ogcMilestones.firstSeoUpdate)).days,
+    /** Days of the latest period on the rebuilt site. */
+    daysSinceLaunch: ogcWindow(ogcMilestones.rebuildLaunch > ogcLatestPeriod.from ? ogcMilestones.rebuildLaunch : ogcLatestPeriod.from, ogcLatestPeriod.to).days,
+    previousAveragePosition: ogcPreviousPeriod.averagePosition,
   },
 };
