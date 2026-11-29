@@ -478,7 +478,7 @@ const schema = [
                       <div class:list={["process-row", { "is-accent": row.accent }]}>
                         <p class="process-label">
                           {row.label}
-                          {row.note && <small>{row.note}</small>}
+                          {row.note && <><span class="visually-hidden">, </span><small>{row.note}</small></>}
                         </p>
                         <ol class="process-steps">
                           {row.steps.map((step) => (
