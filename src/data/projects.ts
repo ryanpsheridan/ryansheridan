@@ -6,6 +6,7 @@ import { ogcSearchConsole, ogcStats, ogcMilestones, ogcWindow, longDate, shortDa
 const ogcTracked = {
   days: Math.round((Date.parse(ogcAnalytics.to) - Date.parse(ogcAnalytics.from)) / 864e5) + 1,
   requests: ogcAnalytics.forms.contact + ogcAnalytics.forms.lessons + ogcAnalytics.forms.events,
+  mobileShare: Math.round((ogcAnalytics.mobileVisitors / ogcAnalytics.visitors) * 100),
 };
 
 const ogc = (() => {
@@ -175,6 +176,18 @@ export interface ProcessBlock {
   caption?: string;
 }
 
+export interface StatsItem {
+  value: string;
+  label: string;
+}
+
+/** A short row of headline numbers, for figures worth scanning before the prose explains them. */
+export interface StatsBlock {
+  type: "stats";
+  items: StatsItem[];
+  caption?: string;
+}
+
 export interface BarChartPoint {
   date: string;
   value: number;
@@ -311,7 +324,8 @@ export type ContentBlock =
   | PathwayBlock
   | MotionExamplesBlock
   | TimelineBlock
-  | BarChartBlock;
+  | BarChartBlock
+  | StatsBlock;
 
 export interface Project {
   slug: string;
@@ -390,12 +404,12 @@ const allProjects: Project[] = [
       {
         type: "text",
         heading: "The Project",
-        body: `<p><a href="https://www.ohiogolfclubindoor.com/" target="_blank" rel="noopener noreferrer">Ohio Golf Club Indoor</a> is an indoor golf facility in Akron, Ohio, offering TrackMan simulators, lessons, memberships, leagues, and private events.</p><p>I redesigned and rebuilt the website from the ground up, creating a more cohesive experience for golfers while giving the business a better way to manage its growing content and offerings.</p><p>I used Claude Code throughout the build, directing the design, user experience, site architecture, and implementation. With AI handling much of the development work, I could spend more time on the decisions that mattered most: how the site should look, work, and grow with the business. The new site is <a href="https://www.ohiogolfclubindoor.com/" target="_blank" rel="noopener noreferrer">live now</a>.</p>`,
+        body: `<p><a href="https://www.ohiogolfclubindoor.com/" target="_blank" rel="noopener noreferrer">Ohio Golf Club Indoor</a> is an indoor golf facility in Akron, Ohio, with TrackMan simulators, lessons, memberships, leagues, and private events.</p><p>I redesigned the website and rebuilt it from scratch. I wanted it to be easier for golfers to find their way around, and easier for the club to keep up to date as it adds more to offer.</p><p>I built it with Claude Code. I decided how the site should look, how it’s organized, and how it works, and I reviewed and tested what Claude produced before anything shipped. The new site is <a href="https://www.ohiogolfclubindoor.com/" target="_blank" rel="noopener noreferrer">live now</a>.</p>`,
       },
       {
         type: "text",
         heading: "Before and after",
-        body: `<p>The goal was to create a more cohesive, modern experience that makes it easier for visitors to explore the club, understand its offerings, and find what they’re looking for.</p>`,
+        body: `<p>The homepage, before and after. The new one puts Book a Bay and memberships in the hero, with bay rates, plans, leagues, and reviews below.</p>`,
       },
       {
         type: "compare",
@@ -405,12 +419,12 @@ const allProjects: Project[] = [
       {
         type: "text",
         heading: "The challenge",
-        body: `<p>The club had grown, and the website needed to grow with it. Lessons, memberships, leagues, and private events were all part of the business, with a second location on the way. The site’s six pages covered the basics, but there was room to give each offering its own space: five of the pages shared one title, and contact lived in a pop-up.</p><p>Golfers needed a clearer way to explore the facility, compare memberships and bay rates, find lessons, and see which leagues and events were coming up, often from a phone. The business needed a site that could keep up with it. Updates, from new hours to a new league, went through a developer, and the Fall League page was built as a one-off, so each new league would need a custom page of its own.</p><p>So the redesign had two jobs: make the club easier to understand and book, and make the site something the staff could keep current themselves.</p>`,
+        body: `<p>The club offers lessons, memberships, leagues, and private events, and has a second location on the way. The old site had six pages that covered the basics, and most of those offerings had little room of their own. Five of the six pages shared one title, and contact lived in a pop-up.</p><p>Golfers needed an easier way to compare memberships and bay rates, find lessons, and see which leagues and events were coming up, often from a phone. On the business side, every update, from new hours to a new league, went through a developer, and the Fall League page was a one-off, so each new league would need a custom page of its own.</p><p>So the redesign had two jobs: make the club easier to understand and book, and make the site something the staff could keep current themselves.</p>`,
       },
       {
         type: "text",
         heading: "A cohesive design system",
-        body: `<p>I explored three brand directions and five versions of the home page before settling on a darker, more refined look that better reflects the indoor golf experience.</p><p>From there, I built a shared design system to keep every page consistent: two typefaces, DM Sans and DM Mono, a small set of color, spacing, and corner tokens, and a library of reusable components. New pages come together from the same parts instead of introducing one-off styles, and an internal style guide documents all of it and changes whenever the site does.</p><p>The result is a more recognizable identity and a site that can keep evolving as the business grows.</p>`,
+        body: `<p>I explored three brand directions and five versions of the homepage before settling on a darker look that fits an indoor golf club.</p><p>From there, I built a design system to keep every page consistent: two typefaces, DM Sans and DM Mono, a small set of color, spacing, and corner tokens, and a library of reusable components. New pages are built from the same parts instead of one-off styles, and an internal style guide documents it all and is updated along with the site.</p>`,
       },
       {
         type: "imageGrid",
@@ -421,8 +435,8 @@ const allProjects: Project[] = [
       },
       {
         type: "text",
-        heading: "A better experience",
-        body: `<p>With the system in place, I reorganized the site around what visitors come to do. The navigation groups the club’s offerings into a few clear paths, Book a Bay sits in the header on every page, and memberships and bay rates are laid out so plans and prices are easy to compare.</p><h3>Leagues and events</h3><p>The Fall League page was already the most detailed on the site. I turned what worked there into one template for every league and event, so each gets the same clear layout: dates, format, how to sign up, and answers to common questions. Private events have a page of their own too, with the occasions the club hosts and a request form.</p>`,
+        heading: "Organized around what people come to do",
+        body: `<p>With the system in place, I reorganized the site. The navigation groups the club’s offerings into a few clear paths, Book a Bay sits in the header on every page, and memberships and bay rates are laid out so plans and prices are easy to compare.</p><h3>Leagues and events</h3><p>The Fall League page was already the most detailed on the site. I turned what worked there into one template for every league and event, so each gets the same clear layout: dates, format, how to sign up, and answers to common questions. Private events have a page of their own too, with the occasions the club hosts and a request form.</p>`,
       },
       {
         type: "compare",
@@ -440,7 +454,7 @@ const allProjects: Project[] = [
       },
       {
         type: "text",
-        body: `<h3>Designed for phones</h3><p>More than half of the people who find the site through search are on a phone, so I gave every page a mobile pass: tighter spacing, larger tap targets, and motion that turns off for anyone whose device asks for less. The menu needed the most care. With more pages to reach, a single list ran long on small screens, so the desktop dropdowns fold into sections that open in place, each on its own, so nothing jumps under your finger.</p>`,
+        body: `<h3>Designed for phones</h3><p>More than half of the clicks from Google search come from phones, so I gave every page a mobile pass: tighter spacing, larger tap targets, and motion that turns off for anyone whose device asks for less. In the first ${ogcTracked.days} days of site analytics, starting ${longDate(ogcAnalytics.from)}, ${ogcTracked.mobileShare}% of visitors were on a phone.</p><p>The menu needed the most care. With more pages to reach, a single list ran long on small screens, so the desktop dropdowns fold into sections that open in place, each on its own, so nothing jumps under your finger.</p>`,
       },
       {
         type: "imageGrid",
@@ -457,7 +471,7 @@ const allProjects: Project[] = [
       {
         type: "text",
         heading: "Built to grow with the business",
-        body: `<p>Day-to-day updates, like new hours or a new league, still needed a developer. I wanted to give the club direct control over that content.</p><p>I designed the site architecture around reusable templates and set up <a href="https://pagescms.org/" target="_blank" rel="noopener noreferrer">Pages CMS</a>, a free editor that saves straight into the site’s code, with no database or monthly fee. Staff now manage leagues, events, weekly hours, holidays, the announcement strip, bay rates, membership plans, Google reviews, and the team through simple forms. Page layouts and the main page copy stay in the code.</p><p>Rather than a new page for every league or event, the content follows a consistent structure. Staff fill in a form, and the site handles the rest: the page, its place in the listings, and the details search engines read. Every entry is checked when the site builds, so a mistake stops the update instead of breaking the live site.</p><p>That gives the business day-to-day flexibility, and because hours, holidays, and rates are already organized by location, the structure is ready for the second club they’ve announced.</p>`,
+        body: `<p>To take the developer out of day-to-day updates, I built the site around reusable templates and set up <a href="https://pagescms.org/" target="_blank" rel="noopener noreferrer">Pages CMS</a>, a free editor that saves changes straight into the site’s code, with no database or monthly fee. Staff can manage leagues, events, weekly hours, holidays, the announcement strip, bay rates, membership plans, Google reviews, and the team through simple forms. Page layouts and the main page copy still live in the code, so bigger changes still need a developer.</p><p>A new league or event no longer needs a custom page. Staff fill in a form, and the site builds the page, adds it to the listings, and fills in the details search engines read. Every entry is checked when the site builds, so a mistake stops the update instead of breaking the live site.</p><p>Hours, holidays, and rates are already organized by location, so the structure is ready for the second club they’ve announced.</p>`,
       },
       {
         type: "imageGrid",
@@ -484,7 +498,7 @@ const allProjects: Project[] = [
       {
         type: "text",
         heading: "Search visibility",
-        body: `<p>Search Console showed the club’s pages appearing more than a hundred times each for searches like “indoor golf” and “golf simulator near me” while earning few clicks. One clear opportunity: five of the six pages shared the same title.</p><p>That fix didn’t need to wait for the redesign. On ${longDate(ogcMilestones.firstSeoUpdate)}, 2026, I made a first round of technical SEO improvements to the existing site to give it a sounder foundation: a unique title and description for every page, one consistent address, a sitemap, and correct link previews.</p><p>The rebuild took it further, and search was part of the plan from the start, not a checklist item at the end. Lessons, contact, and private events each have their own page, with titles, descriptions, and copy shaped around what people were already searching for, and related pages link to each other. Structured data describes the business, its hours, every league and event, breadcrumbs, and common questions, so search engines can read those details directly.</p><p>The same groundwork is meant to help answer engines, AI tools like ChatGPT, Perplexity, and Google’s AI Overviews that respond to a question with a direct answer. Clear page structure, FAQs, and structured data make the club’s details easier for them to understand. That’s a foundation rather than a result: I haven’t measured how often the club appears in AI answers.</p><p>Google Search Console results compare the ${ogc.before.days} days before the first update (${longDate(ogc.before.from)} to ${longDate(ogc.before.to)}) with the ${ogc.after.days} days since (${longDate(ogc.after.from)} to ${longDate(ogc.after.to)}). Clicks went from ${ogc.perDay(ogc.before.clicksPerDay)} a day to ${ogc.perDay(ogc.after.clicksPerDay)} on average, and impressions from ${ogc.whole(ogc.before.impressionsPerDay)} a day to ${ogc.whole(ogc.after.impressionsPerDay)}. The rebuild only launched on ${longDate(ogcMilestones.rebuildLaunch)}, so ${ogc.oldSiteShare} of that period reflects the work on the old site.</p>`,
+        body: `<p>Search Console showed the club’s pages appearing more than a hundred times each for searches like “indoor golf” and “golf simulator near me” while earning few clicks. Part of the problem was simple: five of the six pages shared the same title.</p><p>That didn’t need to wait for the redesign. On ${longDate(ogcMilestones.firstSeoUpdate)}, 2026, I made a first round of technical SEO fixes to the old site: a unique title and description for every page, one consistent address, a sitemap, and correct link previews.</p><p>The rebuild went further, with search planned in from the start. Lessons, contact, and private events each got their own page, with titles, descriptions, and copy based on what people were already searching for, and related pages link to each other. Structured data describes the business, its hours, every league and event, breadcrumbs, and common questions, so search engines can read those details directly.</p><p>The same work should help AI tools like ChatGPT, Perplexity, and Google’s AI Overviews, which answer questions directly. I haven’t measured how often the club shows up in those answers, so for now that’s groundwork, not a result.</p><p>To see what changed, I used Google Search Console, which reports how often the site appears in Google results (impressions) and how often people click through. In the ${ogc.before.days} days before the first update, ${longDate(ogc.before.from)} to ${longDate(ogc.before.to)}, the site averaged ${ogc.perDay(ogc.before.clicksPerDay)} clicks and ${ogc.whole(ogc.before.impressionsPerDay)} impressions a day. In the ${ogc.after.days} days since, ${longDate(ogc.after.from)} to ${longDate(ogc.after.to)}, it averaged ${ogc.perDay(ogc.after.clicksPerDay)} clicks and ${ogc.whole(ogc.after.impressionsPerDay)} impressions a day.</p><p>The rebuilt site launched on ${longDate(ogcMilestones.rebuildLaunch)}, so ${ogc.oldSiteShare} of those ${ogc.after.days} days were still the old site with the first round of fixes. Search traffic also shifts with the season and with changes on Google’s side, so I wouldn’t credit all of the growth to the site work.</p>`,
       },
       {
         type: "barChart",
@@ -505,12 +519,26 @@ const allProjects: Project[] = [
       },
       {
         type: "text",
-        body: `<p>The gains have continued past the first few weeks. In the latest ${ogc.latest.days}-day Search Console period, ${longDate(ogc.latest.from)} to ${longDate(ogc.latest.to)}, the site earned ${ogc.whole(ogc.latest.clicks)} clicks from ${ogc.whole(ogc.latest.impressions)} impressions, a ${(ogc.latest.ctr * 100).toFixed(2)}% click-through rate. ${ogc.latest.daysBeforeUpdate ? `The first ${ogc.count(ogc.latest.daysBeforeUpdate)} days of that period came before the first update.` : `All of that period came after the first update, and the last ${ogc.count(ogc.latest.daysSinceLaunch)} days were on the rebuilt site.`}</p><p>Average position moved from ${ogc.latest.previousAveragePosition.toFixed(1)} in the previous period to ${ogc.latest.averagePosition.toFixed(1)}. That mostly reflects showing up for more searches: the club still ranks near the top for its own name, while many of the new impressions come from broader searches where it starts further down the page.</p><p>The site is also beginning to appear more often for searches that don’t include the club’s name, such as “indoor golf near me,” “golf simulator near me,” “indoor driving range near me,” and golf lessons in the Akron area. That suggests it’s reaching people who weren’t already looking for the club by name. It’s still early, and these numbers aren’t proof of long-term growth.</p><p>Visibility only matters if it leads somewhere, so the new site tracks the actions that matter most to the business. That tracking went live on ${longDate(ogcAnalytics.from)}. In the first ${ogcTracked.days} days, through ${longDate(ogcAnalytics.to)}, about ${ogc.whole(Math.round(ogcAnalytics.visitors / 100) * 100)} people visited, and Google was by far the largest outside source, sending ${ogc.whole(ogcAnalytics.googleVisitors)} of them. ${ogc.whole(ogcAnalytics.bookBay.visitors)} visitors clicked Book a Bay, and the site’s forms sent ${ogcTracked.requests} requests: ${ogcAnalytics.forms.contact} contact messages, ${ogcAnalytics.forms.lessons} lesson requests, and ${ogcAnalytics.forms.events} event inquiries.</p><p>Those are requests sent, not bookings made: Book a Bay hands off to the club’s booking system, so the site sees the click but not the booking. The next step is following those numbers over a full season and tying them back to the searches that brought people in.</p>`,
+        body: `<p>In the latest ${ogc.latest.days}-day report, ${longDate(ogc.latest.from)} to ${longDate(ogc.latest.to)}, the site got ${ogc.whole(ogc.latest.clicks)} clicks from ${ogc.whole(ogc.latest.impressions)} impressions, a ${(ogc.latest.ctr * 100).toFixed(2)}% click-through rate. ${ogc.latest.daysBeforeUpdate ? `The first ${ogc.count(ogc.latest.daysBeforeUpdate)} days of that period came before the first update.` : `All of it came after the first update, and the last ${ogc.count(ogc.latest.daysSinceLaunch)} days were on the rebuilt site.`}</p><p>Average position, roughly where the site tends to appear in results, moved from ${ogc.latest.previousAveragePosition.toFixed(1)} in the previous report (${longDate(ogc.latest.previousFrom)} to ${longDate(ogc.latest.previousTo)}) to ${ogc.latest.averagePosition.toFixed(1)}. The likeliest reason is that the site now appears for a wider range of searches. It still ranks near the top for its own name, at about ${ogc.latest.brandQuery.position} for “${ogc.latest.brandQuery.query},” while many of the newer impressions come from broader searches where it appears further down the results.</p><p>Those broader searches include “indoor golf near me,” “golf simulator near me,” “indoor driving range near me,” and golf lessons in the Akron area. That suggests the site is starting to reach people who weren’t already looking for the club by name. It’s still early, and these numbers aren’t proof of long-term growth.</p><h3>What visitors do on the site</h3><p>Visibility only matters if it leads somewhere, so the new site tracks the actions that matter most to the club. Tracking started on ${longDate(ogcAnalytics.from)}, so these are the first ${ogcTracked.days} days, through ${longDate(ogcAnalytics.to)}.</p>`,
+      },
+      {
+        type: "stats",
+        items: [
+          { value: ogc.whole(Math.round(ogcAnalytics.visitors / 100) * 100), label: "Visitors (rounded)" },
+          { value: ogc.whole(ogcAnalytics.googleVisitors), label: "Visitors from Google" },
+          { value: ogc.whole(ogcAnalytics.bookBay.visitors), label: "Clicked Book a Bay" },
+          { value: String(ogcTracked.requests), label: "Form requests" },
+        ],
+        caption: `Vercel Web Analytics, ${shortDate(ogcAnalytics.from)} to ${shortDate(ogcAnalytics.to)}, 2026.`,
       },
       {
         type: "text",
-        heading: "A different approach to building",
-        body: `<p>I used Claude Code as an integral part of the development process, taking a hands-on approach to directing and reviewing the work. Rather than spending most of my time writing code, I focused on defining the experience, setting up the architecture, and deciding how the site should work. Claude helped turn those decisions into working components, pages, and CMS functionality, and helped me test, troubleshoot, and refine them along the way.</p><p>I started with an audit of the existing code and resolved a few issues before building anything new, including one that could keep contact form inquiries from arriving. Then I wrote the ground rules Claude follows in every session, kept in a CLAUDE.md file: build from shared components, name colors by their role, keep prices, hours, and FAQs in one place, and put accessibility first when goals conflict.</p><p>Every change went through a structured GitHub workflow: its own branch, a Vercel preview link to review it, a final check on a staging site, and a production release only when I signed off. That let me take the project from design through implementation while keeping control of the details that shape the final product.</p>`,
+        body: `<p>Google was by far the largest outside source of visitors. The ${ogc.whole(ogcAnalytics.bookBay.visitors)} people who clicked Book a Bay made ${ogc.whole(ogcAnalytics.bookBay.clicks)} clicks between them, and the ${ogcTracked.requests} form requests break down into ${ogcAnalytics.forms.contact} contact messages, ${ogcAnalytics.forms.lessons} lesson requests, and ${ogcAnalytics.forms.events} event inquiries.</p><p>These count actions, not customers. Book a Bay hands off to the club’s booking system, so the site sees the click but not whether a booking followed, and form requests can include the odd test or spam message. Next, I want to follow these numbers over a full season and connect them to the searches that brought people in.</p>`,
+      },
+      {
+        type: "text",
+        heading: "How it was built",
+        body: `<p>I built the site with Claude Code. Most of my time went into the experience, the architecture, and how the site should work, rather than writing code by hand. Claude turned those decisions into components, pages, and the CMS setup, and I reviewed, tested, and adjusted the results before anything shipped.</p><p>I started with an audit of the existing code and fixed a few issues before building anything new, including one that could keep contact form inquiries from arriving. Then I wrote the rules Claude follows in every session, kept in a CLAUDE.md file: build from shared components, name colors by their role, keep prices, hours, and FAQs in one place, and put accessibility first when goals conflict.</p><p>Every change went through the same GitHub workflow: its own branch, a Vercel preview link to review it, a final check on a staging site, and a release to production only after I signed off.</p>`,
       },
       {
         type: "process",
