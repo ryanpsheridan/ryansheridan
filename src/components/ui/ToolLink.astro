@@ -37,8 +37,10 @@ const tool = getTool(name);
     transition: color var(--duration-fast) var(--ease-standard);
   }
 
-  .tool-link:hover {
-    color: var(--color-text);
+  @media (hover: hover) {
+    .tool-link:hover {
+      color: var(--color-text);
+    }
   }
 
   .tool-link :global(.tool-icon) {

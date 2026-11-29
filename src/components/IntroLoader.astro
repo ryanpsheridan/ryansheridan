@@ -70,14 +70,23 @@ const { minDuration = 1688, maxDuration = 2025 } = Astro.props;
      the number is the only thing on screen. Everything arrives together a
      beat after the scrim clears, alongside the headline block. */
   html.intro-open .logo,
-  html.intro-open .hamburger {
+  html.intro-open .hamburger,
+  html.intro-open .theme-btn.nav-theme {
     opacity: 0;
     pointer-events: none;
   }
 
   .logo,
   .hamburger {
-    transition: opacity 0.5s ease 0.35s;
+    transition: opacity var(--duration-slower) var(--ease-standard) 0.35s;
+  }
+
+  /* The nav's theme switch sets its own color transition, so this one is
+     specific enough to win and carries that color fade along with it. */
+  html .theme-btn.nav-theme {
+    transition:
+      opacity var(--duration-slower) var(--ease-standard) 0.35s,
+      color var(--duration-fast) var(--ease-standard);
   }
 </style>
 
@@ -88,7 +97,7 @@ const { minDuration = 1688, maxDuration = 2025 } = Astro.props;
     z-index: 50;
     background: var(--color-bg);
     opacity: 1;
-    transition: opacity 0.6s ease;
+    transition: opacity var(--duration-slower) var(--ease-standard);
   }
 
   .intro.is-done {

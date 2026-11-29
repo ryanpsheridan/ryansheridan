@@ -8,7 +8,7 @@ const durations = motionTokens.find((g) => g.id === "duration")!;
 const easings = motionTokens.find((g) => g.id === "easing")!;
 
 const curves = [
-  { name: "ease-standard", points: [0.25, 0.1, 0.25, 1], use: "State changes" },
+  { name: "ease-standard", points: [0.23, 1, 0.32, 1], use: "State changes" },
   { name: "ease-emphasized", points: [0.2, 0.7, 0.2, 1], use: "Movement" },
 ];
 const path = ([x1, y1, x2, y2]: number[]) =>
@@ -23,8 +23,8 @@ const path = ([x1, y1, x2, y2]: number[]) =>
   <section aria-labelledby="principles">
     <h2 id="principles">Principles</h2>
     <ul class="ds-list">
-      <li><strong>Fast for feedback.</strong> Hovers and color changes take 200ms. Anything answering a click finishes within 300ms.</li>
-      <li><strong>Slower for arrivals.</strong> Content rising into place on load can take 800ms, because nobody is waiting on it.</li>
+      <li><strong>Fast for feedback.</strong> Hovers and color changes take 200ms. Anything answering a click finishes within 300ms, and a press answers in 100ms.</li>
+      <li><strong>Slower for arrivals.</strong> Content rising into place on load takes 500ms. Nobody is waiting on it, but it plays on every visit, so it stays short.</li>
       <li><strong>Move less than you think.</strong> Entrances travel 8 to 16px. Hover zooms scale 2 to 3 percent.</li>
       <li><strong>Loop forever, or not at all.</strong> Animated SVGs in <code>public/</code> loop infinitely, checked by <code>npm run check:animations</code>.</li>
     </ul>

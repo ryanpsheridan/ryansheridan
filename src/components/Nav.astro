@@ -95,7 +95,7 @@ import ThemeToggle from "./ThemeToggle.astro";
     height: 1.5px;
     background: var(--color-text);
     transition:
-      transform var(--duration-moderate) var(--ease-standard),
+      transform var(--duration-moderate) var(--ease-emphasized),
       opacity var(--duration-moderate) var(--ease-standard);
   }
 
@@ -140,8 +140,10 @@ import ThemeToggle from "./ThemeToggle.astro";
     transition: color var(--duration-fast) var(--ease-standard);
   }
 
-  .menu-link:hover {
-    color: var(--color-text-muted);
+  @media (hover: hover) {
+    .menu-link:hover {
+      color: var(--color-text-muted);
+    }
   }
 
   .menu-link-external .arrow {
@@ -170,6 +172,10 @@ import ThemeToggle from "./ThemeToggle.astro";
     hamburger.setAttribute("aria-expanded", String(open));
     hamburger.setAttribute("aria-label", open ? "Close menu" : "Menu");
     document.body.style.overflow = open ? "hidden" : "";
+    // Smooth scrolling drives the window directly, so it has to stop too, or
+    // the wheel keeps moving the page behind the menu.
+    if (open) window.__lenis?.stop();
+    else window.__lenis?.start();
   }
 
   hamburger.addEventListener("click", () => setMenu(!overlay.classList.contains("open")));

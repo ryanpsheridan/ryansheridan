@@ -465,7 +465,7 @@ const allProjects: Project[] = [
           { src: "/project-ogc-before-mobile-home.webp", alt: "The old Ohio Golf Club homepage on a phone, with a membership hero and two buttons", caption: "Before: home" },
           { src: "/project-ogc-after-mobile-home.webp", alt: "The new Ohio Golf Club homepage on a phone, with a coming soon strip for the second location, a dark hero, and Book a Bay and See Memberships buttons", caption: "After: home" },
           { src: "/project-ogc-before-mobile-menu.webp", alt: "The old phone menu, a centered card of links over the homepage", caption: "Before: menu" },
-          { src: "/project-ogc-after-mobile-menu.webp", alt: "The new phone menu, a full-screen list of seven rows, with Leagues and Events, Contact and Log in as sections that open in place", caption: "After: menu" },
+          { src: "/project-ogc-after-mobile-menu.webp", alt: "The new phone menu, a full-screen list of seven rows, with a divider between the page links and the Contact, Call and Log in rows, and Leagues and Events, Contact and Log in as sections that open in place", caption: "After: menu" },
         ],
       },
       {

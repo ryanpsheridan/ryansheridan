@@ -260,9 +260,9 @@ export const motionTokens: TokenGroup[] = [
     tokens: [
       { name: "duration-instant", value: "100ms", description: "Press feedback, like a key nudging down." },
       { name: "duration-fast", value: "200ms", description: "Hover and color changes on links, buttons, and fields." },
-      { name: "duration-moderate", value: "300ms", description: "Overlays opening and closing: the menu, the lightbox, the blueprint." },
-      { name: "duration-slow", value: "400ms", description: "Image zoom on hover." },
-      { name: "duration-slower", value: "800ms", description: "Entrances, as content rises into place on load." },
+      { name: "duration-moderate", value: "300ms", description: "Overlays opening and closing (the menu, the lightbox, the blueprint bar) and image zoom on hover." },
+      { name: "duration-slow", value: "400ms", description: "The homepage headline's word roll, and the captions easing back beside it. Scroll-driven, never a reply to a click." },
+      { name: "duration-slower", value: "500ms", description: "Entrances, as content rises into place on load. Short, since it plays on every visit." },
     ],
   },
   {
@@ -270,7 +270,7 @@ export const motionTokens: TokenGroup[] = [
     title: "Easing",
     description: "Two curves. Standard for state changes, emphasized for anything that travels.",
     tokens: [
-      { name: "ease-standard", value: "ease", description: "Color, opacity, and border changes." },
+      { name: "ease-standard", value: "cubic-bezier(0.23, 1, 0.32, 1)", description: "Color, opacity, border, and small scale changes. Responds at once and settles quickly, so nothing reads as lag." },
       { name: "ease-emphasized", value: "cubic-bezier(0.2, 0.7, 0.2, 1)", description: "Movement: entrances, rolls, slides. Leaves fast and settles slowly." },
     ],
   },
