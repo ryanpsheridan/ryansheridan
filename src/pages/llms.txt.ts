@@ -25,7 +25,7 @@ He has 8+ years of experience across Commerce, BigCommerce, and TicketCity, plus
 - [Resume](${SITE_URL}/resume): Full work history and skills.
 - [Work](${SITE_URL}/work): Every case study, filterable by project type.
 - [Contact](${SITE_URL}/contact): Email and how to start a project.
-- [Start a project](${SITE_URL}/start-a-project): Intake form for new website projects.
+- [Start a project](${SITE_URL}/start-a-project): Intake form for new website, redesign, logo, and branding projects.
 
 ## Case studies
 

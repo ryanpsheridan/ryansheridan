@@ -10,18 +10,19 @@ import { projects } from "../data/projects";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mvzennjv";
 
-const pageTitle = "Start a Website Project | Ryan Sheridan, Austin Web Designer";
+const pageTitle = "Start a Project | Ryan Sheridan, Austin Web & Brand Designer";
 const pageDescription =
-  "Planning a new website or redesign? Tell me about your business and goals. Design-first web design and development from Austin, TX, with technical SEO built in from day one.";
+  "Need a new website, a redesign, or a logo? Tell me about your business and goals. Web design, development, and branding from Austin, TX, with technical SEO built in.";
 
 const email = "ryansheridandesign@gmail.com";
 
-// Small business sites, the closest match to who lands here. A one-liner
+// Small business work, the closest match to who lands here: mostly sites,
+// with a branding project so a logo request feels welcome too. A one-liner
 // each, since the project descriptions are written for search results.
 const featuredWork = [
-  { slug: "ohio-golf-club", blurb: "Redesign, a CMS the staff update themselves, and search fixes" },
-  { slug: "mc-salon-spa-studio", blurb: "Rebuilt from Wix with an online store for salon products" },
-  { slug: "five-star-vacation-home-rental", blurb: "High-end rentals across Austin and the Hill Country" },
+  { slug: "ohio-golf-club", blurb: "Website redesign, a CMS the staff update themselves, and search fixes" },
+  { slug: "rhow-coffee", blurb: "Brand identity for a coffee shop: swan mark, logo suite, and palette" },
+  { slug: "mc-salon-spa-studio", blurb: "Website rebuilt from Wix with an online store for salon products" },
 ]
   .map(({ slug, blurb }) => ({ project: projects.find((p) => p.slug === slug), blurb }))
   .filter((w): w is { project: NonNullable<typeof w.project>; blurb: string } => Boolean(w.project));
@@ -35,14 +36,14 @@ const steps = [
 const faqs = [
   {
     q: "What kind of projects do you take on?",
-    a: "Mostly websites: marketing sites, small business sites, portfolios, and redesigns of sites that have outgrown themselves. I also take on branding and marketing design work, either on its own or alongside a new site.",
+    a: "Websites, redesigns, logos, and brand identities, mostly for small businesses. That includes marketing sites, portfolios, sites that have outgrown themselves, and marketing design like flyers and campaign graphics. Branding can be its own project or part of a new site.",
   },
   {
-    q: "Do you design, build, or both?",
+    q: "Do you design websites, build them, or both?",
     a: "Both. Some projects are design only, handed off to your developer or team. Others I design and build end to end. Either way, the design is made with how it will actually be built in mind.",
   },
   {
-    q: "What does \"design-first, with technical SEO built in\" mean?",
+    q: "What does \"technical SEO built in\" mean?",
     a: "The work starts with how your site looks, reads, and feels, because that is what earns trust. Underneath, the structure is set up so search engines can find and understand it: clean markup, fast pages, sensible URLs, metadata, and structured data. SEO shapes the foundation instead of getting bolted on after launch.",
   },
   {
@@ -59,8 +60,8 @@ const structuredData = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Website design and development",
-    serviceType: "Web design",
+    name: "Website design, development, and branding",
+    serviceType: ["Web design", "Web development", "Logo design", "Brand identity"],
     description: pageDescription,
     url: "https://ryansheridan.studio/start-a-project/",
     provider: {
@@ -86,7 +87,7 @@ const structuredData = [
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://ryansheridan.studio/" },
       { "@type": "ListItem", position: 2, name: "Contact", item: "https://ryansheridan.studio/contact" },
-      { "@type": "ListItem", position: 3, name: "Start a website project" },
+      { "@type": "ListItem", position: 3, name: "Start a project" },
     ],
   },
   {
@@ -107,7 +108,7 @@ const structuredData = [
   <main id="main" class="questions-page">
     <Breadcrumbs
       class="page-crumbs"
-      items={[{ label: "Home", href: "/" }, { label: "Contact", href: "/contact" }, { label: "Start a website project" }]}
+      items={[{ label: "Home", href: "/" }, { label: "Contact", href: "/contact" }, { label: "Start a project" }]}
     />
 
     <header class="questions-hero">
@@ -118,13 +119,13 @@ const structuredData = [
           <p class="hello-status"><span class="status-dot" aria-hidden="true"></span>Taking on new projects</p>
         </div>
       </div>
-      <p class="overline" id="hero-overline">Website design &amp; development</p>
-      <h1>Let's build a website you're proud to send people to.</h1>
+      <p class="overline" id="hero-overline">Websites, logos &amp; branding</p>
+      <h1>Let's make something you're proud to show people.</h1>
       <p class="intro">
-        I'm a principal designer near Austin. I've designed websites and design
-        systems for brands like BigCommerce and Feedonomics, and I design and
-        build sites for local businesses too: sites that look sharp, are easy
-        to update, and have technical SEO built in from day one.
+        I'm a principal designer near Austin. I've designed websites, brands,
+        and design systems for companies like BigCommerce and Feedonomics, and
+        I work with local businesses too. Whether you need a new website, a
+        redesign, or a logo to get started, tell me what you're after.
       </p>
       <div class="hero-ctas">
         <Button href="#start" size="lg" arrow="right">Tell me about your project</Button>
@@ -135,7 +136,7 @@ const structuredData = [
     {featuredWork.length > 0 && (
       <section class="recent-work" aria-labelledby="work-heading">
         <div class="section-head">
-          <h2 id="work-heading">Recent websites</h2>
+          <h2 id="work-heading">Recent work</h2>
           <a href="/work" class="link-quiet">All work <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </div>
         <ul class="work-grid">
@@ -166,10 +167,6 @@ const structuredData = [
     <div class="form-intro" id="start">
       <h2>Tell me about your project</h2>
       <p>Only your email is required. Everything else helps, but skip what you're unsure of.</p>
-      <p class="aside">
-        Websites are my focus, but I also take on branding and marketing design
-        work. If that's what you're after, this form works for that too.
-      </p>
     </div>
 
     <form
@@ -178,7 +175,7 @@ const structuredData = [
       action={FORMSPREE_ENDPOINT}
       method="POST"
     >
-      <input type="hidden" name="_subject" value="New website project inquiry" />
+      <input type="hidden" name="_subject" value="New project inquiry" />
 
       <section class="form-section" aria-labelledby="step-basics">
         <h2 id="step-basics"><span class="step">1</span> The basics</h2>
@@ -199,12 +196,16 @@ const structuredData = [
           <legend class="field-label">What do you need help with?</legend>
           <div class="choice-group cols-2">
             <label class="choice">
-              <input type="checkbox" name="Project type" value="New website" />
+              <input type="checkbox" name="Project type" value="New website" data-website />
               New website
             </label>
             <label class="choice">
-              <input type="checkbox" name="Project type" value="Website redesign" />
+              <input type="checkbox" name="Project type" value="Website redesign" data-website />
               Website redesign
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="Project type" value="Logo" />
+              Logo
             </label>
             <label class="choice">
               <input type="checkbox" name="Project type" value="Branding / identity" />
@@ -213,6 +214,10 @@ const structuredData = [
             <label class="choice">
               <input type="checkbox" name="Project type" value="Marketing / campaign design" />
               Marketing / campaign design
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="Project type" value="Not sure yet" />
+              Not sure yet
             </label>
           </div>
         </fieldset>
@@ -244,14 +249,14 @@ const structuredData = [
             <p class="field-note">
               Paste in an existing brief, use your phone's dictation, or just
               start typing. Helpful things to touch on: what your business
-              does, who it's for, what the site needs to do, sites you like the
-              look of, your timeline, and a rough budget.
+              does, who it's for, what you need, examples you like the look
+              of, your timeline, and a rough budget.
             </p>
             <textarea class="input" id="brain-dump" name="Brain dump" rows="14" required></textarea>
           </div>
 
           <div class="field">
-            <label class="field-label" for="dump-current-site">Current website, if you have one</label>
+            <label class="field-label" for="dump-current-site">Current website or social page, if you have one</label>
             <input type="text" class="input" id="dump-current-site" name="Current website" inputmode="url" placeholder="yourbusiness.com" />
           </div>
         </section>
@@ -269,7 +274,7 @@ const structuredData = [
               <input type="text" class="input" id="business-name" name="Business name" autocomplete="organization" />
             </div>
             <div class="field">
-              <label class="field-label" for="current-site">Current website, if any</label>
+              <label class="field-label" for="current-site">Current website or social page</label>
               <input type="text" class="input" id="current-site" name="Current website" inputmode="url" placeholder="yourbusiness.com" />
             </div>
           </div>
@@ -285,7 +290,7 @@ const structuredData = [
           </div>
         </section>
 
-        <section class="form-section" aria-labelledby="step-site">
+        <fieldset id="website-section" class="form-section route-panel" aria-labelledby="step-site">
           <h2 id="step-site"><span class="step">4</span> The website</h2>
 
           <fieldset class="field">
@@ -356,7 +361,43 @@ const structuredData = [
               <input type="text" class="input" id="pages-other" name="Other pages" placeholder="e.g. Pricing, FAQ, Careers" />
             </div>
           </fieldset>
-        </section>
+
+          <fieldset class="field">
+            <legend class="field-label">After launch, who handles updates?</legend>
+            <div class="choice-group">
+              <label class="choice">
+                <input type="radio" name="Ongoing updates" value="Ryan handles updates" />
+                I'd like you to handle them
+              </label>
+              <label class="choice">
+                <input type="radio" name="Ongoing updates" value="Wants to edit some content themselves" />
+                I'd like to edit some things myself
+              </label>
+              <label class="choice">
+                <input type="radio" name="Ongoing updates" value="Not sure yet" />
+                Not sure yet
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">Do you own a domain for this?</legend>
+            <div class="choice-group cols-3">
+              <label class="choice">
+                <input type="radio" name="Domain owned" value="Yes" />
+                Yes
+              </label>
+              <label class="choice">
+                <input type="radio" name="Domain owned" value="No" />
+                No
+              </label>
+              <label class="choice">
+                <input type="radio" name="Domain owned" value="Not sure" />
+                Not sure
+              </label>
+            </div>
+          </fieldset>
+        </fieldset>
 
         <section class="form-section" aria-labelledby="step-look">
           <h2 id="step-look"><span class="step">5</span> Look &amp; feel</h2>
@@ -380,11 +421,11 @@ const structuredData = [
           </fieldset>
 
           <div class="field">
-            <label class="field-label" for="reference-sites">Sites you like the look of</label>
+            <label class="field-label" for="reference-sites">Examples you like the look of</label>
             <p class="field-note">
-              One of the most useful things you can share. A couple of links,
-              even just for a color palette or layout you like, tells me more
-              than a description alone.
+              One of the most useful things you can share. A couple of links to
+              websites, logos, or brands you like, even just for a color or
+              layout, tells me more than a description alone.
             </p>
             <textarea class="input"
               id="reference-sites"
@@ -399,7 +440,7 @@ const structuredData = [
           <h2 id="step-logistics"><span class="step">6</span> Logistics</h2>
 
           <fieldset class="field">
-            <legend class="field-label">When would you like it live?</legend>
+            <legend class="field-label">When do you need it?</legend>
             <div class="choice-group cols-2">
               <label class="choice">
                 <input type="radio" name="Timeline" value="As soon as possible" />
@@ -447,42 +488,6 @@ const structuredData = [
               <label class="choice">
                 <input type="radio" name="Budget" value="Not sure yet" />
                 Not sure yet
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset class="field">
-            <legend class="field-label">After launch, who handles updates?</legend>
-            <div class="choice-group">
-              <label class="choice">
-                <input type="radio" name="Ongoing updates" value="Ryan handles updates" />
-                I'd like you to handle them
-              </label>
-              <label class="choice">
-                <input type="radio" name="Ongoing updates" value="Wants to edit some content themselves" />
-                I'd like to edit some things myself
-              </label>
-              <label class="choice">
-                <input type="radio" name="Ongoing updates" value="Not sure yet" />
-                Not sure yet
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset class="field">
-            <legend class="field-label">Do you own a domain for this?</legend>
-            <div class="choice-group cols-3">
-              <label class="choice">
-                <input type="radio" name="Domain owned" value="Yes" />
-                Yes
-              </label>
-              <label class="choice">
-                <input type="radio" name="Domain owned" value="No" />
-                No
-              </label>
-              <label class="choice">
-                <input type="radio" name="Domain owned" value="Not sure" />
-                Not sure
               </label>
             </div>
           </fieldset>
@@ -567,6 +572,27 @@ const structuredData = [
     });
   });
 
+  // The website questions show only when a website is on the table, or
+  // nothing is picked yet. Hidden means disabled, so those answers never
+  // reach Formspree. Visible guided steps are renumbered to stay in order.
+  const websiteSection = document.getElementById("website-section") as HTMLFieldSetElement | null;
+  const typeBoxes = document.querySelectorAll<HTMLInputElement>('input[name="Project type"]');
+  function syncWebsiteSection() {
+    if (!websiteSection) return;
+    const checked = [...typeBoxes].filter((b) => b.checked);
+    const show = checked.length === 0 || checked.some((b) => b.hasAttribute("data-website") || b.value === "Not sure yet");
+    websiteSection.hidden = !show;
+    websiteSection.disabled = !show;
+    let n = 3;
+    document.querySelectorAll<HTMLElement>("#route-guided .form-section").forEach((section) => {
+      if (section.hidden) return;
+      const step = section.querySelector(".step");
+      if (step) step.textContent = String(n++);
+    });
+  }
+  typeBoxes.forEach((box) => box.addEventListener("change", syncWebsiteSection));
+  syncWebsiteSection();
+
   const toolsWrap = document.getElementById("tools-wrap");
   const toolTriggers = document.querySelectorAll<HTMLInputElement>('input[data-reveals="tools"]');
   toolTriggers.forEach((box) => {
@@ -590,7 +616,7 @@ const structuredData = [
 
     const data = new FormData(form);
     const who = String(data.get("Business name") || data.get("Name") || data.get("_replyto") || "").trim();
-    if (who) data.set("_subject", `New website project inquiry: ${who}`);
+    if (who) data.set("_subject", `New project inquiry: ${who}`);
 
     const fail = (message = "Something went wrong. Please try again or email me directly.") => {
       if (status) status.textContent = message;
