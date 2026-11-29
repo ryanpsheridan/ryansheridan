@@ -14,8 +14,6 @@ const pageTitle = "Start a Project | Ryan Sheridan, Austin Web & Brand Designer"
 const pageDescription =
   "Need a new website, a redesign, or a logo? Tell me about your business and goals. Web design, development, and branding from Austin, TX, with technical SEO built in.";
 
-const email = "ryansheridandesign@gmail.com";
-
 // Small business work, the closest match to who lands here: mostly sites,
 // with a branding project so a logo request feels welcome too. A one-liner
 // each, since the project descriptions are written for search results.
@@ -120,16 +118,15 @@ const structuredData = [
         </div>
       </div>
       <p class="overline" id="hero-overline">Websites, logos &amp; branding</p>
-      <h1>Let's make something you're proud to show people.</h1>
+      <h1>Tell me what you're working on.</h1>
       <p class="intro">
-        I'm a principal designer near Austin. I've designed websites, brands,
-        and design systems for companies like BigCommerce and Feedonomics, and
-        I work with local businesses too. Whether you need a new website, a
-        redesign, or a logo to get started, tell me what you're after.
+        I'm Ryan, a designer near Austin. I design and build websites and
+        create logos and brand identities, mostly for small businesses. Share
+        a few details about what you need and I'll get back to you within two
+        business days.
       </p>
       <div class="hero-ctas">
         <Button href="#start" size="lg" arrow="right">Tell me about your project</Button>
-        <a href={`mailto:${email}`} class="link-quiet">Rather email? {email}</a>
       </div>
     </header>
 
@@ -166,7 +163,7 @@ const structuredData = [
 
     <div class="form-intro" id="start">
       <h2>Tell me about your project</h2>
-      <p>Only your email is required. Everything else helps, but skip what you're unsure of.</p>
+      <p>A few short steps, about two to five minutes. Only your email is required.</p>
     </div>
 
     <form
@@ -177,8 +174,16 @@ const structuredData = [
     >
       <input type="hidden" name="_subject" value="New project inquiry" />
 
-      <section class="form-section" aria-labelledby="step-basics">
-        <h2 id="step-basics"><span class="step">1</span> The basics</h2>
+      <div class="form-progress" hidden>
+        <p class="progress-label" aria-live="polite">
+          <span class="progress-count"></span>
+          <span class="progress-name"></span>
+        </p>
+        <div class="progress-track" aria-hidden="true"><span class="progress-fill"></span></div>
+      </div>
+
+      <section class="form-section" aria-labelledby="step-basics" data-step-name="The basics">
+        <h2 id="step-basics" tabindex="-1">The basics</h2>
 
         <div class="field-row">
           <div class="field">
@@ -223,13 +228,13 @@ const structuredData = [
         </fieldset>
       </section>
 
-      <section class="form-section" aria-labelledby="step-route">
-        <h2 id="step-route"><span class="step">2</span> How do you want to share the details?</h2>
+      <section class="form-section" aria-labelledby="step-route" data-step-name="How to share">
+        <h2 id="step-route" tabindex="-1">How do you want to share the details?</h2>
 
         <fieldset class="field route-picker">
           <legend class="visually-hidden">Choose how to share project details</legend>
           <label class="choice-card">
-            <input type="radio" name="Route" value="Guided questions" />
+            <input type="radio" name="Route" value="Guided questions" required />
             <span class="choice-card-title">Answer a few questions</span>
             <span class="choice-card-desc">About five minutes. Mostly checkboxes, skip anything you're unsure of.</span>
           </label>
@@ -243,7 +248,8 @@ const structuredData = [
 
       <fieldset id="route-dump" class="route-panel" hidden disabled>
         <legend class="visually-hidden">Tell me everything</legend>
-        <section class="form-section">
+        <section class="form-section" aria-labelledby="step-dump" data-step-name="Your project">
+          <h2 id="step-dump" tabindex="-1">Tell me everything</h2>
           <div class="field">
             <label class="field-label" for="brain-dump">Tell me about the project <span class="required-marker">*</span></label>
             <p class="field-note">
@@ -265,8 +271,8 @@ const structuredData = [
       <fieldset id="route-guided" class="route-panel" hidden disabled>
         <legend class="visually-hidden">Guided questions</legend>
 
-        <section class="form-section" aria-labelledby="step-business">
-          <h2 id="step-business"><span class="step">3</span> Your business</h2>
+        <section class="form-section" aria-labelledby="step-business" data-step-name="Your business">
+          <h2 id="step-business" tabindex="-1">Your business</h2>
 
           <div class="field-row">
             <div class="field">
@@ -290,8 +296,8 @@ const structuredData = [
           </div>
         </section>
 
-        <fieldset id="website-section" class="form-section route-panel" aria-labelledby="step-site">
-          <h2 id="step-site"><span class="step">4</span> The website</h2>
+        <fieldset id="website-section" class="form-section route-panel" aria-labelledby="step-site" data-step-name="The website">
+          <h2 id="step-site" tabindex="-1">The website</h2>
 
           <fieldset class="field">
             <legend class="field-label">What should the site help you do?</legend>
@@ -399,8 +405,8 @@ const structuredData = [
           </fieldset>
         </fieldset>
 
-        <section class="form-section" aria-labelledby="step-look">
-          <h2 id="step-look"><span class="step">5</span> Look &amp; feel</h2>
+        <section class="form-section" aria-labelledby="step-look" data-step-name="Look & feel">
+          <h2 id="step-look" tabindex="-1">Look &amp; feel</h2>
 
           <fieldset class="field">
             <legend class="field-label">Where is your branding at? (logo, colors, fonts)</legend>
@@ -436,8 +442,8 @@ const structuredData = [
           </div>
         </section>
 
-        <section class="form-section" aria-labelledby="step-logistics">
-          <h2 id="step-logistics"><span class="step">6</span> Logistics</h2>
+        <section class="form-section" aria-labelledby="step-logistics" data-step-name="Logistics">
+          <h2 id="step-logistics" tabindex="-1">Logistics</h2>
 
           <fieldset class="field">
             <legend class="field-label">When do you need it?</legend>
@@ -500,12 +506,18 @@ const structuredData = [
         </section>
       </fieldset>
 
-      <div class="submit-wrap" hidden>
-        <button type="submit" class="submit-button btn btn-primary btn-lg">
+      <div class="form-nav">
+        <button type="button" class="btn btn-secondary nav-back" hidden>
+          <span class="arrow" aria-hidden="true">&larr;</span> Back
+        </button>
+        <button type="button" class="btn btn-primary nav-next">
+          Next <span class="arrow" aria-hidden="true">&rarr;</span>
+        </button>
+        <button type="submit" class="submit-button btn btn-primary" hidden>
           Send it over <span class="arrow" aria-hidden="true">&rarr;</span>
         </button>
-        <p class="submit-status" role="status" aria-live="polite"></p>
       </div>
+      <p class="submit-status" role="status" aria-live="polite"></p>
     </form>
 
     <div class="thank-you" hidden tabindex="-1">
@@ -541,7 +553,6 @@ const structuredData = [
   }
   const status = document.querySelector(".submit-status");
   const thankYou = document.querySelector<HTMLElement>(".thank-you");
-  const submitWrap = document.querySelector<HTMLElement>(".submit-wrap");
 
   const emailField = document.getElementById("reply-email") as HTMLInputElement | null;
   const emailError = document.getElementById("email-error");
@@ -568,13 +579,13 @@ const structuredData = [
         panel?.toggleAttribute("hidden", !active);
         if (panel) panel.disabled = !active;
       }
-      submitWrap?.removeAttribute("hidden");
+      renderStep();
     });
   });
 
   // The website questions show only when a website is on the table, or
   // nothing is picked yet. Hidden means disabled, so those answers never
-  // reach Formspree. Visible guided steps are renumbered to stay in order.
+  // reach Formspree.
   const websiteSection = document.getElementById("website-section") as HTMLFieldSetElement | null;
   const typeBoxes = document.querySelectorAll<HTMLInputElement>('input[name="Project type"]');
   function syncWebsiteSection() {
@@ -583,15 +594,91 @@ const structuredData = [
     const show = checked.length === 0 || checked.some((b) => b.hasAttribute("data-website") || b.value === "Not sure yet");
     websiteSection.hidden = !show;
     websiteSection.disabled = !show;
-    let n = 3;
-    document.querySelectorAll<HTMLElement>("#route-guided .form-section").forEach((section) => {
-      if (section.hidden) return;
-      const step = section.querySelector(".step");
-      if (step) step.textContent = String(n++);
+  }
+  typeBoxes.forEach((box) =>
+    box.addEventListener("change", () => {
+      syncWebsiteSection();
+      renderStep();
+    }),
+  );
+
+  // One section per screen, with a step count and bar, so it's clear how
+  // long the form is. Until a route is picked, the count assumes the guided
+  // questions, the longer of the two.
+  const progress = form?.querySelector<HTMLElement>(".form-progress");
+  const progressCount = form?.querySelector(".progress-count");
+  const progressName = form?.querySelector(".progress-name");
+  const progressFill = form?.querySelector<HTMLElement>(".progress-fill");
+  const backButton = form?.querySelector<HTMLButtonElement>(".nav-back");
+  const nextButton = form?.querySelector<HTMLButtonElement>(".nav-next");
+  const sendButton = form?.querySelector<HTMLButtonElement>(".submit-button");
+  const allSteps = [...(form?.querySelectorAll<HTMLElement>(".form-section") ?? [])];
+  let current = 0;
+
+  function stepList(): HTMLElement[] {
+    const route = form?.querySelector<HTMLInputElement>('input[name="Route"]:checked')?.value ?? "Guided questions";
+    const panel = panels[route];
+    return allSteps.filter((step) => {
+      if (step.hidden) return false;
+      const routePanel = step.closest<HTMLElement>(".route-panel:not(.form-section)");
+      return !routePanel || routePanel === panel;
     });
   }
-  typeBoxes.forEach((box) => box.addEventListener("change", syncWebsiteSection));
-  syncWebsiteSection();
+
+  function renderStep(focus = false) {
+    if (!form) return;
+    const list = stepList();
+    current = Math.min(current, list.length - 1);
+    const step = list[current];
+    allSteps.forEach((s) => s.classList.toggle("is-current", s === step));
+    // Show the active route's panel while one of its steps is on screen.
+    for (const panel of Object.values(panels)) {
+      if (panel && !panel.disabled) panel.hidden = !panel.contains(step);
+    }
+    const last = current === list.length - 1;
+    if (progressCount) progressCount.textContent = `Step ${current + 1} of ${list.length}`;
+    if (progressName) progressName.textContent = step?.dataset.stepName ?? "";
+    if (progressFill) progressFill.style.width = `${((current + 1) / list.length) * 100}%`;
+    if (backButton) backButton.hidden = current === 0;
+    if (nextButton) nextButton.hidden = last;
+    if (sendButton) sendButton.hidden = !last;
+    if (focus) {
+      step?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+      const top = form.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.4) form.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function stepIsValid(): boolean {
+    const step = stepList()[current];
+    const fields = step?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea") ?? [];
+    for (const field of fields) {
+      if (!field.disabled && !field.checkValidity()) {
+        field.reportValidity();
+        if (field === emailField) syncEmailError();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function goNext() {
+    if (!stepIsValid()) return;
+    current++;
+    renderStep(true);
+  }
+
+  if (form) {
+    form.classList.add("is-stepped");
+    progress?.removeAttribute("hidden");
+    syncWebsiteSection();
+    renderStep();
+  }
+  nextButton?.addEventListener("click", goNext);
+  backButton?.addEventListener("click", () => {
+    current = Math.max(0, current - 1);
+    renderStep(true);
+  });
 
   const toolsWrap = document.getElementById("tools-wrap");
   const toolTriggers = document.querySelectorAll<HTMLInputElement>('input[data-reveals="tools"]');
@@ -609,6 +696,10 @@ const structuredData = [
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (current < stepList().length - 1) {
+      goNext();
+      return;
+    }
 
     const submitButton = form.querySelector<HTMLButtonElement>(".submit-button");
     if (submitButton) submitButton.disabled = true;
@@ -618,7 +709,7 @@ const structuredData = [
     const who = String(data.get("Business name") || data.get("Name") || data.get("_replyto") || "").trim();
     if (who) data.set("_subject", `New project inquiry: ${who}`);
 
-    const fail = (message = "Something went wrong. Please try again or email me directly.") => {
+    const fail = (message = "Something went wrong. Please try again, or email me at ryansheridandesign@gmail.com.") => {
       if (status) status.textContent = message;
       if (submitButton) submitButton.disabled = false;
     };
@@ -849,7 +940,7 @@ const structuredData = [
 
   .form-intro {
     scroll-margin-top: var(--space-6);
-    margin-bottom: var(--space-7);
+    margin-bottom: var(--space-5);
   }
 
   .form-intro h2 {
@@ -914,8 +1005,84 @@ const structuredData = [
     gap: var(--space-3);
   }
 
-  .submit-wrap {
-    margin-top: var(--space-7);
+  /* The form sits in a card, one step at a time, with a progress bar. */
+  .questions-form {
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    background: var(--color-bg);
+    scroll-margin-top: var(--space-8);
+  }
+
+  .form-progress {
+    margin-bottom: var(--space-5);
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .progress-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--color-text);
+    border-radius: inherit;
+    transition: width var(--duration-moderate) var(--ease-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress-fill {
+      transition: none;
+    }
+  }
+
+  .questions-form.is-stepped .form-section:not(.is-current) {
+    display: none;
+  }
+
+  .questions-form.is-stepped .form-section {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .questions-form .form-section h2:focus {
+    outline: none;
+  }
+
+  .form-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .form-nav .nav-back {
+    margin-right: auto;
+  }
+
+  .form-nav [hidden] {
+    display: none;
+  }
+
+  .submit-status:empty {
+    display: none;
   }
 
   .submit-status {
@@ -951,6 +1118,11 @@ const structuredData = [
   }
 
   @media (max-width: 640px) {
+    .questions-form {
+      padding: var(--space-4);
+      margin-inline: calc(var(--space-2) * -1);
+    }
+
     .route-picker,
     .steps {
       grid-template-columns: 1fr;
