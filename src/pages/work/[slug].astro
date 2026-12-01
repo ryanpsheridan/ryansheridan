@@ -872,7 +872,7 @@ const schema = [
     align-items: start;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 768px) {
     .image-grid.is-four-up {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -975,8 +975,8 @@ const schema = [
   }
 
   .carousel-track:focus-visible {
-    outline: 1px solid var(--color-text);
-    outline-offset: 4px;
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
   }
 
   .carousel-item {
@@ -995,7 +995,7 @@ const schema = [
 
   .carousel.is-contained .carousel-item :global(img) {
     object-fit: contain;
-    background: #1e1e1e;
+    background: var(--color-surface);
   }
 
   .carousel.is-crop-top .carousel-item :global(img) {
@@ -1029,8 +1029,21 @@ const schema = [
   }
 
   @media (max-width: 1024px) {
+    /* Once the sidebar stacks, the article spans the whole page frame, so
+       the track runs out through the gutter to the screen edge. Slides
+       bleed off both sides instead of being clipped at the column, while
+       the first and last slide still rest on the content edge. The padding
+       matches the pulled-back margin, so slide widths don't change. */
     .carousel-track {
       grid-auto-columns: calc((100% - var(--space-3)) / 2);
+      margin-inline: calc(var(--page-padding) * -1);
+      padding-inline: var(--page-padding);
+      scroll-padding-inline: var(--page-padding);
+    }
+
+    /* The track now meets the screen edge, so its ring sits inside it. */
+    .carousel-track:focus-visible {
+      outline-offset: calc(var(--focus-width) * -1);
     }
   }
 
@@ -1121,8 +1134,8 @@ const schema = [
 
   .component-table-group h3 {
     font-size: var(--text-l);
-    font-weight: 300;
-    letter-spacing: -0.01em;
+    font-weight: var(--weight-light);
+    letter-spacing: var(--tracking-snug);
     color: var(--color-text);
     margin: 0;
   }
