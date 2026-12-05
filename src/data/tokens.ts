@@ -37,17 +37,17 @@ export const colorTokens: TokenGroup[] = [
     description:
       "Navy on stone by day, stone on navy by night. Neutrals carry text, surfaces, and every boundary between them.",
     tokens: [
-      { name: "color-bg", value: "#f6f4f0", dark: "#1c2a3f", description: "Page background, and text set on a solid --color-text fill." },
-      { name: "color-surface", value: "#ece8e1", dark: "#24364f", description: "Quiet fill behind thumbnails while they load, and the selected choice card." },
-      { name: "color-text", value: "#1c2a3f", dark: "#f6f4f0", description: "Headings, primary text, icons, and the fill of primary buttons. Full stone on dark, so headings stand above the copy under them." },
-      { name: "color-text-body", value: "#1c2a3f", dark: "#cbd3de", description: "Running copy: paragraphs and lists. The same ink as --color-text on light; a step down on dark, where full stone across a long passage glares and flattens the hierarchy." },
+      { name: "color-bg", value: "#f6f4f0", dark: "#131d2e", description: "Page background, and text set on a solid --color-text fill." },
+      { name: "color-surface", value: "#ece8e1", dark: "#1b2940", description: "Quiet fill behind thumbnails while they load, and the selected choice card." },
+      { name: "color-text", value: "#131d2e", dark: "#f6f4f0", description: "Headings, primary text, icons, and the fill of primary buttons. Full stone on dark, so headings stand above the copy under them." },
+      { name: "color-text-body", value: "#131d2e", dark: "#cbd3de", description: "Running copy: paragraphs and lists. The same ink as --color-text on light; a step down on dark, where full stone across a long passage glares and flattens the hierarchy." },
       { name: "color-text-muted", value: "#535c6a", dark: "#a9b4c4", description: "Secondary copy, metadata, and resting quiet links. Safe for long passages." },
       { name: "color-text-quiet", value: "#68707d", dark: "#929eb1", description: "The words in a large headline that hold still while another word changes. Clears AA against the page and still reads as different from --color-text. For display sizes only; use --color-text-muted for body copy." },
       { name: "color-placeholder", value: "#68707d", dark: "#929eb1", description: "Placeholder text in fields. Readable without passing for a typed answer." },
-      { name: "color-border", value: "#e2ddd4", dark: "#2e4260", description: "Hairlines that divide content: rules, card edges, badge outlines. Decorative only." },
+      { name: "color-border", value: "#e2ddd4", dark: "#263753", description: "Hairlines that divide content: rules, card edges, badge outlines. Decorative only." },
       { name: "color-border-strong", value: "#878c95", dark: "#7a8ca8", description: "The edge of anything you can type into or press. Holds the 3:1 WCAG asks of control boundaries." },
-      { name: "color-inverse-hover", value: "#33496b", dark: "#d6d0c5", description: "Hover fill for primary buttons." },
-      { name: "color-media-edge", value: "transparent", dark: "#33496a", description: "Hairline drawn inside images and embeds on the dark theme, so a light screenshot reads as a framed object rather than a hole in the page. Invisible on light." },
+      { name: "color-inverse-hover", value: "#2a3d5c", dark: "#d6d0c5", description: "Hover fill for primary buttons." },
+      { name: "color-media-edge", value: "transparent", dark: "#2b3d59", description: "Hairline drawn inside images and embeds on the dark theme, so a light screenshot reads as a framed object rather than a hole in the page. Invisible on light." },
       { name: "color-scrim", value: "rgba(14, 21, 32, 0.9)", dark: "rgba(10, 16, 26, 0.92)", description: "Backdrop behind the lightbox." },
     ],
   },
@@ -60,7 +60,7 @@ export const colorTokens: TokenGroup[] = [
       { name: "color-link", value: "#1c4ed8", dark: "#9db8ff", description: "Links inside running text." },
       { name: "color-link-hover", value: "#14379b", dark: "#c3d3ff", description: "Link hover and active." },
       { name: "color-link-subtle", value: "#a8bcf1", dark: "#3d5583", description: "Resting underline under inline links. Decorative; the link is also told apart by its underline." },
-      { name: "color-focus", value: "#1c2a3f", dark: "#f6f4f0", description: "Focus ring on every interactive element." },
+      { name: "color-focus", value: "#131d2e", dark: "#f6f4f0", description: "Focus ring on every interactive element." },
       { name: "color-blueprint", value: "#1c4ed8", dark: "#3a6af0", description: "The blueprint overlay: spec lines, tags, and its floating bar. A saturated blue in both themes so white type holds on it." },
       { name: "color-on-blueprint", value: "#ffffff", dark: "#ffffff", description: "Text and icons set on a --color-blueprint fill." },
     ],
@@ -235,7 +235,7 @@ export const shapeTokens: TokenGroup[] = [
     description:
       "The site is flat. Depth is reserved for the one thing that floats over content: the blueprint bar.",
     tokens: [
-      { name: "shadow-overlay", value: "0 8px 24px rgba(28, 42, 63, 0.14)", dark: "0 8px 24px rgba(8, 13, 22, 0.6)", description: "Floating bars and popovers. Deeper on dark, where a light shadow vanishes." },
+      { name: "shadow-overlay", value: "0 8px 24px rgba(19, 29, 46, 0.14)", dark: "0 8px 24px rgba(8, 13, 22, 0.6)", description: "Floating bars and popovers. Deeper on dark, where a light shadow vanishes." },
     ],
   },
   {

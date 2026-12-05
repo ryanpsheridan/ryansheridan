@@ -16,7 +16,7 @@ const isHex = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
 // Each swatch is painted with its literal value and scored against the page
 // of its own theme, so both columns read correctly whichever theme is on.
 const LIGHT_BG = "#f6f4f0";
-const DARK_BG = "#1c2a3f";
+const DARK_BG = "#131d2e";
 ---
 
 <section class="ds-tokens" id={group.id} aria-labelledby={`${group.id}-title`}>
@@ -142,13 +142,13 @@ const DARK_BG = "#1c2a3f";
   }
 
   .is-light .ratio {
-    color: #1c2a3f;
+    color: #131d2e;
     background: #f6f4f0;
   }
 
   .is-dark .ratio {
     color: #f6f4f0;
-    background: #1c2a3f;
+    background: #131d2e;
   }
 
   .dark-value {

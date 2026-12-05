@@ -85,7 +85,7 @@ const jsonLd = noindex
             if (localStorage.getItem("theme") === "dark") theme = "dark";
           } catch {}
           root.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#1c2a3f" : "#f6f4f0");
+          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#131d2e" : "#f6f4f0");
         };
         apply();
         addEventListener("storage", (e) => e.key === "theme" && apply());
