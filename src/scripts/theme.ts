@@ -5,8 +5,8 @@
  * keeps `<html data-theme>` current. This module only records a pick and lets
  * each control mirror the result.
  *
- * Light is the default, so only a dark pick is stored. Toggling back to
- * light clears it.
+ * Every pick is stored, light included, so a page that opens dark by default
+ * (Layout's defaultTheme) still remembers a visitor who chose light.
  */
 
 export type Theme = "light" | "dark";
@@ -41,8 +41,7 @@ function applyTheme(theme: Theme) {
  */
 export function setTheme(theme: Theme, from?: Element) {
   try {
-    if (theme === "light") localStorage.removeItem("theme");
-    else localStorage.setItem("theme", theme);
+    localStorage.setItem("theme", theme);
   } catch {
     // Storage blocked (private mode, site data off): the switch still works for this page.
   }
