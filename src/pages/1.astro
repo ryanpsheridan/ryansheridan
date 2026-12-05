@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import IntroLoader from "../components/IntroLoader.astro";
+import HomeSplit from "../components/HomeSplit.astro";
+import Palette from "../components/Palette.astro";
+
+/*
+  Palette exploration 1: Paper and Ink. The live homepage with a warm paper
+  white and a faded navy ink in place of white and black. Color only; the
+  layout and every component are untouched.
+  Out of search (noindex, and not in the sitemap allowlist).
+*/
+const light = {
+  "color-bg": "#f7f5f0",
+  "color-surface": "#eeebe4",
+  "color-text": "#1c2536",
+  "color-text-body": "#1c2536",
+  "color-text-muted": "#545b68",
+  "color-text-quiet": "#686e7c",
+  "color-placeholder": "#686e7c",
+  "color-border": "#e2ded5",
+  "color-border-strong": "#868a93",
+  "color-inverse-hover": "#2e3a50",
+  "color-media-edge": "transparent",
+  "color-focus": "#1c2536",
+  "color-link": "#2f4f86",
+  "color-link-hover": "#22395f",
+  "color-link-subtle": "#b5c1d6",
+  "color-scrim": "rgba(16, 22, 33, 0.9)",
+};
+
+const dark = {
+  "color-bg": "#141a26",
+  "color-surface": "#1c2433",
+  "color-text": "#f3f1eb",
+  "color-text-body": "#c3c7cf",
+  "color-text-muted": "#a0a6b2",
+  "color-text-quiet": "#7d8493",
+  "color-placeholder": "#7d8493",
+  "color-border": "#263044",
+  "color-border-strong": "#6e7688",
+  "color-inverse-hover": "#d6d3cb",
+  "color-media-edge": "#2a3346",
+  "color-focus": "#f3f1eb",
+  "color-link": "#9db3da",
+  "color-link-hover": "#c3d1ea",
+  "color-link-subtle": "#34466a",
+  "color-scrim": "rgba(8, 11, 18, 0.92)",
+};
+---
+
+<Layout title="Ryan Sheridan — Palette 1: Paper and Ink" description="Palette exploration 1 for the homepage of Ryan Sheridan, Principal Designer." noindex>
+  <Palette light={light} dark={dark} />
+  <IntroLoader />
+  <Nav />
+  <HomeSplit variant="1" />
+  <Footer blueprint />
+</Layout>
+

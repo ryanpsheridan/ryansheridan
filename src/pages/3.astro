@@ -1,0 +1,80 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import IntroLoader from "../components/IntroLoader.astro";
+import HomeSplit from "../components/HomeSplit.astro";
+import Palette from "../components/Palette.astro";
+
+/*
+  Palette exploration 3: Bone and Midnight. The live homepage with a bone
+  white with a little more body and a midnight blue that sits close to
+  black. The changing word in the headline takes a dusty blue, the one note
+  of color on the page.
+  Out of search (noindex, and not in the sitemap allowlist).
+*/
+const light = {
+  "color-bg": "#edeae2",
+  "color-surface": "#e3dfd5",
+  "color-text": "#161d2a",
+  "color-text-body": "#161d2a",
+  "color-text-muted": "#535866",
+  "color-text-quiet": "#646976",
+  "color-placeholder": "#646976",
+  "color-border": "#d9d4c9",
+  "color-border-strong": "#7d808b",
+  "color-inverse-hover": "#2a3344",
+  "color-media-edge": "transparent",
+  "color-focus": "#161d2a",
+  "color-link": "#34507f",
+  "color-link-hover": "#253a5e",
+  "color-link-subtle": "#b4bfd2",
+  "color-scrim": "rgba(12, 16, 24, 0.9)",
+};
+
+const dark = {
+  "color-bg": "#0f1520",
+  "color-surface": "#171f2d",
+  "color-text": "#edeae2",
+  "color-text-body": "#bfc2c8",
+  "color-text-muted": "#9da2ac",
+  "color-text-quiet": "#7f8592",
+  "color-placeholder": "#7f8592",
+  "color-border": "#222b3b",
+  "color-border-strong": "#687083",
+  "color-inverse-hover": "#d2cec4",
+  "color-media-edge": "#262f40",
+  "color-focus": "#edeae2",
+  "color-link": "#9db3da",
+  "color-link-hover": "#c3d1ea",
+  "color-link-subtle": "#32456a",
+  "color-scrim": "rgba(6, 9, 14, 0.92)",
+};
+---
+
+<Layout title="Ryan Sheridan — Palette 3: Bone and Midnight" description="Palette exploration 3 for the homepage of Ryan Sheridan, Principal Designer." noindex>
+  <Palette light={light} dark={dark} />
+  <IntroLoader />
+  <Nav />
+  <HomeSplit variant="3" />
+  <Footer blueprint />
+</Layout>
+<style is:global>
+  /* The one note of color: the word that follows the work (and, on a phone,
+     the three nouns of the full headline) in a dusty blue. The lead words
+     stay in the quiet grey, so the blue reads as the point of the line. */
+  [data-variant="3"] {
+    --variant-accent: #3a5a8c;
+  }
+
+  @media screen {
+    :root[data-theme="dark"] [data-variant="3"] {
+      --variant-accent: #9fb6dc;
+    }
+  }
+
+  [data-variant="3"] .word-slot .word,
+  [data-variant="3"] .headline-full .accent {
+    color: var(--variant-accent);
+  }
+</style>
