@@ -5,7 +5,6 @@ import Footer from "../components/Footer.astro";
 import Media from "../components/Media.astro";
 import Button from "../components/ui/Button.astro";
 import { projects, getProjectBySlug } from "../data/projects";
-import { typeHref } from "../data/work";
 
 /* Six projects, leading with web work, with one systems piece and one
    brand piece to round it out. */
@@ -20,7 +19,6 @@ const featured = [
   .map((slug) => getProjectBySlug(slug))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
 {/* Concept 4: the navy hero from concept 2 over a quieter take on concept
@@ -31,19 +29,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
   <main id="main" class="c4">
     <section class="field">
       <div class="field-grid" aria-hidden="true"></div>
-      <span class="mark tl" aria-hidden="true"></span>
-      <span class="mark tr" aria-hidden="true"></span>
-      <span class="mark bl" aria-hidden="true"></span>
-      <span class="mark br" aria-hidden="true"></span>
-
-      <div class="spec spec-top mono" aria-hidden="true">
-        <span>RS / 2026</span>
-        <span>12 col &middot; 8px base</span>
-        <span>Navy 900 on Stone 50</span>
-      </div>
-
       <div class="field-body">
-        <p class="overline mono">Web designer &middot; Austin, Texas</p>
+        <p class="overline">Web designer &middot; Austin, Texas</p>
         <h1 class="headline">Designing and building websites and&nbsp;brands.</h1>
         <div class="field-foot">
           <p class="lede">
@@ -55,8 +42,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
           </div>
         </div>
       </div>
-
-      <div class="spec spec-side mono" aria-hidden="true">Austin, Texas &mdash; 30.27&deg; N</div>
     </section>
 
     <div class="paper">
@@ -65,22 +50,18 @@ const pad = (n: number) => String(n).padStart(2, "0");
       <section class="work" aria-labelledby="work-title">
         <header class="work-head">
           <h2 id="work-title">Selected work</h2>
-          <a href="/work" class="mono head-link">Fig. 01 &ndash; {pad(featured.length)} of {projects.length} &rarr;</a>
+          <a href="/work" class="head-link">View all {projects.length} &rarr;</a>
         </header>
 
         <div class="board">
           {featured.map((p, i) => (
             <article class="sheet">
               <a href={`/work/${p.slug}`} class="sheet-link">
-                <span class="sheet-fig mono">Fig. {pad(i + 1)}</span>
                 <span class="sheet-media"><Media src={p.thumbnail} alt={p.title} loading={i < 3 ? "eager" : "lazy"} /></span>
               </a>
               <div class="sheet-cap">
                 <h3><a href={`/work/${p.slug}`}>{p.title}</a></h3>
-                <p class="mono sheet-meta">{p.client} &middot; {p.year}</p>
-                <div class="badge-list">
-                  {p.tags.map((tag) => <a href={typeHref(tag)} class="badge">{tag}</a>)}
-                </div>
+                <p class="sheet-meta">{p.client} &middot; {p.tags[0]}</p>
               </div>
             </article>
           ))}
@@ -112,8 +93,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     --mist: #aebfd4;
     --navy-600: #3a5377;
     --navy-900: #1c2a3f;
-    --navy-line: rgba(28, 42, 63, 0.07);
-    --navy-line-faint: rgba(28, 42, 63, 0.035);
 
     --color-bg: var(--stone-50);
     --color-surface: var(--stone-200);
@@ -134,14 +113,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     color: var(--navy-900);
   }
 
-  .mono {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-regular);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-  }
-
   /* Primary buttons wear the navy. */
   .c4 :global(.btn-primary) {
     background: var(--navy-900);
@@ -156,7 +127,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     }
   }
 
-  /* ---------- The navy field (concept 2) ---------- */
+  /* ---------- Hero ---------- */
 
   .field {
     position: relative;
@@ -168,61 +139,22 @@ const pad = (n: number) => String(n).padStart(2, "0");
     justify-content: flex-end;
     background: var(--navy-900);
     color: var(--stone-50);
-    /* A touch rounder than concept 2's 4px: an object on the page, still
-       nowhere near a bubble. */
     border-radius: 12px;
     overflow: hidden;
     isolation: isolate;
   }
 
+  /* One faint grid, fading out from the top right: a hint of structure,
+     not a spec sheet. */
   .field-grid {
     position: absolute;
     inset: 0;
     z-index: -1;
     background-image:
-      linear-gradient(rgba(174, 191, 212, 0.09) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(174, 191, 212, 0.09) 1px, transparent 1px),
-      linear-gradient(rgba(174, 191, 212, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(174, 191, 212, 0.035) 1px, transparent 1px);
-    background-size: 64px 64px, 64px 64px, 8px 8px, 8px 8px;
-    mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 75%);
-  }
-
-  .mark {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border-color: var(--mist);
-    border-style: solid;
-    border-width: 0;
-    opacity: 0.7;
-  }
-  .tl { top: 24px; left: 24px; border-top-width: 1px; border-left-width: 1px; border-top-left-radius: 4px; }
-  .tr { top: 24px; right: 24px; border-top-width: 1px; border-right-width: 1px; border-top-right-radius: 4px; }
-  .bl { bottom: 24px; left: 24px; border-bottom-width: 1px; border-left-width: 1px; border-bottom-left-radius: 4px; }
-  .br { bottom: 24px; right: 24px; border-bottom-width: 1px; border-right-width: 1px; border-bottom-right-radius: 4px; }
-
-  .spec {
-    color: var(--mist);
-    opacity: 0.8;
-  }
-
-  .spec-top {
-    position: absolute;
-    top: 28px;
-    left: 56px;
-    right: 56px;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .spec-side {
-    position: absolute;
-    right: 28px;
-    top: 50%;
-    transform: translateY(-50%) rotate(90deg);
-    transform-origin: center right;
-    white-space: nowrap;
+      linear-gradient(rgba(174, 191, 212, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(174, 191, 212, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 75% 25%, #000 0%, transparent 70%);
   }
 
   .field-body {
@@ -231,6 +163,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   .overline {
     color: var(--mist);
+    font-family: var(--font-sans);
+    font-size: var(--text-m);
+    font-weight: var(--weight-light);
+    letter-spacing: normal;
+    text-transform: none;
     margin-bottom: var(--space-4);
   }
 
@@ -250,9 +187,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     justify-content: space-between;
     align-items: flex-end;
     gap: var(--space-5);
-    margin-top: var(--space-7);
-    padding-top: var(--space-4);
-    border-top: 1px solid rgba(174, 191, 212, 0.25);
+    margin-top: var(--space-6);
   }
 
   .lede {
@@ -293,7 +228,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     }
   }
 
-  /* ---------- Graph paper under the work (concept 3) ---------- */
+  /* ---------- Paper under the work ---------- */
 
   .paper {
     position: relative;
@@ -302,22 +237,19 @@ const pad = (n: number) => String(n).padStart(2, "0");
     margin: 0 var(--space-2);
   }
 
-  /* Two grids, a 16px minor and an 80px major line, faded out at the top,
-     bottom and sides so they sit behind the work without boxing it in. */
+  /* A single wide grid, very faint, faded out on every side. */
   .paper-grid {
     position: absolute;
     inset: 0 calc(var(--space-2) * -1);
     z-index: -1;
     background-image:
-      linear-gradient(var(--navy-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--navy-line) 1px, transparent 1px),
-      linear-gradient(var(--navy-line-faint) 1px, transparent 1px),
-      linear-gradient(90deg, var(--navy-line-faint) 1px, transparent 1px);
-    background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+      linear-gradient(rgba(28, 42, 63, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28, 42, 63, 0.05) 1px, transparent 1px);
+    background-size: 96px 96px;
     background-position: center top;
     mask-image:
-      linear-gradient(to bottom, transparent 0, #000 160px, #000 calc(100% - 240px), transparent 100%),
-      linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+      linear-gradient(to bottom, transparent 0, #000 200px, #000 calc(100% - 320px), transparent 100%),
+      linear-gradient(to right, transparent 0, #000 15%, #000 85%, transparent 100%);
     mask-composite: intersect;
     -webkit-mask-composite: source-in;
   }
@@ -332,9 +264,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding-bottom: var(--space-4);
-    margin-bottom: var(--space-7);
-    border-bottom: 1px solid var(--navy-900);
+    margin-bottom: var(--space-6);
   }
 
   .work-head h2 {
@@ -344,6 +274,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   .head-link {
+    font-size: var(--text-s);
     color: var(--color-text-muted);
   }
 
@@ -353,7 +284,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     }
   }
 
-  /* Three across, straight rows, every sheet the same size. */
+  /* Three across, straight rows, every card the same size. */
   .board {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -361,33 +292,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   .sheet-link {
-    position: relative;
     display: block;
-    padding: 10px;
-    background: var(--stone-50);
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    transition:
-      border-color var(--duration-fast) var(--ease-standard),
-      transform var(--duration-moderate) var(--ease-emphasized);
-  }
-
-  .sheet-fig {
-    position: absolute;
-    top: -9px;
-    left: 12px;
-    padding: 0 6px;
-    background: var(--stone-50);
-    color: var(--navy-600);
-    font-size: 10px;
-    line-height: 16px;
   }
 
   .sheet-media {
     display: block;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 3px;
+    border-radius: 8px;
     background: var(--color-surface);
   }
 
@@ -395,12 +307,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 600ms var(--ease-standard);
   }
 
   @media (hover: hover) {
-    .sheet:hover .sheet-link {
-      border-color: var(--navy-600);
-      transform: translateY(-4px);
+    .sheet:hover .sheet-media :global(img) {
+      transform: scale(1.025);
     }
     .sheet:hover h3 a {
       color: var(--navy-600);
@@ -408,7 +320,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   .sheet-cap {
-    padding: var(--space-3) 2px 0;
+    padding-top: var(--space-3);
   }
 
   .sheet-cap h3 {
@@ -423,8 +335,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   .sheet-meta {
+    font-size: var(--text-s);
     color: var(--color-text-muted);
-    margin: var(--space-1) 0 var(--space-3);
+    margin-top: var(--space-1);
   }
 
   /* The way on to the rest of the work. */
@@ -435,8 +348,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     align-items: center;
     gap: var(--space-4);
     margin-top: var(--space-8);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-border);
   }
 
   .more-text {
@@ -448,7 +359,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   .closer {
     padding: var(--space-8) 0;
-    border-top: 1px solid var(--navy-900);
+    border-top: 1px solid var(--color-border);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -488,12 +399,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   @media (max-width: 768px) {
-    .spec-side {
-      display: none;
-    }
-    .spec-top span:nth-child(3) {
-      display: none;
-    }
     .paper {
       padding: 0 var(--page-padding);
       margin: 0;
@@ -507,7 +412,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sheet-link,
+    .sheet-media :global(img),
     .sheet-cap h3 a {
       transition: none;
     }
