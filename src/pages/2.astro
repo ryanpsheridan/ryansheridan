@@ -1,0 +1,584 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Media from "../components/Media.astro";
+import Button from "../components/ui/Button.astro";
+import { getHomepageProjects } from "../data/projects";
+import { typeHref } from "../data/work";
+
+const projects = getHomepageProjects();
+const pad = (n: number) => String(n).padStart(2, "0");
+const [lead, ...rest] = projects;
+
+/* The rest of the work runs in pairs whose widths trade places, 7/5 then
+   5/7, so the spread never settles into an even grid. */
+const pairs: (typeof projects)[] = [];
+for (let i = 0; i < rest.length; i += 2) pairs.push(rest.slice(i, i + 2));
+
+const swatches = [
+  { name: "Stone 50", token: "--stone-50", hex: "#F6F4F0" },
+  { name: "Stone 200", token: "--stone-200", hex: "#E6E2DA" },
+  { name: "Mist", token: "--mist", hex: "#AEBFD4" },
+  { name: "Navy 600", token: "--navy-600", hex: "#3A5377" },
+  { name: "Navy 900", token: "--navy-900", hex: "#1C2A3F" },
+];
+---
+
+{/* Concept 2, "Field". A brand exploration for the homepage, kept out of
+    search: noindex here and not on the sitemap allowlist. The hero is a
+    full-bleed navy field drawn like a spec sheet; the work below sits on
+    stone at widths that trade places. */}
+<Layout theme="light" title="Concept 2: Field · Ryan Sheridan" noindex>
+  <Nav />
+  <main id="main" class="c2">
+    <section class="field">
+      <div class="field-grid" aria-hidden="true"></div>
+      <span class="mark tl" aria-hidden="true"></span>
+      <span class="mark tr" aria-hidden="true"></span>
+      <span class="mark bl" aria-hidden="true"></span>
+      <span class="mark br" aria-hidden="true"></span>
+
+      <div class="spec spec-top mono" aria-hidden="true">
+        <span>RS / 2026</span>
+        <span>12 col &middot; 8px base</span>
+        <span>Navy 900 on Stone 50</span>
+      </div>
+
+      <div class="field-body">
+        <p class="overline mono">Principal Designer &middot; Design systems</p>
+        <h1 class="headline">
+          Designing and scaling <span class="hl">systems</span>, sites and&nbsp;brands.
+        </h1>
+        <div class="field-foot">
+          <p class="lede">
+            I build the foundations other teams ship on: multi-brand token architecture, marketing sites, and the AI workflows that keep them consistent.
+          </p>
+          <div class="actions">
+            <Button href="/work" class="btn-on-navy">View all work</Button>
+            <a href="/contact" class="ghost">Get in touch &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec spec-side mono" aria-hidden="true">Austin, Texas &mdash; 30.27&deg; N</div>
+    </section>
+
+    <section class="spread" aria-label="Selected work">
+      <header class="spread-head">
+        <h2 class="mono">Selected work</h2>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="mono count">{pad(projects.length)}</span>
+      </header>
+
+      <article class="lead">
+        <a href={`/work/${lead.slug}`} class="media" aria-label={lead.title}>
+          <Media src={lead.thumbnail} alt={lead.title} loading="eager" />
+        </a>
+        <div class="lead-cap">
+          <span class="big-n" aria-hidden="true">01</span>
+          <div>
+            <p class="mono meta">{lead.client} &middot; {lead.year}</p>
+            <h3><a href={`/work/${lead.slug}`}>{lead.title}</a></h3>
+            <p class="desc">{lead.description}</p>
+            <div class="badge-list">
+              {lead.tags.map((tag) => <a href={typeHref(tag)} class="badge">{tag}</a>)}
+            </div>
+          </div>
+        </div>
+      </article>
+
+      {pairs.map((pair, row) => (
+        <div class={`pair ${row % 2 ? "is-flipped" : ""}`}>
+          {pair.map((p, j) => {
+            const n = 2 + row * 2 + j;
+            return (
+              <article class="card">
+                <a href={`/work/${p.slug}`} class="media" aria-label={p.title}>
+                  <Media src={p.thumbnail} alt={p.title} />
+                </a>
+                <div class="card-cap">
+                  <span class="mono n">{pad(n)}</span>
+                  <h3><a href={`/work/${p.slug}`}>{p.title}</a></h3>
+                  <span class="mono meta">{p.tags[0]}</span>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ))}
+    </section>
+
+    <section class="palette" aria-labelledby="palette-title">
+      <div class="palette-intro">
+        <h2 id="palette-title" class="mono">This page runs on five colors</h2>
+        <p>Every surface, line and word you just scrolled past resolves to one of these tokens. That's the job: decide once, apply everywhere.</p>
+      </div>
+      <ul class="swatches">
+        {swatches.map((s) => (
+          <li class="swatch" style={`--c:${s.hex}`}>
+            <span class="chip" aria-hidden="true"></span>
+            <span class="s-name">{s.name}</span>
+            <span class="mono s-hex">{s.hex}</span>
+            <code class="s-token">{s.token}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="closer">
+      <p class="closer-line">Let's build the system your next ten pages&nbsp;need.</p>
+      <Button href="/start-a-project" arrow="right" size="lg">Start a project</Button>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  :global(:root) {
+    --stone-50: #f6f4f0;
+    --stone-200: #e6e2da;
+    --stone-300: #d6d0c5;
+    --mist: #aebfd4;
+    --navy-600: #3a5377;
+    --navy-800: #24364f;
+    --navy-900: #1c2a3f;
+
+    --color-bg: var(--stone-50);
+    --color-surface: var(--stone-200);
+    --color-text: var(--navy-900);
+    --color-text-body: #232a35;
+    --color-text-muted: #56606e;
+    --color-text-quiet: #66707e;
+    --color-border: var(--stone-300);
+    --color-border-strong: #858d99;
+    --color-link: var(--navy-600);
+    --color-link-hover: var(--navy-900);
+    --color-focus: var(--navy-600);
+    --color-inverse-hover: var(--navy-600);
+  }
+
+  :global(::selection) {
+    background: var(--mist);
+    color: var(--navy-900);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+
+  /* ---------- The navy field ---------- */
+
+  .field {
+    position: relative;
+    min-height: calc(100svh - var(--nav-height));
+    margin: 0 var(--space-2);
+    padding: var(--space-7) clamp(24px, 5vw, 80px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: var(--navy-900);
+    color: var(--stone-50);
+    border-radius: 4px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* An 8px grid with a 64px major line, faint enough to read as paper. */
+  .field-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(174, 191, 212, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(174, 191, 212, 0.09) 1px, transparent 1px),
+      linear-gradient(rgba(174, 191, 212, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(174, 191, 212, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px, 64px 64px, 8px 8px, 8px 8px;
+    mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 75%);
+  }
+
+  .mark {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: var(--mist);
+    border-style: solid;
+    border-width: 0;
+    opacity: 0.7;
+  }
+  .tl { top: 24px; left: 24px; border-top-width: 1px; border-left-width: 1px; }
+  .tr { top: 24px; right: 24px; border-top-width: 1px; border-right-width: 1px; }
+  .bl { bottom: 24px; left: 24px; border-bottom-width: 1px; border-left-width: 1px; }
+  .br { bottom: 24px; right: 24px; border-bottom-width: 1px; border-right-width: 1px; }
+
+  .spec {
+    color: var(--mist);
+    opacity: 0.8;
+  }
+
+  .spec-top {
+    position: absolute;
+    top: 28px;
+    left: 56px;
+    right: 56px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .spec-side {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: center right;
+    white-space: nowrap;
+  }
+
+  .field-body {
+    max-width: 1280px;
+  }
+
+  .overline {
+    color: var(--mist);
+    margin-bottom: var(--space-4);
+  }
+
+  .headline {
+    color: var(--stone-50);
+    font-size: clamp(2.75rem, 1rem + 6vw, 7rem);
+    font-weight: var(--weight-light);
+    letter-spacing: -0.045em;
+    line-height: 1;
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+
+  /* The changing word of the live homepage, here held still and set in mist
+     with a hand-drawn underline. */
+  .hl {
+    color: var(--mist);
+    background: linear-gradient(var(--mist), var(--mist)) 0 92% / 100% 2px no-repeat;
+  }
+
+  .field-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(174, 191, 212, 0.25);
+  }
+
+  .lede {
+    max-width: 46ch;
+    font-size: var(--text-l);
+    color: #c9d3e0;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .field :global(.btn-on-navy) {
+    background: var(--stone-50);
+    border-color: var(--stone-50);
+    color: var(--navy-900);
+  }
+
+  @media (hover: hover) {
+    .field :global(.btn-on-navy:hover) {
+      background: var(--mist);
+      border-color: var(--mist);
+      color: var(--navy-900);
+    }
+  }
+
+  .ghost {
+    color: var(--stone-50);
+    font-size: var(--text-s);
+    font-weight: var(--weight-medium);
+  }
+
+  @media (hover: hover) {
+    .ghost:hover {
+      color: var(--mist);
+    }
+  }
+
+  /* ---------- The spread ---------- */
+
+  .spread {
+    padding: var(--space-8) var(--page-padding);
+    display: grid;
+    row-gap: var(--space-8);
+  }
+
+  .spread-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-text-muted);
+  }
+
+  .spread-head h2 {
+    color: var(--navy-600);
+    font: inherit;
+  }
+
+  .rule {
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  .media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface);
+  }
+
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms var(--ease-standard);
+  }
+
+  @media (hover: hover) {
+    article:hover .media :global(img) {
+      transform: scale(1.025);
+    }
+  }
+
+  h3 a {
+    color: inherit;
+  }
+
+  /* The lead project runs most of the width, its caption hung to the right. */
+  .lead {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: clamp(24px, 3vw, 56px);
+    align-items: end;
+  }
+
+  .lead-cap {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .big-n {
+    font-size: clamp(4rem, 2rem + 6vw, 9rem);
+    font-weight: var(--weight-light);
+    letter-spacing: -0.06em;
+    line-height: 0.8;
+    color: var(--navy-600);
+  }
+
+  .meta {
+    color: var(--color-text-muted);
+  }
+
+  .lead-cap h3 {
+    font-size: var(--text-h4);
+    font-weight: var(--weight-light);
+    letter-spacing: var(--tracking-snug);
+    margin: var(--space-1) 0 var(--space-2);
+  }
+
+  .desc {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(24px, 3vw, 56px);
+    align-items: start;
+  }
+
+  .pair.is-flipped {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  /* The narrow card drops a step, so the two never line up flush. */
+  .pair:not(.is-flipped) .card:nth-child(2),
+  .pair.is-flipped .card:nth-child(1) {
+    margin-top: var(--space-8);
+  }
+
+  .card-cap {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-3);
+    align-items: baseline;
+    padding-top: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-3);
+  }
+
+  .card-cap .n {
+    color: var(--navy-600);
+  }
+
+  .card-cap h3 {
+    font-size: var(--text-h5);
+    font-weight: var(--weight-light);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  /* ---------- Palette ---------- */
+
+  .palette {
+    margin: 0 var(--page-padding);
+    padding: var(--space-7) 0;
+    border-top: 1px solid var(--navy-900);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(24px, 3vw, 56px);
+  }
+
+  .palette-intro h2 {
+    color: var(--navy-600);
+    margin-bottom: var(--space-3);
+  }
+
+  .palette-intro p {
+    color: var(--color-text-muted);
+    max-width: 36ch;
+  }
+
+  .swatches {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-2);
+  }
+
+  .swatch {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--text-s);
+  }
+
+  .chip {
+    aspect-ratio: 3 / 4;
+    background: var(--c);
+    border: 1px solid rgba(28, 42, 63, 0.12);
+    border-radius: 2px;
+    margin-bottom: var(--space-2);
+    transition: transform var(--duration-moderate) var(--ease-emphasized);
+  }
+
+  @media (hover: hover) {
+    .swatch:hover .chip {
+      transform: translateY(-6px);
+    }
+  }
+
+  .s-name {
+    color: var(--color-text);
+  }
+
+  .s-hex,
+  .s-token {
+    color: var(--color-text-muted);
+  }
+
+  .s-token {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  /* ---------- Closer ---------- */
+
+  .closer {
+    margin: var(--space-6) var(--space-2) 0;
+    padding: var(--space-8) clamp(24px, 5vw, 80px);
+    background: var(--stone-200);
+    border-radius: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-5);
+  }
+
+  .closer-line {
+    max-width: 18ch;
+    color: var(--navy-900);
+    font-size: clamp(2rem, 1rem + 3vw, 4rem);
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+  }
+
+  .closer :global(.btn-primary) {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+    color: var(--stone-50);
+  }
+
+  .c2 + :global(footer) {
+    margin-top: var(--space-2);
+  }
+
+  /* ---------- Narrow screens ---------- */
+
+  @media (max-width: 1024px) {
+    .swatches {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .s-token {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .spec-side {
+      display: none;
+    }
+    .spec-top span:nth-child(3) {
+      display: none;
+    }
+    .lead,
+    .pair,
+    .pair.is-flipped,
+    .palette {
+      grid-template-columns: 1fr;
+    }
+    .pair .card {
+      margin-top: 0 !important;
+    }
+    .pair .card:nth-child(2) {
+      margin-left: 15%;
+    }
+    .big-n {
+      display: none;
+    }
+    .swatches {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .s-hex {
+      font-size: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .media :global(img),
+    .chip {
+      transition: none;
+    }
+  }
+</style>
