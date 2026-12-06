@@ -13,36 +13,15 @@ import { workProjects, typeHref } from "../data/work";
   (noindex here, and the sitemap in astro.config.mjs is an allowlist that
   doesn't name it) until it is picked to replace the homepage.
 
-  The order: a two-tone statement with a rotating word, the featured work as
-  a row of tabs over one big frame, a short line about the practice, three
-  numbered principles, what I do, the latest work, and a closing call to
-  start a project.
+  The order: a two-tone statement with a rotating word, a short line about
+  the practice, the featured work as a pinned reel (see "The reel"), what I
+  do, the latest work, and a closing call to start a project.
 */
 
 const featured = getHomepageProjects();
 const latest = workProjects.slice(0, 3);
 
 const heroWords = ["design systems", "websites", "brands", "motion", "automations"];
-
-const find = (slug: string) => workProjects.find((p) => p.slug === slug);
-
-const principles = [
-  {
-    title: "Work between design and engineering",
-    body: "The best handoff is the one that never happens. I spec in tokens and components, review in code, and ship pages myself when that is the faster path.",
-    project: find("making-web-animation-self-serve"),
-  },
-  {
-    title: "Build systems that last",
-    body: "One source of truth for every brand. Shared tokens, brand modes, and clear rules mean the next page, deck, or campaign starts from a decision already made.",
-    project: find("commerce-multi-brand-system"),
-  },
-  {
-    title: "Put AI to work",
-    body: "Claude skills and design systems that let anyone on the team produce on-brand work without waiting on design, and leave more time for the details that matter.",
-    project: find("figma-project-starter"),
-  },
-].filter((p) => p.project);
 
 const services = [
   {
@@ -99,71 +78,45 @@ const services = [
       </div>
     </section>
 
-    {/* Featured work: the projects as a row of tabs over one big frame. It
-        moves to the next project on its own until someone hovers, focuses,
-        or picks one. */}
-    <section class="showcase shell" aria-labelledby="showcase-label" data-showcase>
-      <h2 id="showcase-label" class="visually-hidden">Featured work</h2>
-      <div class="showcase-frame">
-        <div class="showcase-tabs" role="tablist" aria-label="Featured work">
+    <section class="statement shell">
+      <p class="statement-text">
+        For eight years I’ve built brand systems, marketing sites, and design infrastructure across multiple brands, working in the space between design and engineering. <span class="statement-quiet">Here’s the work.</span>
+      </p>
+    </section>
+
+    {/* The reel. One frame stays pinned in the middle of the screen while
+        the projects scroll past it. Each project opens on a hairline, and
+        as that line crosses the frame it wipes the next image in: above the
+        line the frame still shows the project before, below it the new one.
+        The frame's layers are decoration; each project's title is its link.
+        Below 769px nothing pins and each project shows its own image. */}
+    <section class="reel shell" aria-labelledby="reel-label" data-reel>
+      <h2 id="reel-label" class="visually-hidden">Featured work</h2>
+      <div class="reel-pin" style={`grid-row: 1 / span ${featured.length}`} aria-hidden="true">
+        <div class="reel-frame">
           {featured.map((p, i) => (
-            <button
-              type="button"
-              role="tab"
-              id={`showcase-tab-${i}`}
-              class="showcase-tab"
-              aria-selected={i === 0 ? "true" : "false"}
-              aria-controls={`showcase-panel-${i}`}
-              tabindex={i === 0 ? 0 : -1}
-              data-index={i}
-            >
-              <span class="showcase-client">{p.title}</span>
-              <span class="showcase-chip" aria-hidden="true">↗</span>
-              <span class="showcase-progress" aria-hidden="true"></span>
-            </button>
-          ))}
-        </div>
-        <div class="showcase-stage">
-          {featured.map((p, i) => (
-            <a
-              href={`/work/${p.slug}`}
-              role="tabpanel"
-              id={`showcase-panel-${i}`}
-              aria-labelledby={`showcase-tab-${i}`}
-              class:list={["showcase-panel", { "is-active": i === 0 }]}
-              hidden={i !== 0}
-            >
-              <span class="showcase-media">
-                <Media src={p.thumbnail} alt="" loading={i === 0 ? "eager" : "lazy"} />
-              </span>
-              <span class="showcase-caption">
-                <span class="showcase-title">{p.client}</span>
-                <span class="showcase-tags">{p.tags.slice(0, 2).join(" · ")}</span>
-                <span class="showcase-cta">View case study <span aria-hidden="true">→</span></span>
-              </span>
+            <a href={`/work/${p.slug}`} class="reel-layer" tabindex="-1" style={`z-index: ${i + 1}`}>
+              <Media src={p.thumbnail} alt="" loading={i < 2 ? "eager" : "lazy"} />
             </a>
           ))}
         </div>
       </div>
-    </section>
-
-    <section class="statement shell">
-      <p class="statement-text">
-        For eight years I’ve built brand systems, marketing sites, and design infrastructure across multiple brands, working in the space between design and engineering. <span class="statement-quiet">Here’s how.</span>
-      </p>
-    </section>
-
-    {/* Principles: number and heading, a project image, then the copy,
-        each row divided by a hairline. */}
-    <section class="principles shell" aria-label="How I work">
-      {principles.map((item, i) => (
-        <article class="principle">
-          <p class="principle-index">{String(i + 1).padStart(2, "0")}</p>
-          <h2 class="principle-title">{item.title}</h2>
-          <a class="principle-media" href={`/work/${item.project!.slug}`} aria-label={`${item.project!.title} case study`}>
-            <Media src={item.project!.thumbnail} alt="" />
+      {featured.map((p, i) => (
+        <article class="reel-row" style={`grid-row: ${i + 1}`}>
+          <div class="reel-head">
+            <p class="reel-index">{String(i + 1).padStart(2, "0")}</p>
+            <h3 class="reel-title"><a href={`/work/${p.slug}`}>{p.title}</a></h3>
+            <p class="reel-client">{p.client} · {p.year}</p>
+          </div>
+          <a class="reel-row-media" href={`/work/${p.slug}`} tabindex="-1" aria-hidden="true">
+            <Media src={p.thumbnail} alt="" />
           </a>
-          <p class="principle-body">{item.body}</p>
+          <div class="reel-body">
+            <p class="reel-desc">{p.description}</p>
+            <div class="badge-list reel-tags">
+              {p.tags.map((tag) => <a href={typeHref(tag)} class="badge">{tag}</a>)}
+            </div>
+          </div>
         </article>
       ))}
     </section>
@@ -238,79 +191,38 @@ const services = [
     }, 2800);
   }
 
-  /* Featured work tabs. Arrow keys move between tabs, as the tabs pattern
-     expects. The row advances on its own every 6s while nobody is engaging
-     with it and the frame is on screen. */
-  const showcase = document.querySelector<HTMLElement>("[data-showcase]");
-  if (showcase) {
-    const tabs = [...showcase.querySelectorAll<HTMLButtonElement>(".showcase-tab")];
-    const panels = [...showcase.querySelectorAll<HTMLElement>(".showcase-panel")];
-    const DWELL = 6000;
-    let current = 0;
-    let timer = 0;
-    let engaged = false;
-    let onScreen = false;
+  /* The reel: as each project's top line crosses the pinned frame, clip
+     that project's layer to start at the line, so it wipes in from below.
+     The first layer always shows in full. Scroll-linked, so it moves only
+     as fast as the visitor scrolls, and it is the same under reduced
+     motion. */
+  const reel = document.querySelector<HTMLElement>("[data-reel]");
+  if (reel) {
+    const frame = reel.querySelector<HTMLElement>(".reel-frame")!;
+    const layers = [...reel.querySelectorAll<HTMLElement>(".reel-layer")];
+    const rows = [...reel.querySelectorAll<HTMLElement>(".reel-row")];
+    let queued = false;
 
-    const select = (i: number, focus = false) => {
-      current = (i + tabs.length) % tabs.length;
-      tabs.forEach((tab, n) => {
-        const on = n === current;
-        tab.setAttribute("aria-selected", String(on));
-        tab.tabIndex = on ? 0 : -1;
-        panels[n].hidden = !on;
-        panels[n].classList.toggle("is-active", on);
+    const update = () => {
+      queued = false;
+      const box = frame.getBoundingClientRect();
+      if (!box.height) return;
+      layers.forEach((layer, i) => {
+        if (i === 0) return;
+        const line = rows[i].getBoundingClientRect().top;
+        const top = Math.min(Math.max(line - box.top, 0), box.height);
+        layer.style.clipPath = `inset(${top}px 0 0 0)`;
       });
-      if (focus) tabs[current].focus();
-      // Restart the progress bar on the newly selected tab.
-      tabs.forEach((tab) => tab.classList.remove("is-timing"));
-      if (running()) {
-        void tabs[current].offsetWidth;
-        tabs[current].classList.add("is-timing");
-      }
-      // Keep the selected tab in view where the row scrolls sideways.
-      tabs[current].scrollIntoView({ block: "nearest", inline: "nearest", behavior: still.matches ? "auto" : "smooth" });
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
     };
 
-    const running = () => !still.matches && !engaged && onScreen;
-    const schedule = () => {
-      window.clearTimeout(timer);
-      tabs.forEach((tab) => tab.classList.remove("is-timing"));
-      if (!running()) return;
-      tabs[current].classList.add("is-timing");
-      timer = window.setTimeout(() => {
-        select(current + 1);
-        schedule();
-      }, DWELL);
-    };
-
-    tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => {
-        engaged = true;
-        select(i);
-        schedule();
-      });
-      tab.addEventListener("keydown", (e) => {
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (e.key === "Home") select(0, true);
-        else if (e.key === "End") select(tabs.length - 1, true);
-        else if (step) select(current + step, true);
-        else return;
-        e.preventDefault();
-        engaged = true;
-        schedule();
-      });
-    });
-
-    showcase.addEventListener("pointerenter", () => { engaged = true; schedule(); });
-    showcase.addEventListener("pointerleave", () => { engaged = false; schedule(); });
-    showcase.addEventListener("focusin", () => { engaged = true; schedule(); });
-    showcase.addEventListener("focusout", (e) => {
-      if (!showcase.contains(e.relatedTarget as Node)) { engaged = false; schedule(); }
-    });
-    new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      schedule();
-    }, { threshold: 0.4 }).observe(showcase);
+    update();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
   }
 </script>
 
@@ -398,188 +310,6 @@ const services = [
     gap: var(--space-2);
   }
 
-  /* Showcase */
-  .showcase {
-    padding-bottom: var(--space-8);
-  }
-
-  .showcase-frame {
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    border: var(--border-width) solid var(--color-border);
-    overflow: hidden;
-  }
-
-  .showcase-tabs {
-    display: flex;
-    overflow-x: auto;
-    scrollbar-width: none;
-    border-bottom: var(--border-width) solid var(--color-border);
-  }
-
-  .showcase-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .showcase-tab {
-    position: relative;
-    flex: 1 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-4) var(--space-4) var(--space-3);
-    border: 0;
-    background: none;
-    color: var(--color-text-muted);
-    font: inherit;
-    cursor: pointer;
-    transition: color var(--duration-moderate) var(--ease-standard);
-  }
-
-  .showcase-client {
-    font-size: var(--text-m);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-snug);
-    white-space: nowrap;
-  }
-
-  .showcase-chip {
-    display: inline-grid;
-    place-items: center;
-    width: 28px;
-    height: 16px;
-    border-radius: var(--radius-full);
-    font-size: 11px;
-    line-height: 1;
-    color: var(--color-on-blueprint);
-    background: var(--color-blueprint);
-    opacity: 0;
-    transform: translateY(4px);
-    transition:
-      opacity var(--duration-moderate) var(--ease-standard),
-      transform var(--duration-moderate) var(--ease-standard);
-  }
-
-  .showcase-tab:hover,
-  .showcase-tab[aria-selected="true"] {
-    color: var(--color-text);
-  }
-
-  .showcase-tab[aria-selected="true"] .showcase-chip,
-  .showcase-tab:hover .showcase-chip {
-    opacity: 1;
-    transform: none;
-  }
-
-  .showcase-tab:focus-visible {
-    outline: var(--focus-width) solid var(--color-focus);
-    outline-offset: calc(var(--focus-width) * -2);
-  }
-
-  /* A hairline under the selected tab that fills while it waits to move on. */
-  .showcase-progress {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--color-text);
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-
-  .showcase-tab[aria-selected="true"] .showcase-progress {
-    transform: scaleX(1);
-  }
-
-  .showcase-tab:global(.is-timing) .showcase-progress {
-    animation: showcase-fill 6s linear both;
-  }
-
-  @keyframes showcase-fill {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-  }
-
-  .showcase-stage {
-    position: relative;
-  }
-
-  .showcase-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.32fr);
-    gap: var(--space-6);
-    align-items: end;
-    padding: var(--space-6);
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .showcase-panel[hidden] {
-    display: none;
-  }
-
-  .showcase-panel.is-active {
-    animation: showcase-in var(--duration-slower) var(--ease-emphasized);
-  }
-
-  @keyframes showcase-in {
-    from { opacity: 0; transform: translateY(var(--space-2)); }
-  }
-
-  .showcase-media {
-    display: block;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: var(--radius-md);
-    background: var(--color-bg);
-    box-shadow: inset 0 0 0 1px var(--color-media-edge);
-  }
-
-  .showcase-media :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform var(--duration-slower) var(--ease-standard);
-  }
-
-  @media (hover: hover) {
-    .showcase-panel:hover .showcase-media :global(img) {
-      transform: scale(1.02);
-    }
-  }
-
-  .showcase-caption {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding-bottom: var(--space-2);
-  }
-
-  .showcase-title {
-    font-size: var(--text-h4);
-    letter-spacing: var(--tracking-snug);
-    line-height: var(--leading-tight);
-  }
-
-  .showcase-tags {
-    font-size: var(--text-s);
-    color: var(--color-text-muted);
-  }
-
-  .showcase-cta {
-    margin-top: var(--space-3);
-    font-size: var(--text-s);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-  }
-
-  .showcase-panel:focus-visible {
-    outline: var(--focus-width) solid var(--color-focus);
-    outline-offset: calc(var(--focus-width) * -3);
-  }
-
   /* Statement */
   .statement {
     padding-bottom: var(--space-8);
@@ -597,70 +327,119 @@ const services = [
     color: var(--color-text-quiet);
   }
 
-  /* Principles */
-  .principles {
+  /* The reel */
+  .reel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
     padding-bottom: var(--space-8);
   }
 
-  .principle {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr 1fr;
-    grid-template-areas:
-      "index media ."
-      "title media ."
-      ". media body";
-    grid-template-rows: auto auto 1fr;
-    column-gap: var(--space-6);
-    padding: var(--space-3) 0 var(--space-8);
-    border-top: var(--border-width) solid var(--color-border);
+  /* A screen-tall sticky box over the middle column, spanning every row,
+     with the frame centered in it. It lets clicks through to the rows
+     except on the frame itself. */
+  .reel-pin {
+    grid-column: 2;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+    pointer-events: none;
   }
 
-  .principle-index {
-    grid-area: index;
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-wide);
-    color: var(--color-text-muted);
-  }
-
-  .principle-title {
-    grid-area: title;
-    margin-top: var(--space-6);
-    font-size: var(--text-h3);
-    font-weight: var(--weight-regular);
-    letter-spacing: var(--tracking-snug);
-    line-height: var(--leading-tight);
-  }
-
-  .principle-media {
-    grid-area: media;
-    display: block;
-    margin-top: var(--space-6);
-    aspect-ratio: 4 / 5;
+  .reel-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
     border-radius: var(--radius-md);
     background: var(--color-surface);
     box-shadow: inset 0 0 0 1px var(--color-media-edge);
+    pointer-events: auto;
   }
 
-  .principle-media :global(img) {
+  .reel-layer {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: var(--color-surface);
+  }
+
+  /* Hidden below the frame until the script places the wipe. */
+  .reel-layer:not(:first-child) {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  .reel-layer :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  .principle-media:focus-visible {
-    outline: var(--focus-width) solid var(--color-focus);
-    outline-offset: var(--focus-offset);
+  .reel-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    min-height: 100vh;
+    padding: var(--space-3) 0 var(--space-8);
+    border-top: var(--border-width) solid var(--color-border);
   }
 
-  .principle-body {
-    grid-area: body;
+  .reel-head {
+    grid-column: 1;
+  }
+
+  .reel-index {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-text-muted);
+  }
+
+  .reel-title {
+    margin-top: var(--space-6);
+    font-size: var(--text-h4);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-snug);
+    line-height: var(--leading-tight);
+  }
+
+  .reel-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .reel-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+  }
+
+  .reel-client {
+    margin-top: var(--space-3);
+    font-size: var(--text-s);
+    color: var(--color-text-muted);
+  }
+
+  .reel-row-media {
+    display: none;
+  }
+
+  .reel-body {
+    grid-column: 3;
     align-self: end;
-    max-width: 30ch;
-    justify-self: end;
-    font-size: var(--text-l);
+  }
+
+  .reel-desc {
+    font-size: var(--text-m);
     line-height: var(--leading-normal);
     color: var(--color-text-body);
+  }
+
+  .reel-tags {
+    margin-top: var(--space-4);
   }
 
   /* Services */
@@ -816,21 +595,6 @@ const services = [
 
   /* Tablet */
   @media (max-width: 1024px) {
-    .principle {
-      grid-template-columns: 1fr 1fr;
-      grid-template-areas:
-        "index index"
-        "title media"
-        "body media";
-      grid-template-rows: auto auto 1fr;
-    }
-
-    .principle-body {
-      justify-self: start;
-      margin-top: var(--space-4);
-      align-self: start;
-    }
-
     .service {
       grid-template-columns: 1fr;
       gap: var(--space-3);
@@ -852,34 +616,43 @@ const services = [
       flex-wrap: wrap;
     }
 
-    .showcase-tab {
-      flex: 0 0 auto;
+    .reel {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .showcase-panel {
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-      padding: var(--space-3);
+    .reel-pin {
+      display: none;
     }
 
-    .principle {
-      grid-template-columns: 1fr;
-      grid-template-areas:
-        "index"
-        "title"
-        "media"
-        "body";
+    .reel-row {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
       padding-bottom: var(--space-7);
+      row-gap: var(--space-4);
     }
 
-    .principle-title {
+    .reel-head,
+    .reel-body {
+      grid-column: 1;
+    }
+
+    .reel-title {
       margin-top: var(--space-3);
-      font-size: var(--text-h4);
     }
 
-    .principle-media {
-      margin-top: var(--space-4);
+    .reel-row-media {
+      display: block;
       aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      box-shadow: inset 0 0 0 1px var(--color-media-edge);
+    }
+
+    .reel-row-media :global(img) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .services {
@@ -898,16 +671,8 @@ const services = [
 
   @media (prefers-reduced-motion: reduce) {
     .rotator :global(.rotator-word),
-    .showcase-tab,
-    .showcase-chip,
-    .showcase-media :global(img),
     .latest-media :global(img) {
       transition: none;
-    }
-
-    .showcase-panel.is-active,
-    .showcase-tab:global(.is-timing) .showcase-progress {
-      animation: none;
     }
   }
 </style>
