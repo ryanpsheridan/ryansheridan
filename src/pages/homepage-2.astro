@@ -13,15 +13,15 @@ import { workProjects, typeHref } from "../data/work";
   (noindex here, and the sitemap in astro.config.mjs is an allowlist that
   doesn't name it) until it is picked to replace the homepage.
 
-  The order: a two-tone statement with a rotating word, a short line about
-  the practice, the featured work as a pinned reel (see "The reel"), what I
-  do, the latest work, and a closing call to start a project.
+  The order: a one-line headline with a rotating word, the featured work as
+  a pinned reel (see "The reel"), what I do, the latest work, and a closing
+  call to start a project.
 */
 
 const featured = getHomepageProjects();
 const latest = workProjects.slice(0, 3);
 
-const heroWords = ["design systems", "websites", "brands", "motion", "automations"];
+const heroWords = ["systems", "websites", "brands", "motion", "automations"];
 
 const services = [
   {
@@ -58,64 +58,57 @@ const services = [
 >
   <Nav />
   <main id="main" class="home">
-    {/* Hero: the lead line in full ink with a rotating last phrase, the
-        second line a step back in the quiet ink. */}
+    {/* Hero: one line and nothing else. The fixed words sit back in the
+        quiet ink and the last word rolls through what the work covers. */}
     <section class="hero shell">
       <h1 class="hero-title">
-        <span class="visually-hidden">Principal designer building {heroWords.join(", ")}.</span>
+        <span class="visually-hidden">Designing and scaling {heroWords.join(", ")}.</span>
         <span aria-hidden="true">
-          Principal designer building{" "}
+          <span class="hero-lead">Designing and scaling</span><br />
           <span class="rotator" data-rotator data-words={JSON.stringify(heroWords)}><span class="rotator-word">{heroWords[0]}.</span></span>
         </span>
-        <span class="hero-sub">Brand systems, marketing sites, and the design infrastructure behind them.</span>
       </h1>
-      <div class="hero-meta">
-        <p class="hero-place">Austin, Texas</p>
-        <div class="hero-actions">
-          <Button href="/start-a-project">Start a project</Button>
-          <Button href="/work" variant="secondary">View all work</Button>
-        </div>
-      </div>
     </section>
 
-    <section class="statement shell">
-      <p class="statement-text">
-        For eight years I’ve built brand systems, marketing sites, and design infrastructure across multiple brands, working in the space between design and engineering. <span class="statement-quiet">Here’s the work.</span>
-      </p>
-    </section>
-
-    {/* The reel. One frame stays pinned in the middle of the screen while
-        the projects scroll past it. Each project opens on a hairline, and
-        as that line crosses the frame it wipes the next image in: above the
-        line the frame still shows the project before, below it the new one.
-        The frame's layers are decoration; each project's title is its link.
-        Below 769px nothing pins and each project shows its own image. */}
+    {/* The reel. The work scrolls up the left column while one frame
+        stays pinned on the right. Each project opens on a hairline, and as
+        that line reaches the frame a blueprint line carries on across it,
+        wiping the project's image in from below and tagged with its name.
+        Under the frame a counter names whichever project holds most of it.
+        The frame is decoration; each project's title is its link. Below
+        769px nothing pins and each project shows its own image. */}
     <section class="reel shell" aria-labelledby="reel-label" data-reel>
       <h2 id="reel-label" class="visually-hidden">Featured work</h2>
       <div class="reel-pin" style={`grid-row: 1 / span ${featured.length}`} aria-hidden="true">
-        <div class="reel-frame">
-          {featured.map((p, i) => (
-            <a href={`/work/${p.slug}`} class="reel-layer" tabindex="-1" style={`z-index: ${i + 1}`}>
-              <Media src={p.thumbnail} alt="" loading={i < 2 ? "eager" : "lazy"} />
-            </a>
-          ))}
+        <div class="reel-stage">
+          <div class="reel-frame">
+            {featured.map((p, i) => (
+              <a href={`/work/${p.slug}`} class="reel-layer" tabindex="-1" style={`z-index: ${i + 1}`}>
+                <Media src={p.thumbnail} alt="" loading={i < 2 ? "eager" : "lazy"} />
+              </a>
+            ))}
+            <div class="reel-scan" data-reel-scan>
+              <span class="reel-scan-tag" data-reel-scan-tag></span>
+            </div>
+          </div>
+          <p class="reel-counter">
+            <span data-reel-count>01</span> / {String(featured.length).padStart(2, "0")}
+            <span class="reel-counter-sep">·</span>
+            <span data-reel-name>{featured[0].title}</span>
+          </p>
         </div>
       </div>
       {featured.map((p, i) => (
-        <article class="reel-row" style={`grid-row: ${i + 1}`}>
-          <div class="reel-head">
-            <p class="reel-index">{String(i + 1).padStart(2, "0")}</p>
-            <h3 class="reel-title"><a href={`/work/${p.slug}`}>{p.title}</a></h3>
-            <p class="reel-client">{p.client} · {p.year}</p>
-          </div>
+        <article class="reel-row" style={`grid-row: ${i + 1}`} data-title={p.title}>
+          <p class="reel-index">{String(i + 1).padStart(2, "0")}</p>
+          <h3 class="reel-title"><a href={`/work/${p.slug}`}>{p.title}</a></h3>
+          <p class="reel-client">{p.client} · {p.year}</p>
           <a class="reel-row-media" href={`/work/${p.slug}`} tabindex="-1" aria-hidden="true">
             <Media src={p.thumbnail} alt="" />
           </a>
-          <div class="reel-body">
-            <p class="reel-desc">{p.description}</p>
-            <div class="badge-list reel-tags">
-              {p.tags.map((tag) => <a href={typeHref(tag)} class="badge">{tag}</a>)}
-            </div>
+          <p class="reel-desc">{p.description}</p>
+          <div class="badge-list reel-tags">
+            {p.tags.map((tag) => <a href={typeHref(tag)} class="badge">{tag}</a>)}
           </div>
         </article>
       ))}
@@ -192,27 +185,53 @@ const services = [
   }
 
   /* The reel: as each project's top line crosses the pinned frame, clip
-     that project's layer to start at the line, so it wipes in from below.
-     The first layer always shows in full. Scroll-linked, so it moves only
-     as fast as the visitor scrolls, and it is the same under reduced
-     motion. */
+     that project's layer to start at the line, so it wipes in from below,
+     and draw the blueprint line at the same height. The first layer always
+     shows in full. Scroll-linked, so it moves only as fast as the visitor
+     scrolls, and it is the same under reduced motion. */
   const reel = document.querySelector<HTMLElement>("[data-reel]");
   if (reel) {
     const frame = reel.querySelector<HTMLElement>(".reel-frame")!;
     const layers = [...reel.querySelectorAll<HTMLElement>(".reel-layer")];
     const rows = [...reel.querySelectorAll<HTMLElement>(".reel-row")];
+    const scan = reel.querySelector<HTMLElement>("[data-reel-scan]")!;
+    const scanTag = reel.querySelector<HTMLElement>("[data-reel-scan-tag]")!;
+    const count = reel.querySelector<HTMLElement>("[data-reel-count]")!;
+    const name = reel.querySelector<HTMLElement>("[data-reel-name]")!;
+    let shown = 0;
     let queued = false;
 
     const update = () => {
       queued = false;
       const box = frame.getBoundingClientRect();
       if (!box.height) return;
+      let wiping = -1;
+      let current = 0;
       layers.forEach((layer, i) => {
         if (i === 0) return;
-        const line = rows[i].getBoundingClientRect().top;
-        const top = Math.min(Math.max(line - box.top, 0), box.height);
+        const line = rows[i].getBoundingClientRect().top - box.top;
+        const top = Math.min(Math.max(line, 0), box.height);
         layer.style.clipPath = `inset(${top}px 0 0 0)`;
+        if (line > 0 && line < box.height) wiping = i;
+        if (line < box.height / 2) current = i;
       });
+
+      // The blueprint line rides the wipe, and is gone between projects.
+      if (wiping > 0) {
+        const line = rows[wiping].getBoundingClientRect().top - box.top;
+        scan.style.transform = `translateY(${line}px)`;
+        scan.classList.add("is-on");
+        const label = `${String(wiping + 1).padStart(2, "0")} · ${rows[wiping].dataset.title}`;
+        if (scanTag.textContent !== label) scanTag.textContent = label;
+      } else {
+        scan.classList.remove("is-on");
+      }
+
+      if (current !== shown) {
+        shown = current;
+        count.textContent = String(current + 1).padStart(2, "0");
+        name.textContent = rows[current].dataset.title ?? "";
+      }
     };
     const queue = () => {
       if (queued) return;
@@ -244,25 +263,22 @@ const services = [
 
   /* Hero */
   .hero {
-    padding-top: calc(var(--nav-height) + var(--space-8) + var(--space-6));
-    padding-bottom: var(--space-6);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: var(--space-6);
+    min-height: 72vh;
+    display: flex;
+    align-items: flex-end;
+    padding-top: calc(var(--nav-height) + var(--space-8));
+    padding-bottom: var(--space-8);
   }
 
   .hero-title {
-    max-width: 20em;
-    font-size: var(--text-display-1);
-    font-weight: var(--weight-regular);
+    font-size: clamp(2.75rem, 1.5rem + 5vw, 6.5rem);
+    font-weight: var(--weight-light);
     letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-tight);
+    line-height: 1.05;
     color: var(--color-text);
   }
 
-  .hero-sub {
-    display: block;
+  .hero-lead {
     color: var(--color-text-quiet);
   }
 
@@ -291,53 +307,16 @@ const services = [
     opacity: 0;
   }
 
-  .hero-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: var(--space-4);
-  }
-
-  .hero-place {
-    font-size: var(--text-s);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: var(--space-2);
-  }
-
-  /* Statement */
-  .statement {
-    padding-bottom: var(--space-8);
-  }
-
-  .statement-text {
-    max-width: 22em;
-    font-size: var(--text-h2);
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-tight);
-    color: var(--color-text);
-  }
-
-  .statement-quiet {
-    color: var(--color-text-quiet);
-  }
-
   /* The reel */
   .reel {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-    column-gap: var(--space-6);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--space-7);
     padding-bottom: var(--space-8);
   }
 
-  /* A screen-tall sticky box over the middle column, spanning every row,
-     with the frame centered in it. It lets clicks through to the rows
-     except on the frame itself. */
+  /* A screen-tall sticky box over the right column, spanning every row,
+     with the frame centered in it. */
   .reel-pin {
     grid-column: 2;
     align-self: start;
@@ -350,9 +329,12 @@ const services = [
     pointer-events: none;
   }
 
+  .reel-stage {
+    width: 100%;
+  }
+
   .reel-frame {
     position: relative;
-    width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border-radius: var(--radius-md);
@@ -379,30 +361,76 @@ const services = [
     object-fit: cover;
   }
 
+  /* The blueprint line at the wipe's edge, tagged with the incoming
+     project, in the same spec-tag style as the site's blueprint. */
+  .reel-scan {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    z-index: 100;
+    background: var(--color-blueprint);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .reel-scan:global(.is-on) {
+    opacity: 1;
+  }
+
+  .reel-scan-tag {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 3px 6px;
+    border-radius: 3px 3px 3px 0;
+    background: var(--color-blueprint);
+    color: var(--color-on-blueprint);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .reel-counter {
+    margin-top: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .reel-counter [data-reel-count] {
+    color: var(--color-text);
+  }
+
+  .reel-counter-sep {
+    margin: 0 var(--space-1);
+  }
+
+  /* Each project fills a screen, opening on a hairline across the text
+     column that the blueprint line picks up inside the frame. */
   .reel-row {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: subgrid;
+    grid-column: 1;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     padding: var(--space-3) 0 var(--space-8);
     border-top: var(--border-width) solid var(--color-border);
   }
 
-  .reel-head {
-    grid-column: 1;
-  }
-
   .reel-index {
+    font-family: var(--font-mono);
     font-size: var(--text-xs);
-    letter-spacing: var(--tracking-wide);
-    color: var(--color-text-muted);
+    color: var(--color-blueprint);
   }
 
   .reel-title {
-    margin-top: var(--space-6);
-    font-size: var(--text-h4);
-    font-weight: var(--weight-regular);
-    letter-spacing: var(--tracking-snug);
+    margin-top: var(--space-7);
+    font-size: var(--text-h2);
+    font-weight: var(--weight-light);
+    letter-spacing: var(--tracking-tight);
     line-height: var(--leading-tight);
   }
 
@@ -419,7 +447,8 @@ const services = [
 
   .reel-client {
     margin-top: var(--space-3);
-    font-size: var(--text-s);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
     color: var(--color-text-muted);
   }
 
@@ -427,12 +456,10 @@ const services = [
     display: none;
   }
 
-  .reel-body {
-    grid-column: 3;
-    align-self: end;
-  }
-
   .reel-desc {
+    margin-top: auto;
+    padding-top: var(--space-6);
+    max-width: 38ch;
     font-size: var(--text-m);
     line-height: var(--leading-normal);
     color: var(--color-text-body);
@@ -604,16 +631,7 @@ const services = [
   /* Phone */
   @media (max-width: 768px) {
     .hero {
-      padding-top: calc(var(--nav-height) + var(--space-7));
-      grid-template-columns: 1fr;
-    }
-
-    .hero-meta {
-      align-items: flex-start;
-    }
-
-    .hero-actions {
-      flex-wrap: wrap;
+      min-height: 60vh;
     }
 
     .reel {
@@ -625,15 +643,8 @@ const services = [
     }
 
     .reel-row {
-      grid-template-columns: minmax(0, 1fr);
       min-height: 0;
       padding-bottom: var(--space-7);
-      row-gap: var(--space-4);
-    }
-
-    .reel-head,
-    .reel-body {
-      grid-column: 1;
     }
 
     .reel-title {
@@ -642,6 +653,8 @@ const services = [
 
     .reel-row-media {
       display: block;
+      width: 100%;
+      margin-top: var(--space-4);
       aspect-ratio: 16 / 10;
       overflow: hidden;
       border-radius: var(--radius-md);
@@ -653,6 +666,11 @@ const services = [
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .reel-desc {
+      margin-top: 0;
+      padding-top: var(--space-4);
     }
 
     .services {
