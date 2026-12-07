@@ -776,6 +776,20 @@ const schema = [
     line-height: 1.4;
   }
 
+  /* Every image, video and embed on the page gets the same 8px corner,
+     its border and the dark theme's inner hairline (global.css) included.
+     The frames that clip their own pictures round to match. The tool
+     marks are inline SVG, so they keep their shape. */
+  .project-page :global(:is(img:not(.lightbox-img), video, object, .shadow-embed)),
+  .compare-frame,
+  .embed-frame {
+    border-radius: var(--radius-md);
+  }
+
+  .project-page :global(.shadow-embed) {
+    overflow: hidden;
+  }
+
   .hero-image {
     margin: 0 0 var(--space-7);
     overflow: hidden;

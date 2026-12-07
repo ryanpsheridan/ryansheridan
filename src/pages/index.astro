@@ -665,9 +665,16 @@ const words = projects.map((p) => p.homepageWord ?? p.tags[0].toLowerCase());
   .cell-image {
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-md);
     background: var(--color-surface);
     margin-bottom: var(--space-4);
+  }
+
+  /* Rounded with the frame, so the dark theme's hairline inside every image
+     (global.css) follows the corner instead of being clipped by it. */
+  .cell-image :global(img),
+  .cell-image :global(.cell-object) {
+    border-radius: inherit;
   }
 
   .cell-image :global(img) {
