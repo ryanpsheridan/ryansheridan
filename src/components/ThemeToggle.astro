@@ -96,19 +96,24 @@ const { class: className } = Astro.props;
     stroke-linejoin: round;
   }
 
-  /* Day on: thumb left. Night on: thumb right. The [data-state] the script
-     sets runs ahead of aria-checked, so the thumb is already moving before
-     the theme swaps. */
+  /* Day on: thumb left. Night on: thumb right. Before any script runs the
+     switch reads <html data-theme>, which the head script sets before first
+     paint, so a new page draws it in place instead of sliding over from Day.
+     The [data-state] a press sets runs ahead of the theme, so the thumb is
+     already moving before the page swaps. */
   .theme-switch .is-day,
-  .theme-switch[data-state="night"] .is-night {
+  .theme-switch[data-state="night"] .is-night,
+  :global(:root[data-theme="dark"]) .theme-switch:not([data-state="day"]) .is-night {
     color: var(--color-bg);
   }
 
-  .theme-switch[data-state="night"] .is-day {
+  .theme-switch[data-state="night"] .is-day,
+  :global(:root[data-theme="dark"]) .theme-switch:not([data-state="day"]) .is-day {
     color: var(--color-text-muted);
   }
 
-  .theme-switch[data-state="night"] .theme-thumb {
+  .theme-switch[data-state="night"] .theme-thumb,
+  :global(:root[data-theme="dark"]) .theme-switch:not([data-state="day"]) .theme-thumb {
     transform: translateX(100%);
   }
 
