@@ -184,12 +184,15 @@ const schema = [
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   /* A bordered, rounded card: the thumbnail, then a footer bar under a
      hairline with the title and an arrow. */
   .project-card {
+    /* Hover edge: a step past the resting hairline toward the ink, on
+       either theme, rather than the full control-edge contrast. */
+    --card-edge-hover: color-mix(in srgb, var(--color-border) 85%, var(--color-text));
     position: relative;
     display: flex;
     flex-direction: column;
@@ -209,8 +212,12 @@ const schema = [
     border-bottom: var(--border-width) solid var(--color-border);
   }
 
+  /* The card's own border frames the image, so the dark theme's hairline
+     inside every image (global.css) is left off here; clipped by the
+     card's rounded corner it read as a stray edge. */
   .card-thumb :global(img),
   .card-thumb :global(video) {
+    outline: none;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -238,13 +245,13 @@ const schema = [
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
   }
 
   .card-title {
     margin: 0;
-    font-size: var(--text-l);
-    font-weight: var(--weight-light);
+    font-size: var(--text-m);
+    font-weight: var(--weight-regular);
     letter-spacing: var(--tracking-snug);
     line-height: var(--leading-snug);
   }
@@ -253,11 +260,11 @@ const schema = [
     flex: 0 0 auto;
     display: grid;
     place-items: center;
-    width: var(--control-sm);
-    height: var(--control-sm);
+    width: 28px;
+    height: 28px;
     border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-md);
-    font-size: var(--text-s);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
     color: var(--color-text);
     transition:
       background-color var(--duration-moderate) var(--ease-standard),
@@ -289,12 +296,12 @@ const schema = [
 
   @media (hover: hover) {
     .project-card:hover {
-      border-color: var(--color-border-strong);
+      border-color: var(--card-edge-hover);
     }
 
     .project-card:hover .card-arrow {
       background: var(--color-surface);
-      border-color: var(--color-border-strong);
+      border-color: var(--card-edge-hover);
     }
 
     .project-card:hover .card-thumb :global(img),
@@ -332,7 +339,7 @@ const schema = [
 
     .project-grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-4);
+      gap: var(--space-3);
     }
   }
 </style>

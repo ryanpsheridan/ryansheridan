@@ -33,9 +33,9 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
 >
   <Nav />
   <main id="main" class="home">
-    {/* Hero: the live homepage's headline, intro and button, across the
-        left six columns and centered on the first screen. "See work" brings
-        the first project up to where its title lines up with its image. */}
+    {/* Hero: the live homepage's headline, intro and button, centered on
+        the first screen. "See work" brings the first project up to where
+        its text centers on its image. */}
     <section class="hero shell">
       <div class="hero-block">
         <h1 class="hero-title">
@@ -61,10 +61,10 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
         project's title is its link. Below 769px nothing pins and each
         project shows its own image.
 
-        Each title sits as far below its line as the frame's top sits below
-        the top of the screen (--reel-offset, measured in the script), so
-        every title lines up with the frame just as its line leaves the
-        screen. The frame stops pinning at the end of the last project and
+        Each project's text block is placed so it centers on the frame
+        just as its line leaves the screen: the frame's distance from the top
+        of the screen, plus half of what the frame has over the block
+        (--reel-pad, measured per project in the script). The frame stops pinning at the end of the last project and
         scrolls away with it. */}
     <section class="reel shell" id="work" aria-labelledby="reel-label" data-reel>
       <h2 id="reel-label" class="visually-hidden">Featured work</h2>
@@ -82,6 +82,7 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
       </div>
       {featured.map((p, i) => (
         <article class="reel-row" style={`grid-row: ${i + 1}`}>
+          <div class="reel-content">
           <h3 class="reel-title"><a href={`/work/${p.slug}`}>{p.title}</a></h3>
           <a class="reel-row-media" href={`/work/${p.slug}`} tabindex="-1" aria-hidden="true">
             <Media src={p.thumbnail} alt="" />
@@ -89,6 +90,7 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
           <p class="reel-desc">{p.description}</p>
           <div class="badge-list reel-tags">
             {p.tags.map((tag) => <a href={typeHref(tag)} class="badge">{tag}</a>)}
+          </div>
           </div>
         </article>
       ))}
@@ -117,7 +119,13 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
       const next = document.createElement("span");
       next.className = "rotator-word is-entering";
       next.textContent = `${words[index]}.`;
+      // Hold the slot at the old word's width, then ease it to the new
+      // one, so the centered line glides rather than jumps.
+      const from = rotator.getBoundingClientRect().width;
       rotator.append(next);
+      const to = next.getBoundingClientRect().width;
+      rotator.style.width = `${from}px`;
+      requestAnimationFrame(() => (rotator.style.width = `${to}px`));
       old?.classList.add("is-leaving");
       requestAnimationFrame(() => requestAnimationFrame(() => next.classList.remove("is-entering")));
       window.setTimeout(() => old?.remove(), 700);
@@ -150,9 +158,17 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
 
     // How far the frame's top sits below the top of the screen once pinned.
     // Each title sits that far below its line (see .reel-row).
+    // Where each project's text block goes: centered on the frame at the
+    // moment its line reaches the top of the screen, and never closer than
+    // 48px to the line. Nothing to place when the frame isn't pinned (phones).
     const measure = () => {
-      const offset = frame.getBoundingClientRect().top - pin.getBoundingClientRect().top;
-      reel.style.setProperty("--reel-offset", `${Math.max(0, offset)}px`);
+      const box = frame.getBoundingClientRect();
+      const offset = box.top - pin.getBoundingClientRect().top;
+      rows.forEach((row) => {
+        if (!box.height) return row.style.removeProperty("--reel-pad");
+        const content = row.querySelector<HTMLElement>(".reel-content")!.getBoundingClientRect().height;
+        row.style.setProperty("--reel-pad", `${Math.max(48, offset + (box.height - content) / 2)}px`);
+      });
     };
     let queued = false;
 
@@ -206,22 +222,25 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
     box-sizing: content-box;
   }
 
-  /* Hero: the live homepage's type, set across the left six of twelve
-     columns and centered on the first screen. */
+  /* Hero: the live homepage's type a step larger, centered on the first
+     screen. */
   .hero {
     min-height: calc(100vh - var(--nav-height));
     display: flex;
     align-items: center;
+    justify-content: center;
     padding-top: var(--nav-height);
+    text-align: center;
   }
 
   .hero-block {
-    width: calc((100% - var(--space-4) * 11) / 2 + var(--space-4) * 5);
-    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .hero-title {
-    font-size: min(var(--text-h1), 9.2cqi);
+    font-size: var(--text-display-1);
     font-weight: var(--weight-light);
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-tight);
@@ -250,6 +269,8 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
     display: inline-grid;
     overflow: hidden;
     vertical-align: top;
+    text-align: left;
+    transition: width var(--duration-slower) var(--ease-emphasized);
   }
 
   .rotator :global(.rotator-word) {
@@ -318,10 +339,13 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
     clip-path: inset(100% 0 0 0);
   }
 
+  /* Rounded like the frame, so the dark theme's hairline inside every
+     image (global.css) follows the corner instead of being clipped by it. */
   .reel-layer :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: var(--radius-md);
   }
 
   /* The line at the wipe's edge, in the same ink as the hairline it
@@ -353,7 +377,7 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: var(--reel-offset, var(--space-8)) 0 var(--space-8);
+    padding: var(--reel-pad, var(--space-8)) 0 var(--space-8);
   }
 
   .reel-row::before {
@@ -438,6 +462,7 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: var(--radius-md);
     }
 
     .hero {
@@ -446,13 +471,8 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
       padding-bottom: var(--space-8);
     }
 
-    .hero-block {
-      width: 100%;
-    }
-
     .hero-title {
       font-size: var(--text-h1);
-      white-space: normal;
     }
 
     .reel-row {
@@ -461,6 +481,7 @@ const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].to
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .rotator,
     .rotator :global(.rotator-word) {
       transition: none;
     }

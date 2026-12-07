@@ -71,7 +71,7 @@ const { minDuration = 1688, maxDuration = 2025 } = Astro.props;
      beat after the scrim clears, alongside the headline block. */
   html.intro-open .logo,
   html.intro-open .hamburger,
-  html.intro-open .theme-btn.nav-theme {
+  html.intro-open .theme-switch.nav-theme {
     opacity: 0;
     pointer-events: none;
   }
@@ -81,12 +81,8 @@ const { minDuration = 1688, maxDuration = 2025 } = Astro.props;
     transition: opacity var(--duration-slower) var(--ease-standard) 0.35s;
   }
 
-  /* The nav's theme switch sets its own color transition, so this one is
-     specific enough to win and carries that color fade along with it. */
-  html .theme-btn.nav-theme {
-    transition:
-      opacity var(--duration-slower) var(--ease-standard) 0.35s,
-      color var(--duration-fast) var(--ease-standard);
+  html .theme-switch.nav-theme {
+    transition: opacity var(--duration-slower) var(--ease-standard) 0.35s;
   }
 </style>
 

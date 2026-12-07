@@ -56,6 +56,7 @@ import ThemeToggle from "./ThemeToggle.astro";
     font-size: var(--text-s);
     font-weight: var(--weight-regular);
     letter-spacing: var(--tracking-snug);
+    white-space: nowrap;
     position: relative;
     z-index: 300;
   }
@@ -68,6 +69,14 @@ import ThemeToggle from "./ThemeToggle.astro";
   /* Above the open menu, like the menu button, so it stays usable. */
   .nav-actions :global(.nav-theme) {
     z-index: 300;
+  }
+
+  /* Narrow phones have no room for it beside the wordmark. The footer
+     keeps its own, and with no pick the site follows the phone's setting. */
+  @media (max-width: 400px) {
+    .nav-actions :global(.nav-theme) {
+      display: none;
+    }
   }
 
   .hamburger {
