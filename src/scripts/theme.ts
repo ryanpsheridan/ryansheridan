@@ -5,8 +5,9 @@
  * keeps `<html data-theme>` current. This module only records a pick and lets
  * each control mirror the result.
  *
- * Light is the default, so only a dark pick is stored. Toggling back to
- * light clears it.
+ * With no pick the site follows the device's light or dark setting. Only a
+ * pick that differs from the device is stored; choosing the theme the device
+ * already uses clears it, so the site goes back to following the device.
  */
 
 export type Theme = "light" | "dark";
@@ -41,7 +42,8 @@ function applyTheme(theme: Theme) {
  */
 export function setTheme(theme: Theme, from?: Element) {
   try {
-    if (theme === "light") localStorage.removeItem("theme");
+    const device: Theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (theme === device) localStorage.removeItem("theme");
     else localStorage.setItem("theme", theme);
   } catch {
     // Storage blocked (private mode, site data off): the switch still works for this page.

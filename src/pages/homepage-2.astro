@@ -3,9 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Media from "../components/Media.astro";
-import Button from "../components/ui/Button.astro";
 import { getHomepageProjects } from "../data/projects";
-import { workProjects, typeHref } from "../data/work";
+import { typeHref } from "../data/work";
 
 /*
   A homepage exploration: one long editorial scroll instead of the split
@@ -13,42 +12,15 @@ import { workProjects, typeHref } from "../data/work";
   (noindex here, and the sitemap in astro.config.mjs is an allowlist that
   doesn't name it) until it is picked to replace the homepage.
 
-  The order: a one-line headline with a rotating word, the featured work as
-  a pinned reel (see "The reel"), what I do, the latest work, and a closing
-  call to start a project.
+  The order: a short headline with a rotating word, then the featured work
+  as a pinned reel (see "The reel").
 */
 
-const featured = getHomepageProjects();
-const latest = workProjects.slice(0, 3);
+// The Feedonomics rebrand stays on / for now but is left out here.
+const featured = getHomepageProjects().filter((p) => p.slug !== "feedonomics-rebrand-design-system");
 
 const heroWords = ["systems", "websites", "brands", "motion", "automations"];
 
-const services = [
-  {
-    name: "Design Systems",
-    type: "Design System",
-    body: "Multi-brand Figma libraries built on shared tokens, with specs engineering can build from and documentation people actually read.",
-    items: ["Tokens & brand modes", "Component libraries", "Engineering specs", "Documentation", "Governance"],
-  },
-  {
-    name: "Websites",
-    type: "Web Design",
-    body: "Marketing sites and landing pages designed and built to convert, that the team can update without a ticket.",
-    items: ["Webflow & Makeswift", "Next.js & Astro", "CMS setup", "SEO & structured data", "Performance"],
-  },
-  {
-    name: "Brand & Visual",
-    type: "Branding",
-    body: "Identities, illustration, and motion that carry one idea from a logo all the way to a live page.",
-    items: ["Logo suites", "Color & type", "Illustration", "Product visuals", "Web motion"],
-  },
-  {
-    name: "AI Workflows",
-    type: "Automation",
-    body: "Claude skills, Claude Design systems, and small tools that take the repetitive work off a design team's plate.",
-    items: ["Claude skills", "Claude Design systems", "Figma automation", "Claude Code builds"],
-  },
-];
 ---
 
 <Layout
@@ -71,12 +43,12 @@ const services = [
     </section>
 
     {/* The reel. The work scrolls up the left column while one frame
-        stays pinned on the right. Each project opens on a hairline, and as
-        that line reaches the frame a blueprint line carries on across it,
-        wiping the project's image in from below and tagged with its name.
-        Under the frame a counter names whichever project holds most of it.
-        The frame is decoration; each project's title is its link. Below
-        769px nothing pins and each project shows its own image. */}
+        stays pinned on the right. Each project opens on a hairline that
+        runs the full width of the page, behind the frame; as it crosses the
+        frame a line in the same ink is drawn over the image, wiping the
+        project's image in from below. The frame is decoration; each
+        project's title is its link. Below 769px nothing pins and each
+        project shows its own image. */}
     <section class="reel shell" aria-labelledby="reel-label" data-reel>
       <h2 id="reel-label" class="visually-hidden">Featured work</h2>
       <div class="reel-pin" style={`grid-row: 1 / span ${featured.length}`} aria-hidden="true">
@@ -87,22 +59,13 @@ const services = [
                 <Media src={p.thumbnail} alt="" loading={i < 2 ? "eager" : "lazy"} />
               </a>
             ))}
-            <div class="reel-scan" data-reel-scan>
-              <span class="reel-scan-tag" data-reel-scan-tag></span>
-            </div>
+            <div class="reel-scan" data-reel-scan></div>
           </div>
-          <p class="reel-counter">
-            <span data-reel-count>01</span> / {String(featured.length).padStart(2, "0")}
-            <span class="reel-counter-sep">·</span>
-            <span data-reel-name>{featured[0].title}</span>
-          </p>
         </div>
       </div>
       {featured.map((p, i) => (
-        <article class="reel-row" style={`grid-row: ${i + 1}`} data-title={p.title}>
-          <p class="reel-index">{String(i + 1).padStart(2, "0")}</p>
+        <article class="reel-row" style={`grid-row: ${i + 1}`}>
           <h3 class="reel-title"><a href={`/work/${p.slug}`}>{p.title}</a></h3>
-          <p class="reel-client">{p.client} · {p.year}</p>
           <a class="reel-row-media" href={`/work/${p.slug}`} tabindex="-1" aria-hidden="true">
             <Media src={p.thumbnail} alt="" />
           </a>
@@ -114,49 +77,6 @@ const services = [
       ))}
     </section>
 
-    <section class="services shell" aria-labelledby="services-label">
-      <p id="services-label" class="eyebrow">What I do</p>
-      <div class="services-list">
-        {services.map((s) => (
-          <div class="service">
-            <h2 class="service-name">{s.name}</h2>
-            <div class="service-detail">
-              <p class="service-body">{s.body}</p>
-              <ul class="service-items">
-                {s.items.map((item) => <li>{item}</li>)}
-              </ul>
-              <Button href={typeHref(s.type)} variant="secondary" size="sm" arrow="right">See the work</Button>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section class="latest shell" aria-labelledby="latest-label">
-      <div class="latest-head">
-        <h2 id="latest-label" class="eyebrow">Latest work</h2>
-        <a class="latest-all" href="/work">Explore all <span aria-hidden="true">→</span></a>
-      </div>
-      <ul class="latest-grid">
-        {latest.map((p) => (
-          <li class="latest-card">
-            <a href={`/work/${p.slug}`} class="latest-link">
-              <span class="latest-media"><Media src={p.thumbnail} alt="" /></span>
-              <span class="latest-meta">
-                <span>{p.tags[0]}</span>
-                <span>{p.year}</span>
-              </span>
-              <span class="latest-title">{p.title}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="closer shell">
-      <h2 class="closer-title">Have something worth building?<br /><span class="closer-quiet">Let’s make it exceptional.</span></h2>
-      <Button href="/start-a-project" size="lg" arrow="right">Start a project</Button>
-    </section>
   </main>
   <Footer />
 </Layout>
@@ -186,7 +106,7 @@ const services = [
 
   /* The reel: as each project's top line crosses the pinned frame, clip
      that project's layer to start at the line, so it wipes in from below,
-     and draw the blueprint line at the same height. The first layer always
+     and draw the line over the image at the same height. The first layer always
      shows in full. Scroll-linked, so it moves only as fast as the visitor
      scrolls, and it is the same under reduced motion. */
   const reel = document.querySelector<HTMLElement>("[data-reel]");
@@ -195,10 +115,6 @@ const services = [
     const layers = [...reel.querySelectorAll<HTMLElement>(".reel-layer")];
     const rows = [...reel.querySelectorAll<HTMLElement>(".reel-row")];
     const scan = reel.querySelector<HTMLElement>("[data-reel-scan]")!;
-    const scanTag = reel.querySelector<HTMLElement>("[data-reel-scan-tag]")!;
-    const count = reel.querySelector<HTMLElement>("[data-reel-count]")!;
-    const name = reel.querySelector<HTMLElement>("[data-reel-name]")!;
-    let shown = 0;
     let queued = false;
 
     const update = () => {
@@ -206,31 +122,21 @@ const services = [
       const box = frame.getBoundingClientRect();
       if (!box.height) return;
       let wiping = -1;
-      let current = 0;
       layers.forEach((layer, i) => {
         if (i === 0) return;
         const line = rows[i].getBoundingClientRect().top - box.top;
         const top = Math.min(Math.max(line, 0), box.height);
         layer.style.clipPath = `inset(${top}px 0 0 0)`;
         if (line > 0 && line < box.height) wiping = i;
-        if (line < box.height / 2) current = i;
       });
 
-      // The blueprint line rides the wipe, and is gone between projects.
+      // The line rides the wipe, and is gone between projects.
       if (wiping > 0) {
         const line = rows[wiping].getBoundingClientRect().top - box.top;
         scan.style.transform = `translateY(${line}px)`;
         scan.classList.add("is-on");
-        const label = `${String(wiping + 1).padStart(2, "0")} · ${rows[wiping].dataset.title}`;
-        if (scanTag.textContent !== label) scanTag.textContent = label;
       } else {
         scan.classList.remove("is-on");
-      }
-
-      if (current !== shown) {
-        shown = current;
-        count.textContent = String(current + 1).padStart(2, "0");
-        name.textContent = rows[current].dataset.title ?? "";
       }
     };
     const queue = () => {
@@ -246,19 +152,15 @@ const services = [
 </script>
 
 <style>
+  .home {
+    overflow-x: clip;
+  }
+
   .shell {
     max-width: var(--max-width);
     margin: 0 auto;
     padding: 0 var(--page-padding);
     box-sizing: content-box;
-  }
-
-  .eyebrow {
-    font-size: var(--text-xs);
-    font-weight: var(--weight-regular);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
   }
 
   /* Hero */
@@ -270,11 +172,13 @@ const services = [
     padding-bottom: var(--space-8);
   }
 
+  /* The left six of twelve columns. */
   .hero-title {
-    font-size: clamp(2.75rem, 1.5rem + 5vw, 6.5rem);
+    width: calc((100% - var(--space-4) * 11) / 2 + var(--space-4) * 5);
+    font-size: var(--text-display-1);
     font-weight: var(--weight-light);
     letter-spacing: var(--tracking-tight);
-    line-height: 1.05;
+    line-height: var(--leading-tight);
     color: var(--color-text);
   }
 
@@ -361,8 +265,8 @@ const services = [
     object-fit: cover;
   }
 
-  /* The blueprint line at the wipe's edge, tagged with the incoming
-     project, in the same spec-tag style as the site's blueprint. */
+  /* The line at the wipe's edge, in the same ink as the hairline it
+     continues. */
   .reel-scan {
     position: absolute;
     top: 0;
@@ -370,7 +274,7 @@ const services = [
     right: 0;
     height: 1px;
     z-index: 100;
-    background: var(--color-blueprint);
+    background: var(--color-border);
     opacity: 0;
     pointer-events: none;
   }
@@ -379,55 +283,31 @@ const services = [
     opacity: 1;
   }
 
-  .reel-scan-tag {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    padding: 3px 6px;
-    border-radius: 3px 3px 3px 0;
-    background: var(--color-blueprint);
-    color: var(--color-on-blueprint);
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    line-height: 1.3;
-    white-space: nowrap;
-  }
-
-  .reel-counter {
-    margin-top: var(--space-3);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-  }
-
-  .reel-counter [data-reel-count] {
-    color: var(--color-text);
-  }
-
-  .reel-counter-sep {
-    margin: 0 var(--space-1);
-  }
-
-  /* Each project fills a screen, opening on a hairline across the text
-     column that the blueprint line picks up inside the frame. */
+  /* Each project fills a screen and opens on a hairline that runs edge to
+     edge of the window, out past the shell on both sides. --gutter is the
+     distance from the window's left edge to the shell's content. */
   .reel-row {
+    --gutter: max(var(--page-padding), (100vw - var(--max-width)) / 2);
+    position: relative;
     grid-column: 1;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: var(--space-3) 0 var(--space-8);
-    border-top: var(--border-width) solid var(--color-border);
+    padding: var(--space-6) 0 var(--space-8);
   }
 
-  .reel-index {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-blueprint);
+  .reel-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--gutter));
+    width: 100vw;
+    height: var(--border-width);
+    background: var(--color-border);
   }
 
   .reel-title {
-    margin-top: var(--space-7);
     font-size: var(--text-h2);
     font-weight: var(--weight-light);
     letter-spacing: var(--tracking-tight);
@@ -445,20 +325,12 @@ const services = [
     text-decoration-thickness: 1px;
   }
 
-  .reel-client {
-    margin-top: var(--space-3);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-  }
-
   .reel-row-media {
     display: none;
   }
 
   .reel-desc {
-    margin-top: auto;
-    padding-top: var(--space-6);
+    margin-top: var(--space-4);
     max-width: 38ch;
     font-size: var(--text-m);
     line-height: var(--leading-normal);
@@ -467,165 +339,6 @@ const services = [
 
   .reel-tags {
     margin-top: var(--space-4);
-  }
-
-  /* Services */
-  .services {
-    padding-top: var(--space-3);
-    padding-bottom: var(--space-8);
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: var(--space-6);
-    /* The rule runs the content width, not into the shell's padding. */
-    background: linear-gradient(var(--color-border), var(--color-border)) var(--page-padding) 0 / calc(100% - var(--page-padding) * 2) 1px no-repeat;
-  }
-
-  .services-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-  }
-
-  .service {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-6);
-  }
-
-  .service-name {
-    font-size: var(--text-h5);
-    font-weight: var(--weight-regular);
-    letter-spacing: var(--tracking-snug);
-  }
-
-  .service-body {
-    font-size: var(--text-l);
-    line-height: var(--leading-normal);
-    color: var(--color-text-body);
-  }
-
-  .service-items {
-    margin: var(--space-4) 0 var(--space-5);
-    padding: 0;
-    list-style: none;
-    font-size: var(--text-xs);
-    line-height: 1.9;
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-
-  /* Latest */
-  .latest {
-    padding-bottom: var(--space-8);
-  }
-
-  .latest-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding-top: var(--space-3);
-    margin-bottom: var(--space-5);
-    border-top: var(--border-width) solid var(--color-border);
-  }
-
-  .latest-all {
-    font-size: var(--text-s);
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .latest-all:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .latest-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .latest-link {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .latest-media {
-    display: block;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: var(--radius-sm);
-    background: var(--color-surface);
-    box-shadow: inset 0 0 0 1px var(--color-media-edge);
-  }
-
-  .latest-media :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform var(--duration-slower) var(--ease-standard);
-  }
-
-  @media (hover: hover) {
-    .latest-link:hover .latest-media :global(img) {
-      transform: scale(1.03);
-    }
-  }
-
-  .latest-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-
-  .latest-title {
-    font-size: var(--text-h5);
-    letter-spacing: var(--tracking-snug);
-    line-height: var(--leading-snug);
-  }
-
-  .latest-link:focus-visible {
-    outline: var(--focus-width) solid var(--color-focus);
-    outline-offset: var(--focus-offset);
-  }
-
-  /* Closer */
-  .closer {
-    padding-top: var(--space-8);
-    padding-bottom: calc(var(--space-8) * 1.5);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-6);
-  }
-
-  .closer-title {
-    font-size: var(--text-display-1);
-    font-weight: var(--weight-regular);
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-tight);
-  }
-
-  .closer-quiet {
-    color: var(--color-text-quiet);
-  }
-
-  /* Tablet */
-  @media (max-width: 1024px) {
-    .service {
-      grid-template-columns: 1fr;
-      gap: var(--space-3);
-    }
   }
 
   /* Phone */
@@ -647,10 +360,6 @@ const services = [
       padding-bottom: var(--space-7);
     }
 
-    .reel-title {
-      margin-top: var(--space-3);
-    }
-
     .reel-row-media {
       display: block;
       width: 100%;
@@ -668,28 +377,13 @@ const services = [
       object-fit: cover;
     }
 
-    .reel-desc {
-      margin-top: 0;
-      padding-top: var(--space-4);
-    }
-
-    .services {
-      grid-template-columns: 1fr;
-    }
-
-    .services-list {
-      gap: var(--space-7);
-    }
-
-    .latest-grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-6);
+    .hero-title {
+      width: auto;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rotator :global(.rotator-word),
-    .latest-media :global(img) {
+    .rotator :global(.rotator-word) {
       transition: none;
     }
   }
