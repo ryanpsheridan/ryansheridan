@@ -9,6 +9,8 @@
  * With `everything`, it is the private /all page: drafts are listed in
  * production too, and the dropdown is left out because the type and tool
  * pages only list published work.
+ * Each card is bordered and rounded: the thumbnail on top, then a footer
+ * bar with the title as a heading and an arrow on the right.
  * Documented at /ds/patterns/project-card.
  */
 import Layout from "../layouts/Layout.astro";
@@ -34,14 +36,6 @@ const list = active
   : everything
     ? allWorkProjects
     : workProjects;
-
-// Up to two type badges. On a type page, that type leads so the badge
-// matching the page always shows, even if it's third in the project's list.
-const shownTags = (tags: string[]) =>
-  (active?.kind === "type" && tags.includes(active.facet.name)
-    ? [active.facet.name, ...tags.filter((t) => t !== active.facet.name)]
-    : tags
-  ).slice(0, 2);
 
 const title = active ? active.facet.name : everything ? "All projects" : "All work";
 const path = active ? (active.kind === "type" ? typeHref : toolHref)(active.facet.name) : everything ? "/all" : "/work";
@@ -124,21 +118,13 @@ const schema = [
               {project.thumbnail && <Media src={project.thumbnail} alt="" />}
               {project.draft && <span class="badge thumb-badge badge-draft" aria-hidden="true">Draft</span>}
             </div>
-            <h2 class="card-title">
-              <a href={`/work/${project.slug}`} class="card-link">
-                {project.title}{project.draft && <span class="visually-hidden">, draft</span>}
-              </a>
-            </h2>
-            <div class="badge-list">
-              {shownTags(project.tags).map((tag) => (
-                <a
-                  href={typeHref(tag)}
-                  class="badge"
-                  aria-current={active?.kind === "type" && active.facet.name === tag ? "page" : undefined}
-                >
-                  {tag}
+            <div class="card-foot">
+              <h2 class="card-title">
+                <a href={`/work/${project.slug}`} class="card-link">
+                  {project.title}{project.draft && <span class="visually-hidden">, draft</span>}
                 </a>
-              ))}
+              </h2>
+              <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
           </li>
         ))}
@@ -198,20 +184,29 @@ const schema = [
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-7) var(--space-5);
+    gap: var(--space-4);
   }
 
+  /* A bordered, rounded card: the thumbnail, then a footer bar under a
+     hairline with the title and an arrow. */
   .project-card {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    transition: border-color var(--duration-moderate) var(--ease-standard);
   }
 
-  /* Same frame as the homepage cards: 16:10, cropped to fill. */
+  /* 16:10, cropped to fill, edge to edge inside the card. */
   .card-thumb {
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-radius: var(--radius-xs);
     background: var(--color-surface);
+    border-bottom: var(--border-width) solid var(--color-border);
   }
 
   .card-thumb :global(img),
@@ -238,16 +233,35 @@ const schema = [
     color: var(--color-text);
   }
 
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  }
+
   .card-title {
-    margin: var(--space-4) 0 0;
+    margin: 0;
     font-size: var(--text-l);
-    font-weight: var(--weight-regular);
+    font-weight: var(--weight-light);
     letter-spacing: var(--tracking-snug);
     line-height: var(--leading-snug);
   }
 
-  .card-title + .badge-list {
-    margin-top: var(--space-3);
+  .card-arrow {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: var(--control-sm);
+    height: var(--control-sm);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-s);
+    color: var(--color-text);
+    transition:
+      background-color var(--duration-moderate) var(--ease-standard),
+      border-color var(--duration-moderate) var(--ease-standard);
   }
 
   .card-link {
@@ -269,10 +283,20 @@ const schema = [
 
   .card-link:focus-visible::after {
     outline: 2px solid var(--color-text);
-    outline-offset: 4px;
+    outline-offset: 2px;
+    border-radius: var(--radius-lg);
   }
 
   @media (hover: hover) {
+    .project-card:hover {
+      border-color: var(--color-border-strong);
+    }
+
+    .project-card:hover .card-arrow {
+      background: var(--color-surface);
+      border-color: var(--color-border-strong);
+    }
+
     .project-card:hover .card-thumb :global(img),
     .project-card:hover .card-thumb :global(video) {
       transform: scale(1.02);
@@ -280,6 +304,8 @@ const schema = [
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .card-arrow,
     .card-thumb :global(img),
     .card-thumb :global(video) {
       transition: none;
@@ -306,7 +332,7 @@ const schema = [
 
     .project-grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
+      gap: var(--space-4);
     }
   }
 </style>

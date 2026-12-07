@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Media from "../components/Media.astro";
+import Button from "../components/ui/Button.astro";
 import { getHomepageProjects } from "../data/projects";
 import { typeHref } from "../data/work";
 
@@ -12,14 +13,16 @@ import { typeHref } from "../data/work";
   (noindex here, and the sitemap in astro.config.mjs is an allowlist that
   doesn't name it) until it is picked to replace the homepage.
 
-  The order: a short headline with a rotating word, then the featured work
-  as a pinned reel (see "The reel").
+  The order: the live homepage's headline, intro and button, then the
+  featured work as a pinned reel (see "The reel"), then a way to all work.
 */
 
 // The Feedonomics rebrand stays on / for now but is left out here.
 const featured = getHomepageProjects().filter((p) => p.slug !== "feedonomics-rebrand-design-system");
 
-const heroWords = ["systems", "websites", "brands", "motion", "automations"];
+// The headline's last word, one per project as on the live homepage, in
+// project order and without repeats.
+const heroWords = [...new Set(featured.map((p) => p.homepageWord ?? p.tags[0].toLowerCase()))];
 
 ---
 
@@ -30,16 +33,24 @@ const heroWords = ["systems", "websites", "brands", "motion", "automations"];
 >
   <Nav />
   <main id="main" class="home">
-    {/* Hero: one line and nothing else. The fixed words sit back in the
-        quiet ink and the last word rolls through what the work covers. */}
+    {/* Hero: the live homepage's headline, intro and button, across the
+        left six columns and centered on the first screen. "See work" brings
+        the first project up to where its title lines up with its image. */}
     <section class="hero shell">
-      <h1 class="hero-title">
-        <span class="visually-hidden">Designing and scaling {heroWords.join(", ")}.</span>
-        <span aria-hidden="true">
-          <span class="hero-lead">Designing and scaling</span><br />
-          <span class="rotator" data-rotator data-words={JSON.stringify(heroWords)}><span class="rotator-word">{heroWords[0]}.</span></span>
-        </span>
-      </h1>
+      <div class="hero-block">
+        <h1 class="hero-title">
+          <span class="visually-hidden">Designing and scaling {heroWords.join(", ")}.</span>
+          <span aria-hidden="true">
+            <span class="hero-lead">Designing and</span><br />
+            <span class="hero-lead">scaling</span>{" "}
+            <span class="rotator" data-rotator data-words={JSON.stringify(heroWords)}><span class="rotator-word">{heroWords[0]}.</span></span>
+          </span>
+        </h1>
+        <p class="hero-intro">Principal Designer at Commerce, leading design systems, websites, and AI&nbsp;workflows.</p>
+        <div class="hero-cta">
+          <Button href="#work" data-see-work>See work</Button>
+        </div>
+      </div>
     </section>
 
     {/* The reel. The work scrolls up the left column while one frame
@@ -48,8 +59,14 @@ const heroWords = ["systems", "websites", "brands", "motion", "automations"];
         frame a line in the same ink is drawn over the image, wiping the
         project's image in from below. The frame is decoration; each
         project's title is its link. Below 769px nothing pins and each
-        project shows its own image. */}
-    <section class="reel shell" aria-labelledby="reel-label" data-reel>
+        project shows its own image.
+
+        Each title sits as far below its line as the frame's top sits below
+        the top of the screen (--reel-offset, measured in the script), so
+        every title lines up with the frame just as its line leaves the
+        screen. The frame stops pinning at the end of the last project and
+        scrolls away with it. */}
+    <section class="reel shell" id="work" aria-labelledby="reel-label" data-reel>
       <h2 id="reel-label" class="visually-hidden">Featured work</h2>
       <div class="reel-pin" style={`grid-row: 1 / span ${featured.length}`} aria-hidden="true">
         <div class="reel-stage">
@@ -77,6 +94,9 @@ const heroWords = ["systems", "websites", "brands", "motion", "automations"];
       ))}
     </section>
 
+    <section class="all-work">
+      <Button href="/work" size="lg" arrow="right">View all work</Button>
+    </section>
   </main>
   <Footer />
 </Layout>
@@ -104,6 +124,17 @@ const heroWords = ["systems", "websites", "brands", "motion", "automations"];
     }, 2800);
   }
 
+  /* "See work" scrolls to the reel, through Lenis where it is running so
+     the glide matches the rest of the page. */
+  document.querySelector<HTMLAnchorElement>("[data-see-work]")?.addEventListener("click", (e) => {
+    const target = document.getElementById("work");
+    if (!target) return;
+    e.preventDefault();
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
+    if (lenis) lenis.scrollTo(target, { immediate: still.matches });
+    else target.scrollIntoView({ behavior: still.matches ? "auto" : "smooth" });
+  });
+
   /* The reel: as each project's top line crosses the pinned frame, clip
      that project's layer to start at the line, so it wipes in from below,
      and draw the line over the image at the same height. The first layer always
@@ -115,6 +146,14 @@ const heroWords = ["systems", "websites", "brands", "motion", "automations"];
     const layers = [...reel.querySelectorAll<HTMLElement>(".reel-layer")];
     const rows = [...reel.querySelectorAll<HTMLElement>(".reel-row")];
     const scan = reel.querySelector<HTMLElement>("[data-reel-scan]")!;
+    const pin = reel.querySelector<HTMLElement>(".reel-pin")!;
+
+    // How far the frame's top sits below the top of the screen once pinned.
+    // Each title sits that far below its line (see .reel-row).
+    const measure = () => {
+      const offset = frame.getBoundingClientRect().top - pin.getBoundingClientRect().top;
+      reel.style.setProperty("--reel-offset", `${Math.max(0, offset)}px`);
+    };
     let queued = false;
 
     const update = () => {
@@ -145,9 +184,13 @@ const heroWords = ["systems", "websites", "brands", "motion", "automations"];
       requestAnimationFrame(update);
     };
 
+    measure();
     update();
     window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
+    window.addEventListener("resize", () => {
+      measure();
+      queue();
+    });
   }
 </script>
 
@@ -163,27 +206,44 @@ const heroWords = ["systems", "websites", "brands", "motion", "automations"];
     box-sizing: content-box;
   }
 
-  /* Hero */
+  /* Hero: the live homepage's type, set across the left six of twelve
+     columns and centered on the first screen. */
   .hero {
-    min-height: 72vh;
+    min-height: calc(100vh - var(--nav-height));
     display: flex;
-    align-items: flex-end;
-    padding-top: calc(var(--nav-height) + var(--space-8));
-    padding-bottom: var(--space-8);
+    align-items: center;
+    padding-top: var(--nav-height);
   }
 
-  /* The left six of twelve columns. */
-  .hero-title {
+  .hero-block {
     width: calc((100% - var(--space-4) * 11) / 2 + var(--space-4) * 5);
-    font-size: var(--text-display-1);
+    container-type: inline-size;
+  }
+
+  .hero-title {
+    font-size: min(var(--text-h1), 9.2cqi);
     font-weight: var(--weight-light);
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-tight);
+    white-space: nowrap;
     color: var(--color-text);
   }
 
   .hero-lead {
     color: var(--color-text-quiet);
+  }
+
+  .hero-intro {
+    max-width: 44ch;
+    margin-top: var(--space-4);
+    font-size: var(--text-l);
+    font-weight: var(--weight-light);
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted);
+  }
+
+  .hero-cta {
+    margin-top: var(--space-5);
   }
 
   .rotator {
@@ -216,7 +276,6 @@ const heroWords = ["systems", "websites", "brands", "motion", "automations"];
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     column-gap: var(--space-7);
-    padding-bottom: var(--space-8);
   }
 
   /* A screen-tall sticky box over the right column, spanning every row,
@@ -294,7 +353,7 @@ const heroWords = ["systems", "websites", "brands", "motion", "automations"];
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: var(--space-6) 0 var(--space-8);
+    padding: var(--reel-offset, var(--space-8)) 0 var(--space-8);
   }
 
   .reel-row::before {
@@ -341,12 +400,16 @@ const heroWords = ["systems", "websites", "brands", "motion", "automations"];
     margin-top: var(--space-4);
   }
 
+  /* The way on to all work, centered under the reel. */
+  .all-work {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8) var(--page-padding);
+  }
+
   /* Phone */
   @media (max-width: 768px) {
-    .hero {
-      min-height: 60vh;
-    }
-
     .reel {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -377,8 +440,23 @@ const heroWords = ["systems", "websites", "brands", "motion", "automations"];
       object-fit: cover;
     }
 
+    .hero {
+      min-height: 0;
+      padding-top: calc(var(--nav-height) + var(--space-8));
+      padding-bottom: var(--space-8);
+    }
+
+    .hero-block {
+      width: 100%;
+    }
+
     .hero-title {
-      width: auto;
+      font-size: var(--text-h1);
+      white-space: normal;
+    }
+
+    .reel-row {
+      padding-top: var(--space-6);
     }
   }
 

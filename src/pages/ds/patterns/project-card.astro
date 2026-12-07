@@ -38,11 +38,14 @@ const sample = getHomepageProjects()[0];
   <section aria-labelledby="grid">
     <h2 id="grid">/work grid card</h2>
     <p class="ds-text">
-      Three across on desktop, two on tablet, one on a phone, newest first. Each card is the 16:10 frame, the
-      title, and up to two type badges. The frame has <code>--radius-xs</code> corners. A draft gets a dashed Draft
+      Three across on desktop, two on tablet, one on a phone, newest first, 24px apart. Each card has a hairline
+      <code>--color-border</code> edge and <code>--radius-lg</code> corners: the 16:10 frame edge to edge on top,
+      then a footer bar under a hairline with the title (<code>--text-l</code>, light) on the left and a 40px
+      arrow box on the right, padded 16px with 24px on the left. No type badges. On hover the card and arrow
+      edges darken to <code>--color-border-strong</code> and the frame scales to 102%. A draft gets a dashed Draft
       badge in the frame's top-left, with a solid <code>--color-bg</code> fill so it reads over any artwork; it is
-      hidden from screen readers since the title link carries "draft" as visually hidden text. The title link stretches over the whole card; each type badge sits above it
-      and links to its type's page.
+      hidden from screen readers since the title link carries "draft" as visually hidden text. The title link
+      stretches over the whole card.
     </p>
     <p class="ds-text">
       The same grid runs /work, every type and tool page (<code>/work/type/…</code>, <code>/work/tool/…</code>),
