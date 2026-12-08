@@ -112,6 +112,15 @@ export const ogcSearchConsole: SearchConsoleDay[] = [
   { date: "2026-11-25", clicks: 11, impressions: 456 },
   { date: "2026-11-26", clicks: 4, impressions: 396 },
   { date: "2026-11-27", clicks: 20, impressions: 500 },
+  { date: "2026-11-28", clicks: 4, impressions: 326 },
+  { date: "2026-11-29", clicks: 6, impressions: 415 },
+  { date: "2026-11-30", clicks: 19, impressions: 364 },
+  { date: "2026-12-01", clicks: 11, impressions: 403 },
+  { date: "2026-12-02", clicks: 14, impressions: 487 },
+  { date: "2026-12-03", clicks: 11, impressions: 467 },
+  { date: "2026-12-04", clicks: 19, impressions: 389 },
+  { date: "2026-12-05", clicks: 12, impressions: 461 },
+  { date: "2026-12-06", clicks: 9, impressions: 559 },
 ];
 
 export const ogcMilestones = {
@@ -124,15 +133,15 @@ export const ogcBaseline = { from: "2026-09-25", to: "2026-10-22" };
 
 /** The most recent Search Console export. */
 export const ogcLatestPeriod = {
-  from: "2026-10-31",
-  to: "2026-11-27",
-  averagePosition: 15.79,
+  from: "2026-11-09",
+  to: "2026-12-06",
+  averagePosition: 17.29,
   /** The club's own name, from the export's Queries.csv. */
   brandQuery: { query: "ohio golf club", position: 1.7 },
 };
 
 /** The export before it, kept so the copy can say which way average position moved. */
-export const ogcPreviousPeriod = { from: "2026-10-19", to: "2026-11-15", averagePosition: 10.82 };
+export const ogcPreviousPeriod = { from: "2026-10-31", to: "2026-11-27", averagePosition: 15.79 };
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const parts = (iso: string) => {
