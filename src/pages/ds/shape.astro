@@ -19,7 +19,8 @@ const group = (id: string) => shapeTokens.find((g) => g.id === id)!;
       <div class="shape-item"><span class="shape-stage"><span class="shape-img"></span></span><span class="overline">Media · 0</span></div>
       <div class="shape-item"><span class="shape-stage"><span class="badge">Branding</span></span><span class="overline">Tags · 4</span></div>
       <div class="shape-item"><span class="shape-stage"><span class="mini-field"></span></span><span class="overline">Fields · 8</span></div>
-      <div class="shape-item"><span class="shape-stage"><span class="mini-card"></span></span><span class="overline">Choice cards · 12</span></div>
+      <div class="shape-item"><span class="shape-stage"><span class="mini-card"></span></span><span class="overline">Choice cards · 8</span></div>
+      <div class="shape-item"><span class="shape-stage"><span class="mini-panel"><span class="mini-field mini-field--inner"></span></span></span><span class="overline">Panels · 24</span></div>
       <div class="shape-item"><span class="shape-stage"><span class="btn btn-primary btn-sm">Button</span></span><span class="overline">Actions · full</span></div>
     </div>
     <TokenTable group={group("radius")} preview="radius" />
@@ -105,8 +106,23 @@ const group = (id: string) => shapeTokens.find((g) => g.id === id)!;
     width: 96px;
     height: 40px;
     border: var(--border-width) solid var(--color-text);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     background: var(--color-surface);
+  }
+
+  /* A panel with a field inside: the outer corner is the larger one. */
+  .mini-panel {
+    display: grid;
+    padding: var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+  }
+
+  .mini-field--inner {
+    width: 72px;
+    height: 24px;
+    background: var(--color-bg);
   }
 
   .dd-card {

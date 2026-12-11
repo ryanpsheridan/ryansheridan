@@ -104,7 +104,7 @@ export const typographyTokens: TokenGroup[] = [
     tokens: [
       { name: "weight-light", value: "300", description: "Headlines and body copy." },
       { name: "weight-regular", value: "400", description: "Mono text, choice labels, and accordion questions." },
-      { name: "weight-medium", value: "500", description: "Buttons, form labels, and emphasis inside a passage." },
+      { name: "weight-medium", value: "500", description: "Buttons, short field labels, and emphasis inside a passage. Headings and choice titles stay at 400 or lighter." },
     ],
   },
   {
@@ -116,9 +116,9 @@ export const typographyTokens: TokenGroup[] = [
       { name: "text-display-1", value: "clamp(2rem, 1.5rem + 2vw, 3.815rem)", description: "Case study titles. 32 to 61px." },
       { name: "text-h1", value: "clamp(2rem, 1.6rem + 1.6vw, 3.052rem)", description: "The homepage statement and page titles: About, Contact, Start a project, 404. 32 to 49px." },
       { name: "text-h2", value: "clamp(1.75rem, 1.5rem + 1vw, 2.441rem)", description: "Titles on index and utility pages (Work, Resume) and confirmation messages. 28 to 39px." },
-      { name: "text-h3", value: "1.953rem", description: "31px. Menu overlay links, and the form steps and FAQ heading on Start a project." },
-      { name: "text-h4", value: "1.563rem", description: "25px. Section headings inside a case study, and Start a project's form steps on phones." },
-      { name: "text-h5", value: "1.25rem", description: "20px. Project titles, Recent work on Start a project, headings inside prose." },
+      { name: "text-h3", value: "1.953rem", description: "31px. Menu overlay links." },
+      { name: "text-h4", value: "1.563rem", description: "25px. Section headings: inside a case study, and the form steps, Recent work and FAQ on Start a project." },
+      { name: "text-h5", value: "1.25rem", description: "20px. Project titles and headings inside prose." },
     ],
   },
   {
@@ -210,12 +210,13 @@ export const shapeTokens: TokenGroup[] = [
   {
     id: "radius",
     title: "Radius",
-    description: "Images and rules stay square, except project thumbnails, which get a hint of a corner. Things you can press are round; things you type into are softly rounded.",
+    description: "Images and rules stay square, except project thumbnails, which get a hint of a corner. Things you can press are round; things you type into are softly rounded, and a panel that holds them is rounder still, so corners nest: the outer one is always the larger.",
     tokens: [
       { name: "radius-xs", value: "2px", description: "Project thumbnails." },
       { name: "radius-sm", value: "4px", description: "Badges and keyboard keys." },
-      { name: "radius-md", value: "8px", description: "Text fields, text areas, and selects." },
-      { name: "radius-lg", value: "12px", description: "Choice cards." },
+      { name: "radius-md", value: "8px", description: "Text fields, text areas, selects, and choice cards: everything you fill in or pick." },
+      { name: "radius-lg", value: "12px", description: "Project cards." },
+      { name: "radius-xl", value: "24px", description: "Panels that hold fields, like the project form. A nested corner is smaller than the one around it, so the fields inside take radius-md." },
       { name: "radius-full", value: "999px", description: "Buttons, icon buttons, and segmented controls." },
     ],
   },

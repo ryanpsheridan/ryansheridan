@@ -621,13 +621,13 @@ const structuredData = [
     margin-inline: auto;
   }
 
-  /* Headings on this page, one style per level:
-     H1   the page title (Type H1), with the overline inside it so the
+  /* Headings on this page, one style per level, all from the design system:
+     H1   the page title (Heading 1), with the overline inside it so the
           page's one H1 names the service as well as the invitation.
      H2   every section: the form's steps, Recent work, Common questions
-          (H3 size, H4 on phones).
+          (Heading 4).
      H3   project names under Recent work and the FAQ's questions (Type L,
-          medium). The form's questions are labels, not headings, but take
+          regular). The form's questions are labels, not headings, but take
           the same size so they read at the same level.
      The thank-you line is the one exception: it stands in for the whole
      form, so it takes the confirmation size (H2). */
@@ -684,10 +684,10 @@ const structuredData = [
   /* The form sits in its own panel, so it reads as one thing to fill in.
      Fields and choice cards keep the page ground, so they stand out on it. */
   .questions-form {
-    padding: var(--space-7);
+    padding: var(--space-6);
     background: var(--color-surface);
     border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
   }
 
   .questions-form :global(.choice-card) {
@@ -785,12 +785,13 @@ const structuredData = [
     border-top: none;
   }
 
+  /* Heading 4 from the design system, at every width. */
   .form-section h2,
   .work-preview h2,
   .faq h2 {
-    font-size: var(--text-h3);
-    line-height: var(--leading-tight);
-    font-weight: var(--weight-medium);
+    font-size: var(--text-h4);
+    line-height: var(--leading-snug);
+    font-weight: var(--weight-light);
     letter-spacing: var(--tracking-snug);
   }
 
@@ -798,11 +799,13 @@ const structuredData = [
     margin-bottom: var(--space-5);
   }
 
+  /* Type L at regular weight: a step above the answers in size, not in
+     boldness. Nothing on this page goes above 400. */
   .work-name,
   .questions-form :global(.field-label),
   .faq :global(.accordion summary) {
     font-size: var(--text-l);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-regular);
     line-height: var(--leading-snug);
   }
 
@@ -876,18 +879,12 @@ const structuredData = [
   }
 
   @media (max-width: 640px) {
-    .form-section h2,
-    .work-preview h2,
-    .faq h2 {
-      font-size: var(--text-h4);
-    }
-
     .work-arrows {
       display: flex;
     }
 
     .questions-form {
-      padding: var(--space-5) var(--space-4);
+      padding: var(--space-4);
     }
 
     .route-picker {
@@ -921,14 +918,14 @@ const structuredData = [
     }
 
     /* Checkbox and radio rows are only as tall as their text, too small to
-       tap reliably. Give each row a 44px target and tighten the gap so the
+       tap reliably. Give each row a 40px target and tighten the gap so the
        groups don't grow much taller. */
     .questions-form :global(.choice-group) {
       gap: 0;
     }
 
     .questions-form :global(.choice) {
-      min-height: 44px;
+      min-height: 40px;
       align-items: center;
     }
 
