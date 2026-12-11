@@ -936,3 +936,10 @@ textarea.input {
   color: var(--color-bg);
   background: var(--color-text);
 }
+
+/* A heading inside an accordion's question takes the summary's own type. */
+.accordion-q {
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+}

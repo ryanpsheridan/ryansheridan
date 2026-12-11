@@ -8,15 +8,19 @@ import type { HTMLAttributes } from "astro/types";
 
 type Props = HTMLAttributes<"div"> & {
   items: { q: string; a: string }[];
+  /** Wraps each question in a heading of this level, so an FAQ shows up in
+      the page's outline. Leave out for questions that aren't a section. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
 };
 
-const { items, class: className, ...rest } = Astro.props;
+const { items, headingLevel, class: className, ...rest } = Astro.props;
+const Q = headingLevel ? (`h${headingLevel}` as const) : null;
 ---
 
 <div class:list={["accordion", className]} {...rest}>
   {items.map(({ q, a }) => (
     <details>
-      <summary>{q}</summary>
+      <summary>{Q ? <Q class="accordion-q">{q}</Q> : q}</summary>
       <p set:html={a} />
     </details>
   ))}
