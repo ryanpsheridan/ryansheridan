@@ -13,16 +13,16 @@ const pageDescription =
   "Need a new website, a redesign, or a logo? Tell me about your business and goals. Web design, development, and branding from Austin, TX, with technical SEO built in.";
 
 // A small taste of the work for someone arriving from the business card:
-// two sites and a brand, each a real still from its case study. Unexpected
+// two sites and a brand, each with its animated thumbnail. Unexpected
 // Detail is a draft (off the homepage and /work until the podcast launches)
 // but is shown here on purpose, so this list looks drafts up too.
 const workPreview = [
-  { slug: "ohio-golf-club", kind: "Website", image: "/project-ogc-featured.jpg" },
-  { slug: "rhow-coffee", kind: "Brand identity", image: "/project-rhow-coffee02.webp" },
-  { slug: "unexpected-detail", kind: "Brand and website, in progress", image: "/project-unexpected-detail-featured.jpg" },
+  { slug: "ohio-golf-club", kind: "Website" },
+  { slug: "rhow-coffee", kind: "Brand identity" },
+  { slug: "unexpected-detail", kind: "Brand and website, in progress" },
 ].flatMap((item) => {
   const project = projectsWithDrafts.find((p) => p.slug === item.slug);
-  return project ? [{ ...item, title: project.title }] : [];
+  return project ? [{ ...item, title: project.title, image: project.thumbnail }] : [];
 });
 
 const faqs = [
@@ -594,7 +594,7 @@ const structuredData = [
     margin-bottom: var(--space-6);
   }
 
-  /* Recent work: three small stills between the intro and the form, quiet
+  /* Recent work: three small animated thumbnails between the intro and the form, quiet
      enough that the form is still the point of the page. */
   .work-preview {
     margin-bottom: var(--space-7);
@@ -756,31 +756,30 @@ const structuredData = [
       grid-template-columns: 1fr;
     }
 
-    /* Rows on a phone: a small still beside the name, so long names wrap
-       next to the image instead of stacking three tall cards. */
+    /* A carousel on a phone: one card at a time, swiped sideways, with the
+       next one peeking in from the edge so it reads as more to see. The row
+       runs to the screen's edges and snaps each card to the page margin. */
     .work-preview ul {
-      grid-template-columns: 1fr;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
       gap: var(--space-3);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--page-padding);
+      margin-inline: calc(var(--page-padding) * -1);
+      padding-inline: var(--page-padding);
+      padding-bottom: var(--space-2);
+      scrollbar-width: none;
     }
 
-    .work-preview a {
-      grid-template-columns: 96px minmax(0, 1fr);
-      grid-template-rows: auto auto;
-      column-gap: var(--space-3);
-      align-content: center;
+    .work-preview ul::-webkit-scrollbar {
+      display: none;
     }
 
-    .work-preview img {
-      grid-row: span 2;
-      margin-bottom: 0;
-    }
-
-    .work-name {
-      align-self: end;
-    }
-
-    .work-kind {
-      align-self: start;
+    .work-preview li {
+      scroll-snap-align: start;
     }
 
     /* Checkbox and radio rows are only as tall as their text, too small to
