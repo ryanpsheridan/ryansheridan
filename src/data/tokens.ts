@@ -116,9 +116,9 @@ export const typographyTokens: TokenGroup[] = [
       { name: "text-display-1", value: "clamp(2rem, 1.5rem + 2vw, 3.815rem)", description: "Case study titles. 32 to 61px." },
       { name: "text-h1", value: "clamp(2rem, 1.6rem + 1.6vw, 3.052rem)", description: "The homepage statement and page titles: About, Contact, Start a project, 404. 32 to 49px." },
       { name: "text-h2", value: "clamp(1.75rem, 1.5rem + 1vw, 2.441rem)", description: "Titles on index and utility pages (Work, Resume) and confirmation messages. 28 to 39px." },
-      { name: "text-h3", value: "1.953rem", description: "31px. Menu overlay links." },
-      { name: "text-h4", value: "1.563rem", description: "25px. Section headings inside a case study." },
-      { name: "text-h5", value: "1.25rem", description: "20px. Form steps, the FAQ heading, project titles, headings inside prose." },
+      { name: "text-h3", value: "1.953rem", description: "31px. Menu overlay links, and the form steps and FAQ heading on Start a project." },
+      { name: "text-h4", value: "1.563rem", description: "25px. Section headings inside a case study, and Start a project's form steps on phones." },
+      { name: "text-h5", value: "1.25rem", description: "20px. Project titles, Recent work on Start a project, headings inside prose." },
     ],
   },
   {

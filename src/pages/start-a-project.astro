@@ -110,8 +110,22 @@ const structuredData = [
 
     {workPreview.length > 0 && (
       <section class="work-preview" aria-labelledby="work-heading">
-        <h2 id="work-heading">Recent work</h2>
-        <ul>
+        <div class="work-head">
+          <h2 id="work-heading">Recent work</h2>
+          <div class="work-arrows">
+            <button type="button" class="icon-btn" data-work-prev aria-label="Previous project" aria-controls="work-list" disabled>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                <path d="M13.5 8H2.5M7 3.5 2.5 8 7 12.5" />
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" data-work-next aria-label="Next project" aria-controls="work-list">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <ul id="work-list">
           {workPreview.map((item) => (
             <li>
               <a href={`/work/${item.slug}`}>
@@ -439,6 +453,30 @@ const structuredData = [
     form.prepend(source);
   }
 
+  // Recent work arrows (phones only, where the list is a carousel): step one
+  // card at a time, and go quiet at either end.
+  const workList = document.getElementById("work-list");
+  const workPrev = document.querySelector<HTMLButtonElement>("[data-work-prev]");
+  const workNext = document.querySelector<HTMLButtonElement>("[data-work-next]");
+  if (workList && workPrev && workNext) {
+    const step = () => {
+      const card = workList.querySelector("li");
+      const gap = parseFloat(getComputedStyle(workList).columnGap) || 0;
+      return card ? card.getBoundingClientRect().width + gap : workList.clientWidth;
+    };
+    const syncArrows = () => {
+      const max = workList.scrollWidth - workList.clientWidth;
+      workPrev.disabled = workList.scrollLeft <= 2;
+      workNext.disabled = workList.scrollLeft >= max - 2;
+    };
+    const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    workPrev.addEventListener("click", () => workList.scrollBy({ left: -step(), behavior: smooth }));
+    workNext.addEventListener("click", () => workList.scrollBy({ left: step(), behavior: smooth }));
+    workList.addEventListener("scroll", syncArrows, { passive: true });
+    addEventListener("resize", syncArrows);
+    syncArrows();
+  }
+
   const emailField = document.getElementById("reply-email") as HTMLInputElement | null;
   const emailError = document.getElementById("email-error");
   function syncEmailError() {
@@ -600,10 +638,29 @@ const structuredData = [
     margin-bottom: var(--space-7);
   }
 
+  .work-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
   .work-preview h2 {
-    font-size: var(--text-s);
+    font-size: var(--text-h5);
     font-weight: var(--weight-medium);
-    margin-bottom: var(--space-3);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  /* The arrows only show where the list is a carousel (phones). */
+  .work-arrows {
+    display: none;
+    gap: var(--space-2);
+  }
+
+  .work-arrows .icon-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
 
   .work-preview ul {
@@ -672,8 +729,10 @@ const structuredData = [
     margin-top: 0;
   }
 
+  /* Each step reads as a heading, and each question sits a size above its
+     answers, so the form scans as a few clear steps. */
   .form-section h2 {
-    font-size: var(--text-h5);
+    font-size: var(--text-h3);
     font-weight: var(--weight-medium);
     letter-spacing: var(--tracking-snug);
     margin-bottom: var(--space-5);
@@ -744,14 +803,27 @@ const structuredData = [
     border-top: var(--border-width) solid var(--color-border);
   }
 
+  .questions-form :global(.field-label) {
+    font-size: var(--text-l);
+  }
+
   .faq h2 {
-    font-size: var(--text-h5);
+    font-size: var(--text-h3);
     font-weight: var(--weight-medium);
     letter-spacing: var(--tracking-snug);
     margin-bottom: var(--space-4);
   }
 
   @media (max-width: 640px) {
+    .form-section h2,
+    .faq h2 {
+      font-size: var(--text-h4);
+    }
+
+    .work-arrows {
+      display: flex;
+    }
+
     .route-picker {
       grid-template-columns: 1fr;
     }
