@@ -571,7 +571,7 @@ const allProjects: Project[] = [
     title: "Unexpected Detail",
     year: 2026,
     description: "Brand identity and website for Unexpected Detail, a conversation podcast. Still in progress: a quiet brand with one thing out of place, built with Claude Code.",
-    thumbnail: "/project-unexpected-detail-featured-browser-animated.svg",
+    thumbnail: "/project-unexpected-detail-featured-evolution-animated.svg",
     ogImage: "/project-unexpected-detail-featured.jpg",
     showOnHomepage: false,
     tags: ["Branding", "Web Design", "Motion"],
@@ -585,15 +585,15 @@ const allProjects: Project[] = [
         body: `<p><strong>This one is still in the works.</strong> The first episode is coming soon, and this page will grow as the show does.</p><p>Unexpected Detail is a conversation podcast hosted by Marcy, about what rarely makes the official bio: the detours, the half-formed ideas, the quiet obsessions. I designed the brand identity and I'm designing and building the website, which sets the tone for listeners before there are episodes to play.</p>`,
       },
       {
+        type: "imageGrid",
+        images: [
+          { src: "/project-unexpected-detail-featured-browser-animated.svg", alt: "The Unexpected Detail homepage in a browser window, scrolling from the dark hero through the statement, the four stories and how the show feels to the close over the road at dusk" },
+        ],
+      },
+      {
         type: "text",
         heading: "How the brand found its shape",
         body: `<p>A show about the things people leave off their résumé needed a brand that does the same: quiet on the surface, with one thing slightly out of place. We tried the name in five typefaces, four alignments, and a set of shapes where one piece breaks the pattern: one warm dot, one missing dot, one turned square, one falling line.</p><p>The final logo is a staggered wordmark in Gloock, with a row of lines where one has tipped over and a yellow dot on the i. The site tells that story on its own <a href="https://unexpecteddetail.com/evolution" target="_blank" rel="noopener noreferrer">Brand evolution</a> page.</p>`,
-      },
-      {
-        type: "imageGrid",
-        images: [
-          { src: "/project-unexpected-detail-featured-evolution-animated.svg", alt: "Frames from the Brand evolution page: the name in five typefaces, four alignments, a grid of dots with one warm dot, one missing and one turned square, a row of lines where one falls, and the final logo, whose i takes a yellow dot" },
-        ],
       },
       {
         type: "text",
