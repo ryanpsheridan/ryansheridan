@@ -133,31 +133,8 @@ const structuredData = [
     >
       <input type="hidden" name="_subject" value="New project inquiry" />
 
-      <section class="form-section" aria-labelledby="step-basics">
-        <h2 id="step-basics">The basics</h2>
-
-        <div class="field-row">
-          <div class="field">
-            <label class="field-label" for="contact-name">Your name <span class="required-marker">*</span></label>
-            <input type="text" class="input" id="contact-name" name="Name" autocomplete="name" required />
-          </div>
-          <div class="field">
-            <label class="field-label" for="reply-email">Email <span class="required-marker">*</span></label>
-            <input type="email" class="input" id="reply-email" name="_replyto" autocomplete="email" required aria-describedby="email-error" />
-            <p class="field-error" id="email-error"></p>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label class="field-label" for="business-name">Business name</label>
-            <input type="text" class="input" id="business-name" name="Business name" autocomplete="organization" />
-          </div>
-          <div class="field">
-            <label class="field-label" for="current-site">Current website or social page</label>
-            <input type="text" class="input" id="current-site" name="Current website" inputmode="url" placeholder="yourbusiness.com" />
-          </div>
-        </div>
+      <section class="form-section" aria-labelledby="step-project">
+        <h2 id="step-project">Tell me about your project</h2>
 
         <fieldset class="field">
           <legend class="field-label">What do you need help with? <span class="required-marker">*</span></legend>
@@ -189,22 +166,18 @@ const structuredData = [
           </div>
           <p class="field-error" id="type-error"></p>
         </fieldset>
-      </section>
-
-      <section class="form-section" aria-labelledby="step-route">
-        <h2 id="step-route">Tell me about your project</h2>
 
         <fieldset class="field route-picker">
-          <legend class="visually-hidden">Choose how to share project details</legend>
+          <legend class="field-label">How would you like to share the details?</legend>
           <label class="choice-card">
             <input type="radio" name="Route" value="Guided questions" />
             <span class="choice-card-title">Answer a few questions</span>
-            <span class="choice-card-desc">A few quick questions to help me understand what you're looking for.</span>
+            <span class="choice-card-desc">Mostly quick picks, about 3 minutes. Skip anything you're not sure about.</span>
           </label>
           <label class="choice-card">
             <input type="radio" name="Route" value="Brain dump" />
             <span class="choice-card-title">Just tell me about it</span>
-            <span class="choice-card-desc">Write, paste, or use dictation. Whatever's easiest.</span>
+            <span class="choice-card-desc">A few sentences is plenty. Write, paste, or use dictation.</span>
           </label>
         </fieldset>
       </section>
@@ -213,13 +186,13 @@ const structuredData = [
         <legend class="visually-hidden">Just tell me about it</legend>
         <section class="form-section">
           <div class="field">
-            <label class="field-label" for="brain-dump">Tell me about the project <span class="required-marker">*</span></label>
+            <label class="field-label" for="brain-dump">What are you working on? <span class="required-marker">*</span></label>
             <p class="field-note">
               Paste in a brief, use your phone's dictation, or just tell me
               what you're thinking. Include whatever details you have. No need
               to have everything figured out.
             </p>
-            <textarea class="input" id="brain-dump" name="Brain dump" rows="14" required></textarea>
+            <textarea class="input" id="brain-dump" name="Brain dump" rows="8" required></textarea>
           </div>
         </section>
       </fieldset>
@@ -229,6 +202,7 @@ const structuredData = [
 
         <section class="form-section" aria-labelledby="step-business">
           <h2 id="step-business">Your business</h2>
+          <p class="field-note section-note">Every question from here on is optional.</p>
 
           <div class="field">
             <label class="field-label" for="business-description">What do you do, and who is it for?</label>
@@ -388,7 +362,7 @@ const structuredData = [
         </section>
 
         <section class="form-section" aria-labelledby="step-logistics">
-          <h2 id="step-logistics">Logistics</h2>
+          <h2 id="step-logistics">Timing and budget</h2>
 
           <fieldset class="field">
             <legend class="field-label">When do you need it?</legend>
@@ -452,6 +426,33 @@ const structuredData = [
       </fieldset>
 
       <div class="submit-wrap" hidden>
+        <section class="form-section" aria-labelledby="step-reply">
+          <h2 id="step-reply">Where should I reply?</h2>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="contact-name">Your name <span class="required-marker">*</span></label>
+            <input type="text" class="input" id="contact-name" name="Name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="reply-email">Email <span class="required-marker">*</span></label>
+            <input type="email" class="input" id="reply-email" name="_replyto" autocomplete="email" required aria-describedby="email-error" />
+            <p class="field-error" id="email-error"></p>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="business-name">Business name <span class="optional-marker">(optional)</span></label>
+            <input type="text" class="input" id="business-name" name="Business name" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="current-site">Current website or social page <span class="optional-marker">(optional)</span></label>
+            <input type="text" class="input" id="current-site" name="Current website" inputmode="url" placeholder="yourbusiness.com" />
+          </div>
+        </div>
+        </section>
+
         <button type="submit" class="submit-button btn btn-primary btn-lg">
           Send it over <span class="arrow" aria-hidden="true">&rarr;</span>
         </button>
@@ -754,8 +755,20 @@ const structuredData = [
     gap: var(--space-3);
   }
 
-  .submit-wrap {
-    margin-top: var(--space-7);
+  /* The reply section and the button arrive together once a route is
+     picked; the section brings its own rule and spacing. */
+  .submit-wrap > .submit-button {
+    margin-top: var(--space-6);
+  }
+
+  .optional-marker {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-regular, 400);
+  }
+
+  .section-note {
+    margin-top: calc(var(--space-3) * -1);
+    margin-bottom: var(--space-5);
   }
 
   .submit-status {
