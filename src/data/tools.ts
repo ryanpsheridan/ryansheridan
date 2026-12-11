@@ -129,6 +129,11 @@ export const tools: Tool[] = [
     monogram: "N",
   },
   {
+    name: "Astro",
+    url: "https://astro.build",
+    monogram: "A",
+  },
+  {
     name: "Pages CMS",
     url: "https://pagescms.org",
     monogram: "P",

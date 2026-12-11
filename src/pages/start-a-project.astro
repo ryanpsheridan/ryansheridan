@@ -4,7 +4,7 @@ import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
 import Accordion from "../components/ui/Accordion.astro";
-import { projects } from "../data/projects";
+import { projectsWithDrafts } from "../data/projects";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mvzennjv";
 
@@ -13,14 +13,15 @@ const pageDescription =
   "Need a new website, a redesign, or a logo? Tell me about your business and goals. Web design, development, and branding from Austin, TX, with technical SEO built in.";
 
 // A small taste of the work for someone arriving from the business card:
-// two sites and a brand, each a real still from its case study. Anything
-// missing or still a draft is simply left out.
+// two sites and a brand, each a real still from its case study. Unexpected
+// Detail is a draft (off the homepage and /work until the podcast launches)
+// but is shown here on purpose, so this list looks drafts up too.
 const workPreview = [
   { slug: "ohio-golf-club", kind: "Website", image: "/project-ogc-featured.jpg" },
   { slug: "rhow-coffee", kind: "Brand identity", image: "/project-rhow-coffee02.webp" },
-  { slug: "five-star-vacation-home-rental", kind: "Website", image: "/project-five-star1.webp" },
+  { slug: "unexpected-detail", kind: "Brand and website, in progress", image: "/project-unexpected-detail-featured.jpg" },
 ].flatMap((item) => {
-  const project = projects.find((p) => p.slug === item.slug);
+  const project = projectsWithDrafts.find((p) => p.slug === item.slug);
   return project ? [{ ...item, title: project.title }] : [];
 });
 

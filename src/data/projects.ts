@@ -563,6 +563,66 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: "unexpected-detail",
+    // In progress: the page builds at /work/unexpected-detail and is linked
+    // from /start-a-project (the business card's page), but stays off the
+    // homepage and /work until the podcast launches.
+    draft: true,
+    title: "Unexpected Detail",
+    year: 2026,
+    description: "Brand identity and website for Unexpected Detail, a conversation podcast. Still in progress: a quiet brand with one thing out of place, built with Claude Code.",
+    thumbnail: "/project-unexpected-detail-featured-browser-animated.svg",
+    ogImage: "/project-unexpected-detail-featured.jpg",
+    showOnHomepage: false,
+    tags: ["Branding", "Web Design", "Motion"],
+    tools: ["Claude Code", "Astro", "GitHub", "Vercel"],
+    client: "Unexpected Detail",
+    links: [{ label: "Brand evolution", href: "https://unexpecteddetail.com/evolution" }],
+    content: [
+      {
+        type: "text",
+        heading: "The project",
+        body: `<p><strong>This one is still in the works.</strong> The first episode is coming soon, and this page will grow as the show does.</p><p>Unexpected Detail is a conversation podcast hosted by Marcy, about what rarely makes the official bio: the detours, the half-formed ideas, the quiet obsessions. I designed the brand identity and I'm designing and building the website, which sets the tone for listeners before there are episodes to play.</p>`,
+      },
+      {
+        type: "text",
+        heading: "How the brand found its shape",
+        body: `<p>A show about the things people leave off their résumé needed a brand that does the same: quiet on the surface, with one thing slightly out of place. We tried the name in five typefaces, four alignments, and a set of shapes where one piece breaks the pattern: one warm dot, one missing dot, one turned square, one falling line.</p><p>The final logo is a staggered wordmark in Gloock, with a row of lines where one has tipped over and a yellow dot on the i. The site tells that story on its own <a href="https://unexpecteddetail.com/evolution" target="_blank" rel="noopener noreferrer">Brand evolution</a> page.</p>`,
+      },
+      {
+        type: "imageGrid",
+        images: [
+          { src: "/project-unexpected-detail-featured-evolution-animated.svg", alt: "Frames from the Brand evolution page: the name in five typefaces, four alignments, a grid of dots with one warm dot, one missing and one turned square, a row of lines where one falls, and the final logo, whose i takes a yellow dot" },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Motion is part of the brand",
+        body: `<p>Animation was a big part of this project. The falling line is the brand's one signature move. On the homepage, the row of lines rises, one tips over and comes to rest at 14 degrees, the logo fades in, and the dot of the i drops into its seat.</p><p>Everything else stays quiet and is driven by the scroll: words light up in reading order, the stories hold while each one opens, and sections fade in as they come up. All of it runs on one set of timing and easing tokens, with no bounces or overshoot, and every page works with reduced motion.</p>`,
+      },
+      {
+        type: "imageGrid",
+        images: [
+          { src: "/project-unexpected-detail-featured-hero-animated.svg", alt: "The homepage hero animation on a dark ground: a row of thin lines rises left to right, one tips over, the logo fades in large in the corner and the dot of the i drops into place in yellow" },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Same stack as Ohio Golf Club",
+        body: `<p>Like the <a href="/work/ohio-golf-club">Ohio Golf Club</a> site, I'm building this one with Claude Code, GitHub, and Vercel. Every change goes on its own branch with a preview deployment, the client reviews it on a staging site, and only then does it ship to production. This time the site is built in Astro, and it stays private until the podcast launches.</p>`,
+      },
+      {
+        type: "timeline",
+        heading: "Where it stands",
+        entries: [
+          { heading: "Identity", body: "Six rounds of exploration with the client, ending in the final logo, palette, and type." },
+          { heading: "Website", body: "The homepage and the Brand evolution page designed and built, with a staging site for the client to review each change." },
+          { heading: "Next: launch", body: "The first episode, an episodes page, and opening the site to search." },
+        ],
+      },
+    ],
+  },
+  {
     slug: "shopping-agent-launch-page",
     title: "Shopping Agent Launch Page",
     year: 2026,
