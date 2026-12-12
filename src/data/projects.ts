@@ -624,19 +624,19 @@ const allProjects: Project[] = [
   },
   {
     slug: "simply-sheets",
-    // Ryan's own product. Like Unexpected Detail, the page builds at
+    // Like Unexpected Detail, the page builds at
     // /work/simply-sheets and is linked from /start-a-project, but stays off
     // the homepage and /work.
     draft: true,
     title: "Simply Sheets",
     year: 2026,
-    description: "Design, build and growth of Simply Sheets, my own budget spreadsheet shop: a content site with free calculators and one shared design system, built with Claude Code.",
+    description: "Designing and building Simply Sheets: budget guides and free calculators that bring search traffic to an Etsy spreadsheet shop, on one design system.",
     thumbnail: "/project-simplysheet-featured-animated.svg",
     ogImage: "/project-simplysheet-featured.jpg",
     showOnHomepage: false,
     tags: ["Web Design", "Design System"],
     tools: ["Claude Code", "Astro", "GitHub", "Vercel"],
-    client: "Simply Sheets (my own shop)",
+    client: "Simply Sheets",
     clientUrl: "https://www.simplysheetdesign.com/",
     links: [
       { label: "Live site", href: "https://www.simplysheetdesign.com/" },
@@ -646,7 +646,7 @@ const allProjects: Project[] = [
       {
         type: "text",
         heading: "The project",
-        body: `<p>Simply Sheets is my own side business: budget spreadsheets for Google Sheets and Excel, sold on Etsy. Etsy is a crowded place to be found, so I built a site that people find on their own through search. It has plain-language guides on budgeting and debt, free calculators, and a page for each template that sends buyers to the shop.</p><p>Because it's my shop, I make every call myself: the brand, the design system, the code, the copy, and what to build next based on what the analytics show.</p>`,
+        body: `<p>Simply Sheets sells budget spreadsheets for Google Sheets and Excel on Etsy. Etsy is a crowded place to be found, so the goal of this site is to bring people to the shop from search. It has plain-language guides on budgeting and debt, free calculators, and a page for each template that sends buyers to Etsy.</p><p>I designed and built the whole site: the brand, the design system, the code and the copy. What gets built next comes from what the analytics show.</p>`,
       },
       {
         type: "imageGrid",
