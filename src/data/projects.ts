@@ -652,21 +652,30 @@ const allProjects: Project[] = [
         type: "imageGrid",
         framed: true,
         images: [
-          { src: "/project-simplysheet-template.webp", alt: "The Budget Spreadsheet template page, with the dark-theme spreadsheet on a laptop, a Best Seller badge, a dark and light toggle, the price and a button to buy it on Etsy", caption: "A template page, the last stop before Etsy" },
+          { src: "/project-simplysheet-spreadsheet-rail.webp", alt: "The homepage spreadsheet rail: a section heading, then a row of template cards with laptop mockups that runs off the right edge, with previous and next buttons" },
         ],
       },
       {
         type: "text",
         heading: "One system, every page",
-        body: `<p>The site is built from a small set of shared pieces: tokens, bands, one card anatomy, one badge, one button family, and one FAQ that writes its own structured data. The rule is simple: a new page should need no new CSS. A living style guide renders every piece from the real tokens, so it can't drift from the site.</p><p>Hierarchy comes from one typeface, Inter, at regular weight, with size and tracking doing the work. Every text color clears WCAG AA on all three of the site's surfaces.</p>`,
+        body: `<p>The site is built from a small set of shared pieces: tokens, bands, one card anatomy, one badge, one button family, and one FAQ that writes its own structured data. The rule is simple: a new page should need no new CSS. A living style guide renders every piece from the real tokens, so it can't drift from the site.</p><p>The index pages show it best. Spreadsheets, articles and tools all open with the same hero and the same grid of cards, so adding a section to the site is a matter of content, not design.</p>`,
+      },
+      {
+        type: "carousel",
+        perView: 1,
+        ratio: "16 / 10",
+        cropTop: true,
+        images: [
+          { src: "/project-simplysheet-index-spreadsheets.webp", alt: "The spreadsheets index: a centered hero reading Budget Templates for Google Sheets and Excel over a grid of template cards" },
+          { src: "/project-simplysheet-index-articles.webp", alt: "The articles index: the same centered hero with topic filter pills, a search field, a sort menu and a grid of article cards with photos" },
+          { src: "/project-simplysheet-index-tools.webp", alt: "The free tools index: the same centered hero over a grid of calculator cards, each with white line art on a charcoal stage" },
+        ],
       },
       {
         type: "imageGrid",
         framed: true,
-        sideBySide: true,
         images: [
-          { src: "/project-simplysheet-type.webp", alt: "The type scale in the Simply Sheets style guide, from the hero size down to the card title, each labeled with its token", caption: "The type scale in the style guide" },
-          { src: "/project-simplysheet-calculator.webp", alt: "The 50/30/20 budget calculator with $5,200 of take-home pay split into needs, wants, and savings, each with a colored progress bar", caption: "The 50/30/20 calculator" },
+          { src: "/project-simplysheet-type.webp", alt: "The type scale in the Simply Sheets style guide, from the hero size down to the card title, each labeled with its token" },
         ],
       },
       {
@@ -678,7 +687,23 @@ const allProjects: Project[] = [
         type: "imageGrid",
         framed: true,
         images: [
-          { src: "/project-simplysheet-quiz.webp", alt: "The budgeting style quiz band on a sky blue field, with a large heading, a button to take the 60-second quiz, and a card previewing its first question", caption: "The budgeting style quiz, one of 14 free tools" },
+          { src: "/project-simplysheet-article.webp", alt: "An article page: an on-this-page list and a recommended template in the left rail, then the tag, title, date, a photo and share, email and Pinterest buttons" },
+        ],
+      },
+      {
+        type: "imageGrid",
+        framed: true,
+        sideBySide: true,
+        images: [
+          { src: "/project-simplysheet-article-faq.webp", alt: "The end of an article: four related articles with small photos, then a frequently asked questions list with one answer open" },
+          { src: "/project-simplysheet-calculator.webp", alt: "The biweekly paycheck calculator: $2,800 per paycheck becomes an average monthly income of $6,067, with a table of typical months, three-paycheck months, the monthly buffer and the yearly total" },
+        ],
+      },
+      {
+        type: "imageGrid",
+        framed: true,
+        images: [
+          { src: "/project-simplysheet-quiz.webp", alt: "The budgeting style quiz band on a sky blue field, with a large heading, a button to take the 60-second quiz, and a card previewing its first question" },
         ],
       },
     ],
