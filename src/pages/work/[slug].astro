@@ -1282,6 +1282,12 @@ const schema = [
     border-bottom: var(--border-width) solid var(--color-border);
   }
 
+  /* A timeline that closes the page would draw its last rule right above the
+     back link's own rule, two lines one gap apart. Let the back link close it. */
+  .timeline:last-child .timeline-entry:last-child {
+    border-bottom: none;
+  }
+
   .timeline-entry h3 {
     margin: 0 0 var(--space-3);
     font-size: var(--text-l);

@@ -116,7 +116,7 @@ const schema = [
           <li class="project-card">
             <div class="card-thumb">
               {project.thumbnail && <Media src={project.thumbnail} alt="" />}
-              {project.draft && <span class="badge thumb-badge badge-draft" aria-hidden="true">Draft</span>}
+              {project.draft && !everything && <span class="badge thumb-badge badge-draft" aria-hidden="true">Draft</span>}
             </div>
             <div class="card-foot">
               <h2 class="card-title">

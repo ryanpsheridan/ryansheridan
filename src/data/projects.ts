@@ -571,7 +571,7 @@ const allProjects: Project[] = [
     title: "Unexpected Detail",
     year: 2026,
     description: "Brand identity and website for Unexpected Detail, a conversation podcast. Still in progress: a quiet brand with one thing out of place, built with Claude Code.",
-    thumbnail: "/project-unexpected-detail-featured-evolution-animated.svg",
+    thumbnail: "/project-unexpected-detail-featured-browser-animated.svg",
     ogImage: "/project-unexpected-detail-featured.jpg",
     showOnHomepage: false,
     tags: ["Branding", "Web Design", "Motion"],
@@ -586,14 +586,26 @@ const allProjects: Project[] = [
       },
       {
         type: "imageGrid",
+        framed: true,
         images: [
-          { src: "/project-unexpected-detail-featured-browser-animated.svg", alt: "The Unexpected Detail homepage in a browser window, scrolling from the dark hero through the statement, the four stories and how the show feels to the close over the road at dusk" },
+          { src: "/project-unexpected-detail-statement.webp", alt: "The homepage statement on a dark ground, its words lighting up in reading order: we know the surface story, the titles, the wins, the talking points, and this show is about everything else" },
+          { src: "/project-unexpected-detail-stories.webp", alt: "The four stories section: a behind-the-scenes photo beside the heading This is a podcast built around what rarely makes the final edit, with Side conversations open and In the chairs, Great detours and Into the open below" },
+          { src: "/project-unexpected-detail-feel.webp", alt: "How the show feels, on a dark ground: It's smart, warm and a little offbeat, beside four ruled lines from Smart and substantial to Warm and easy" },
         ],
       },
       {
         type: "text",
         heading: "How the brand found its shape",
         body: `<p>A show about the things people leave off their résumé needed a brand that does the same: quiet on the surface, with one thing slightly out of place. We tried the name in five typefaces, four alignments, and a set of shapes where one piece breaks the pattern: one warm dot, one missing dot, one turned square, one falling line.</p><p>The final logo is a staggered wordmark in Gloock, with a row of lines where one has tipped over and a yellow dot on the i. The site tells that story on its own <a href="https://unexpecteddetail.com/evolution" target="_blank" rel="noopener noreferrer">Brand evolution</a> page.</p>`,
+      },
+      {
+        type: "imageGrid",
+        framed: true,
+        images: [
+          { src: "/project-unexpected-detail-evolution-type-animated.svg", alt: "The type, from the Brand evolution page: the wordmark cycles through Source Serif, Young Serif, Geist Medium, DM Serif Display and Gloock" },
+          { src: "/project-unexpected-detail-evolution-align-animated.svg", alt: "The alignment, from the Brand evolution page: the wordmark moves from one line to a centered stack, a reversed stagger and a stagger to the right" },
+          { src: "/project-unexpected-detail-evolution-shapes-animated.svg", alt: "The shapes, from the Brand evolution page: a grid with one warm dot, then one missing dot, one turned square, and a row of lines where one falls over" },
+        ],
       },
       {
         type: "text",
