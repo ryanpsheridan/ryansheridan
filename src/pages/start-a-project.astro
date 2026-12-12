@@ -13,13 +13,15 @@ const pageDescription =
   "Need a new website, a redesign, or a logo? Tell me about your business and goals. Web design, development, and branding from Austin, TX, with technical SEO built in.";
 
 // A small taste of the work for someone arriving from the business card:
-// two sites and a brand, each with its animated thumbnail. Unexpected
-// Detail is a draft (off the homepage and /work until the podcast launches)
-// but is shown here on purpose, so this list looks drafts up too.
+// three sites and a brand, each with its animated thumbnail. Unexpected
+// Detail (off the homepage and /work until the podcast launches) and Simply
+// Sheets (Ryan's own shop) are drafts but shown here on purpose, so this list
+// looks drafts up too. Four cards sit two by two on wider screens.
 const workPreview = [
   { slug: "ohio-golf-club", kind: "Website" },
   { slug: "rhow-coffee", kind: "Brand identity" },
   { slug: "unexpected-detail", kind: "Brand and website, in progress" },
+  { slug: "simply-sheets", kind: "Website and design system" },
 ].flatMap((item) => {
   const project = projectsWithDrafts.find((p) => p.slug === item.slug);
   return project ? [{ ...item, title: project.title, image: project.thumbnail }] : [];
@@ -724,8 +726,8 @@ const structuredData = [
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
   }
 
   .work-preview a {

@@ -623,6 +623,67 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: "simply-sheets",
+    // Ryan's own product. Like Unexpected Detail, the page builds at
+    // /work/simply-sheets and is linked from /start-a-project, but stays off
+    // the homepage and /work.
+    draft: true,
+    title: "Simply Sheets",
+    year: 2026,
+    description: "Design, build and growth of Simply Sheets, my own budget spreadsheet shop: a content site with free calculators and one shared design system, built with Claude Code.",
+    thumbnail: "/project-simplysheet-featured-animated.svg",
+    ogImage: "/project-simplysheet-featured.jpg",
+    showOnHomepage: false,
+    tags: ["Web Design", "Design System"],
+    tools: ["Claude Code", "Astro", "GitHub", "Vercel"],
+    client: "Simply Sheets (my own shop)",
+    clientUrl: "https://www.simplysheetdesign.com/",
+    links: [
+      { label: "Live site", href: "https://www.simplysheetdesign.com/" },
+      { label: "Etsy shop", href: "https://simplysheetdesign.etsy.com/" },
+    ],
+    content: [
+      {
+        type: "text",
+        heading: "The project",
+        body: `<p>Simply Sheets is my own side business: budget spreadsheets for Google Sheets and Excel, sold on Etsy. Etsy is a crowded place to be found, so I built a site that people find on their own through search. It has plain-language guides on budgeting and debt, free calculators, and a page for each template that sends buyers to the shop.</p><p>Because it's my shop, I make every call myself: the brand, the design system, the code, the copy, and what to build next based on what the analytics show.</p>`,
+      },
+      {
+        type: "imageGrid",
+        framed: true,
+        images: [
+          { src: "/project-simplysheet-template.webp", alt: "The Budget Spreadsheet template page, with the dark-theme spreadsheet on a laptop, a Best Seller badge, a dark and light toggle, the price and a button to buy it on Etsy", caption: "A template page, the last stop before Etsy" },
+        ],
+      },
+      {
+        type: "text",
+        heading: "One system, every page",
+        body: `<p>The site is built from a small set of shared pieces: tokens, bands, one card anatomy, one badge, one button family, and one FAQ that writes its own structured data. The rule is simple: a new page should need no new CSS. A living style guide renders every piece from the real tokens, so it can't drift from the site.</p><p>Hierarchy comes from one typeface, Inter, at regular weight, with size and tracking doing the work. Every text color clears WCAG AA on all three of the site's surfaces.</p>`,
+      },
+      {
+        type: "imageGrid",
+        framed: true,
+        sideBySide: true,
+        images: [
+          { src: "/project-simplysheet-type.webp", alt: "The type scale in the Simply Sheets style guide, from the hero size down to the card title, each labeled with its token", caption: "The type scale in the style guide" },
+          { src: "/project-simplysheet-calculator.webp", alt: "The 50/30/20 budget calculator with $5,200 of take-home pay split into needs, wants, and savings, each with a colored progress bar", caption: "The 50/30/20 calculator" },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Built for search",
+        body: `<p>Nearly all of the traffic comes from Google, so every decision supports that: one clear heading order, structured data on every page, and internal links that carry readers from a guide to a free calculator to the template that does the job for good. There are 14 free calculators and quizzes, and each one lives inside a related article and on its own page.</p><p>I track every link and button by what it is, not what it says, so GA4 can tell me which card, on which page, sends people to Etsy. Search Console data decides what comes next. The couples and paycheck guides exist because those were the topics the site already ranked close to.</p>`,
+      },
+      {
+        type: "imageGrid",
+        framed: true,
+        images: [
+          { src: "/project-simplysheet-quiz.webp", alt: "The budgeting style quiz band on a sky blue field, with a large heading, a button to take the 60-second quiz, and a card previewing its first question", caption: "The budgeting style quiz, one of 14 free tools" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "shopping-agent-launch-page",
     title: "Shopping Agent Launch Page",
     year: 2026,
