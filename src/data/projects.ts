@@ -678,7 +678,7 @@ const allProjects: Project[] = [
         ratio: "16 / 10",
         cropTop: true,
         images: [
-          { src: "/project-simplysheet-index-spreadsheets.webp", alt: "The spreadsheets index: a centered hero on a cream wash reading Budget Templates for Google Sheets and Excel, over a grid of template cards, each laptop mockup on its own light tint" },
+          { src: "/project-simplysheet-index-spreadsheets.webp", alt: "The spreadsheets index: a centered hero reading Budget Templates for Google Sheets and Excel, over a grid of template cards, each laptop mockup on its own light tint" },
           { src: "/project-simplysheet-index-articles.webp", alt: "The articles index: the same centered hero with topic filter pills, a search field, a sort menu and a grid of article cards with photos" },
           { src: "/project-simplysheet-index-tools.webp", alt: "The free tools index: the same centered hero over a grid of calculator cards, each with white line art on a navy stage" },
         ],
