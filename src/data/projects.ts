@@ -664,7 +664,7 @@ const allProjects: Project[] = [
         type: "imageGrid",
         framed: true,
         images: [
-          { src: "/project-simplysheet-spreadsheet-rail.webp", alt: "The homepage spreadsheet rail: a section heading, then a row of template cards with laptop mockups that runs off the right edge, with previous and next buttons" },
+          { src: "/project-simplysheet-spreadsheet-rail.webp", alt: "The homepage spreadsheet carousel: a centered section heading, then the Couples Budget Spreadsheet's laptop mockup on a pale indigo panel, its neighbors peeking in from both edges, and round previous and next buttons below" },
         ],
       },
       {
@@ -678,16 +678,16 @@ const allProjects: Project[] = [
         ratio: "16 / 10",
         cropTop: true,
         images: [
-          { src: "/project-simplysheet-index-spreadsheets.webp", alt: "The spreadsheets index: a centered hero reading Budget Templates for Google Sheets and Excel over a grid of template cards" },
+          { src: "/project-simplysheet-index-spreadsheets.webp", alt: "The spreadsheets index: a centered hero on a cream wash reading Budget Templates for Google Sheets and Excel, over a grid of template cards, each laptop mockup on its own light tint" },
           { src: "/project-simplysheet-index-articles.webp", alt: "The articles index: the same centered hero with topic filter pills, a search field, a sort menu and a grid of article cards with photos" },
-          { src: "/project-simplysheet-index-tools.webp", alt: "The free tools index: the same centered hero over a grid of calculator cards, each with white line art on a charcoal stage" },
+          { src: "/project-simplysheet-index-tools.webp", alt: "The free tools index: the same centered hero over a grid of calculator cards, each with white line art on a navy stage" },
         ],
       },
       {
         type: "imageGrid",
         framed: true,
         images: [
-          { src: "/project-simplysheet-type.webp", alt: "The type scale in the Simply Sheets style guide, from the hero size down to the card title, each labeled with its token" },
+          { src: "/project-simplysheet-type.webp", alt: "The type scale in the Simply Sheets style guide, set in Geist: the hero, display, section and page title sizes, each labeled with its token and its fluid size" },
         ],
       },
       {
@@ -699,7 +699,7 @@ const allProjects: Project[] = [
         type: "imageGrid",
         framed: true,
         images: [
-          { src: "/project-simplysheet-article.webp", alt: "An article page: an on-this-page list and a recommended template in the left rail, then the tag, title, date, a photo and share, email and Pinterest buttons" },
+          { src: "/project-simplysheet-article.webp", alt: "An article page: an on-this-page list and a recommended template in the left rail, then the tag, title, date and a large photo" },
         ],
       },
       {
@@ -707,7 +707,7 @@ const allProjects: Project[] = [
         framed: true,
         sideBySide: true,
         images: [
-          { src: "/project-simplysheet-article-faq.webp", alt: "The end of an article: four related articles with small photos, then a frequently asked questions list with one answer open" },
+          { src: "/project-simplysheet-article-faq.webp", alt: "The end of an article: four related articles as small cards with photos, then a frequently asked questions list with one answer open" },
           { src: "/project-simplysheet-calculator.webp", alt: "The biweekly paycheck calculator: $2,800 per paycheck becomes an average monthly income of $6,067, with a table of typical months, three-paycheck months, the monthly buffer and the yearly total" },
         ],
       },
@@ -715,7 +715,7 @@ const allProjects: Project[] = [
         type: "imageGrid",
         framed: true,
         images: [
-          { src: "/project-simplysheet-quiz.webp", alt: "The budgeting style quiz band on a sky blue field, with a large heading, a button to take the 60-second quiz, and a card previewing its first question" },
+          { src: "/project-simplysheet-quiz.webp", alt: "The budgeting style quiz on a light sky panel, with a large heading, a button to take the 60-second quiz, and a card previewing its first question" },
         ],
       },
     ],
