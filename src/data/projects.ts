@@ -799,6 +799,11 @@ const allProjects: Project[] = [
           { src: "/project-shopping-agent-launch-post.webp", alt: "Commerce and BigCommerce launch post: a New Feature label, the headline Build, train, and deploy your very own AI-powered Shopping Agent for your BigCommerce storefront, and a storefront where a shopper asks for polarized sunglasses and the Shopping Agent answers Found two that fit with the Dune and Eclipse frames", caption: "The launch post on LinkedIn, built from the page's hero visual" },
         ],
       },
+      {
+        type: "text",
+        heading: "The first month",
+        body: `<p>Amplitude gave me a first read four weeks after launch. About 260 people visited, so I'm treating the numbers as early signs.</p><p>People read the page. Of the visitors who scrolled, about 45% reached the three-quarter mark, and about 1 in 5 made it to the end.</p><p>About 1 in 10 visits came from AI assistants such as ChatGPT. For a page about an AI feature, that's a second audience worth writing for. Assistants can't see the animations, so plain headings and clear definitions carry the page for them.</p><p>My next change is a call to action right after "Prove it converts," where the page shows the 1.9× conversion lift.</p>`,
+      },
     ],
   },
   {
