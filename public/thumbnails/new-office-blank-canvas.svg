@@ -71,7 +71,7 @@
   #plate .pupil{animation:blink 24s ease-in-out infinite}
   #plate .disc{animation:turnA 24s cubic-bezier(.65,0,.35,1) infinite}
   #plate .disc2{animation:turnB 24s cubic-bezier(.65,0,.35,1) infinite}
-  #plate /* 24s loop,#plate 3s slots: left disc,#plate blink,#plate bird disc,#plate blink,#plate left disc,#plate blink,#plate bird disc,#plate double blink (second one quicker) */
+  
   @keyframes turnA{
     0%,1.25%{transform:rotate(0deg)}10.83%,51.25%{transform:rotate(180deg)}60.83%,100%{transform:rotate(360deg)}}
   @keyframes turnB{

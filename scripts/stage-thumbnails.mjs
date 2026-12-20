@@ -74,6 +74,9 @@ const escapeXml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
  * @media blocks are scoped recursively.
  */
 function scopeCss(css, scope) {
+  // Comments go first: one sitting before an at-rule would otherwise be read
+  // as part of its prelude, and the at-rule scoped as if it were a selector.
+  css = css.replace(/\/\*[\s\S]*?\*\//g, "");
   let out = "";
   let i = 0;
   while (i < css.length) {
