@@ -1600,7 +1600,7 @@ const allProjects: Project[] = [
     homepageWord: "automations",
     tags: ["Claude Skill", "Automation", "Design System"],
     tools: ["Claude", "Figma", "Asana"],
-    client: "Commerce (Internal)",
+    client: "Commerce",
     clientUrl: "https://www.commerce.com/",
     content: [
       {
