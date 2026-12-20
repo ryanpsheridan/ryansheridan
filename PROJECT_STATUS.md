@@ -1,0 +1,24 @@
+# Project status
+
+Last updated: 2026-12-19. A snapshot for any agent picking up work; `git log` has the detail.
+
+## Recent changes
+
+- December 2026: Shopping Agent case study gained a first-month results section; Simply Sheets added as a draft project and refreshed after the SimplySheet redesign; Unexpected Detail added as an in-progress project.
+- December 2026: "Start a project" reworked: the form first in its own panel, a guided path with fewer questions, Recent work as a phone carousel with animated thumbnails.
+- December 2026: Day/Night theme switch, a line-reveal reel on `/homepage-2`, a wider work grid.
+
+## Current priorities
+
+Inferred from recent work; Ryan should confirm or reorder.
+
+1. Keep the case studies current as client projects move (Simply Sheets, Unexpected Detail).
+2. Convert visitors through "Start a project".
+
+## Known issues
+
+- Open feature branches not yet merged: `brand-systems-case-study-edits`, `design-system`, `hide-ohio-golf-club`, `move-proposals-to-root`. Their status isn't recorded here.
+
+## Outstanding tasks
+
+- Ryan: turn on Codex code review for this repo in ChatGPT's Codex settings.
