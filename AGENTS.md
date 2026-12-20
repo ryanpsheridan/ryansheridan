@@ -6,7 +6,7 @@ Shared context and rules for every AI agent on this repo: Claude Code, OpenAI Co
 
 Ryan Sheridan's design portfolio and studio site, `ryansheridan.studio`: case studies (Simply Sheets, Unexpected Detail, Shopping Agent and others), a guided "Start a project" intake form, and client proposals. Astro with GSAP and Lenis for motion, deployed on Vercel.
 
-- Commands: `astro dev --background` (manage with `astro dev stop|status|logs`), `npm run build`, `npm run check:animations`, `npm run check:images`.
+- Commands: `astro dev --background` (manage with `astro dev stop|status|logs`), `npm run build`, `npm run check:animations`.
 - Branches: feature branches merge into `staging` (served at `staging.ryansheridan.studio`), and `staging` merges into `main` to ship. Every non-production deploy is `noindex`.
 
 ## Rules that matter most
@@ -14,7 +14,6 @@ Ryan Sheridan's design portfolio and studio site, `ryansheridan.studio`: case st
 The full rules are further down this file. The ones that have bitten before:
 
 - Animated SVGs and GIFs in `public/` loop forever and carry a reduced-motion state; `npm run check:animations` must pass. Live embeds in `public/embeds/` are the exception (see "Live embeds").
-- Every project thumbnail sits on one shared stage (see "Featured images"); `npm run check:images` must pass.
 - A change that affects what Google shows ends with a "Request indexing" note listing full URLs; nobody can request indexing but Ryan.
 
 <!-- ai-workflow:start v1 (canonical: ryanpsheridan/simplysheet docs/ai-workflow/agents-workflow-block.md) -->
@@ -120,30 +119,6 @@ case study shows. They still need a reduced-motion state, must pause off
 screen, and each needs a poster still of its resting state for the moment
 before it loads. `/embeds/` is served with `X-Robots-Tag: noindex` (see
 `vercel.json`).
-
-## Featured images
-
-Every project thumbnail uses one stage, so the work grid reads as one
-portfolio: a 1600 x 1000 field in `#DCE2E7`, the work in a 1200 x 780 window
-at (200, 110) with 12px corners and the shared drop shadow.
-
-- **Browser thumbnails** (Ohio Golf Club, Simply Sheets, Shopping Agent,
-  Unexpected Detail) are hand-built on that stage and used as they are.
-- **Everything else is a plate**, built by `node scripts/stage-thumbnails.mjs`
-  into `public/thumbnails/<slug>.svg` from the original artwork in `public/`.
-  The original is placed untouched, its styles scoped so they can't reach the
-  stage, and its animations still play and pause on the homepage. Never edit a
-  file in `public/thumbnails/` by hand: edit the original, add or adjust its
-  entry in the script, and rerun it. A new project gets an entry there.
-- **Link previews** for plates are `public/thumbnails/<slug>.jpg`, the plate's
-  reduced-motion resting frame, rendered by `node scripts/stage-stills.mjs`
-  (needs Playwright). Rerun it after the stage script.
-- `npm run check:images` fails on a missing file, a thumbnail that isn't
-  16:10, a link preview that isn't a JPG or PNG between 1.5:1 and 2:1, or a
-  plate that is out of date with its original. It warns on files over budget
-  (400 KB for a thumbnail, 300 KB for a link preview).
-- Original project artwork is Ryan's work. Change how it is presented, never
-  what it shows.
 
 ## Search indexing
 

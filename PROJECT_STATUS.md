@@ -4,7 +4,6 @@ Last updated: 2026-12-19. A snapshot for any agent picking up work; `git log` ha
 
 ## Recent changes
 
-- December 2026: every project thumbnail moved onto one shared stage (`public/thumbnails/`), with matching link-preview stills and `npm run check:images`.
 - December 2026: Shopping Agent case study gained a first-month results section; Simply Sheets added as a draft project and refreshed after the SimplySheet redesign; Unexpected Detail added as an in-progress project.
 - December 2026: "Start a project" reworked: the form first in its own panel, a guided path with fewer questions, Recent work as a phone carousel with animated thumbnails.
 - December 2026: Day/Night theme switch, a line-reveal reel on `/homepage-2`, a wider work grid.
