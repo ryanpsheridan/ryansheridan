@@ -5,6 +5,7 @@ Last updated: 2026-12-24. A snapshot for any agent picking up work; `git log` ha
 ## Recent changes
 
 - December 2026: Ohio Golf Club search stats and site analytics both refreshed to the same 28 days, Nov 25 to Dec 22.
+- December 2026: "Start a project" on phones scrolls to the next question after a route is picked, and to the thank-you message after sending. Browser-autofilled fields keep the site's colors instead of yellow.
 - December 2026: Shopping Agent case study gained a first-month results section; Simply Sheets added as a draft project and refreshed after the SimplySheet redesign; Unexpected Detail added as an in-progress project.
 - December 2026: "Start a project" reworked: the form first in its own panel, a guided path with fewer questions, Recent work as a phone carousel with animated thumbnails.
 - December 2026: Day/Night theme switch, a line-reveal reel on `/homepage-2`, a wider work grid.

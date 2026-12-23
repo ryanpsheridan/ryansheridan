@@ -723,6 +723,17 @@ textarea.input {
   color: var(--color-placeholder);
 }
 
+/* Browsers paint fields they fill in themselves pale yellow or blue, and lock
+   the background and text colors. An inset shadow covers the paint, so a
+   filled-in field looks like a typed one in both themes. */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text);
+  caret-color: var(--color-text);
+  box-shadow: inset 0 0 0 100px var(--color-bg);
+}
+
 @media (hover: hover) {
   .input:hover {
     border-color: var(--color-text-muted);
