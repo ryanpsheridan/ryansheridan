@@ -405,8 +405,12 @@ const structuredData = [
     </form>
 
     <div class="thank-you" hidden tabindex="-1">
-      <h2>Thanks, got it.</h2>
-      <p class="intro">I'll read through everything and follow up within two business days.</p>
+      <h2>Thanks, your project is in my inbox.</h2>
+      <p class="intro">
+        I'll read it myself and email you within two business days with any
+        questions and a time to talk. After we talk, I'll send a proposal with
+        scope, timeline, and cost.
+      </p>
     </div>
 
     {workPreview.length > 0 && (
@@ -490,6 +494,19 @@ const structuredData = [
     syncArrows();
   }
 
+  // Bring a section to the top of the screen, just under the sticky nav (the
+  // gap is the section's own scroll-margin-top). Lenis runs the scroll when
+  // it's on; it caches the page height, so it has to remeasure first.
+  function scrollToSection(target: HTMLElement, immediate = false) {
+    const lenis = window.__lenis;
+    if (lenis) {
+      lenis.resize();
+      lenis.scrollTo(target, { immediate });
+    } else {
+      target.scrollIntoView({ block: "start" });
+    }
+  }
+
   const emailField = document.getElementById("reply-email") as HTMLInputElement | null;
   const emailError = document.getElementById("email-error");
   function syncEmailError() {
@@ -523,6 +540,16 @@ const structuredData = [
     "Guided questions": document.getElementById("route-guided") as HTMLFieldSetElement | null,
     "Brain dump": document.getElementById("route-dump") as HTMLFieldSetElement | null,
   };
+  // On a phone the next question opens below the fold, so a tap on a route
+  // card scrolls to it. Arrow keys change the choice too, and moving the page
+  // on every press would pull the cards away, so only a tap or click scrolls.
+  // Focus stays put, so the phone's keyboard doesn't jump up.
+  const phone = matchMedia("(max-width: 640px)");
+  let routeTapped = false;
+  const routePicker = document.querySelector(".route-picker");
+  routePicker?.addEventListener("pointerdown", () => (routeTapped = true));
+  routePicker?.addEventListener("keydown", () => (routeTapped = false));
+
   document.querySelectorAll<HTMLInputElement>('input[name="Route"]').forEach((radio) => {
     radio.addEventListener("change", () => {
       for (const [route, panel] of Object.entries(panels)) {
@@ -531,6 +558,9 @@ const structuredData = [
         if (panel) panel.disabled = !active;
       }
       submitWrap?.removeAttribute("hidden");
+
+      const next = panels[radio.value]?.querySelector<HTMLElement>(".form-section");
+      if (next && routeTapped && phone.matches) scrollToSection(next);
     });
   });
 
@@ -594,7 +624,10 @@ const structuredData = [
       if (response.ok) {
         form.hidden = true;
         thankYou?.removeAttribute("hidden");
-        thankYou?.focus();
+        // The form was most of the page's height. Without this the browser
+        // keeps its old position and lands the visitor down in the FAQ.
+        thankYou?.focus({ preventScroll: true });
+        if (thankYou) scrollToSection(thankYou, true);
       } else {
         const body = await response.json().catch(() => null);
         const serverMessage = body?.errors?.map((e: { message: string }) => e.message).join(", ") ?? body?.error;
@@ -787,6 +820,14 @@ const structuredData = [
     border-top: none;
   }
 
+  /* The first question after the route cards follows straight on from the
+     choice, so it gets space but no rule. */
+  .route-panel > legend + .form-section {
+    margin-top: 0;
+    border-top: none;
+    scroll-margin-top: var(--nav-height);
+  }
+
   /* Heading 4 from the design system, at every width. */
   .form-section h2,
   .work-preview h2,
@@ -859,6 +900,7 @@ const structuredData = [
 
   .thank-you {
     padding-top: var(--space-6);
+    scroll-margin-top: var(--nav-height);
     outline: none;
   }
 
