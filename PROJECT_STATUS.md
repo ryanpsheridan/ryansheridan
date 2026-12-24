@@ -1,9 +1,10 @@
 # Project status
 
-Last updated: 2026-12-19. A snapshot for any agent picking up work; `git log` has the detail.
+Last updated: 2026-12-24. A snapshot for any agent picking up work; `git log` has the detail.
 
 ## Recent changes
 
+- December 2026: Ohio Golf Club search stats refreshed through Dec 22 (site analytics still end Nov 28).
 - December 2026: Shopping Agent case study gained a first-month results section; Simply Sheets added as a draft project and refreshed after the SimplySheet redesign; Unexpected Detail added as an in-progress project.
 - December 2026: "Start a project" reworked: the form first in its own panel, a guided path with fewer questions, Recent work as a phone carousel with animated thumbnails.
 - December 2026: Day/Night theme switch, a line-reveal reel on `/homepage-2`, a wider work grid.

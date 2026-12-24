@@ -121,6 +121,22 @@ export const ogcSearchConsole: SearchConsoleDay[] = [
   { date: "2026-12-04", clicks: 19, impressions: 389 },
   { date: "2026-12-05", clicks: 12, impressions: 461 },
   { date: "2026-12-06", clicks: 9, impressions: 559 },
+  { date: "2026-12-07", clicks: 13, impressions: 401 },
+  { date: "2026-12-08", clicks: 20, impressions: 429 },
+  { date: "2026-12-09", clicks: 20, impressions: 547 },
+  { date: "2026-12-10", clicks: 12, impressions: 682 },
+  { date: "2026-12-11", clicks: 16, impressions: 534 },
+  { date: "2026-12-12", clicks: 10, impressions: 499 },
+  { date: "2026-12-13", clicks: 7, impressions: 501 },
+  { date: "2026-12-14", clicks: 12, impressions: 446 },
+  { date: "2026-12-15", clicks: 10, impressions: 397 },
+  { date: "2026-12-16", clicks: 15, impressions: 432 },
+  { date: "2026-12-17", clicks: 14, impressions: 812 },
+  { date: "2026-12-18", clicks: 11, impressions: 514 },
+  { date: "2026-12-19", clicks: 8, impressions: 549 },
+  { date: "2026-12-20", clicks: 10, impressions: 564 },
+  { date: "2026-12-21", clicks: 16, impressions: 583 },
+  { date: "2026-12-22", clicks: 14, impressions: 653 },
 ];
 
 export const ogcMilestones = {
@@ -131,17 +147,17 @@ export const ogcMilestones = {
 /** The 28 days before the first SEO update, the "before" side of every comparison. */
 export const ogcBaseline = { from: "2026-09-25", to: "2026-10-22" };
 
-/** The most recent Search Console export. */
+/** The last 28 days of the most recent Search Console export. */
 export const ogcLatestPeriod = {
-  from: "2026-11-09",
-  to: "2026-12-06",
-  averagePosition: 17.29,
-  /** The club's own name, from the export's Queries.csv. */
+  from: "2026-11-25",
+  to: "2026-12-22",
+  averagePosition: 17.93,
+  /** The club's own name, from the export's Queries.csv (covers the whole export, not just these days). */
   brandQuery: { query: "ohio golf club", position: 1.7 },
 };
 
 /** The export before it, kept so the copy can say which way average position moved. */
-export const ogcPreviousPeriod = { from: "2026-10-31", to: "2026-11-27", averagePosition: 15.79 };
+export const ogcPreviousPeriod = { from: "2026-11-09", to: "2026-12-06", averagePosition: 17.29 };
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const parts = (iso: string) => {
