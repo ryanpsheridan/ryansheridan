@@ -25,20 +25,18 @@ const schema = [
 
     <div class="contact-hero">
       <h1>Let's work together.</h1>
-      <!-- Not everyone here has a project, so the two ways in carry equal weight. -->
-      <div class="ways">
-        <section class="way" aria-labelledby="way-project">
-          <h2 id="way-project">Need a website or a brand?</h2>
-          <p>Answer a few questions and I'll reply within two business days.</p>
+      <section class="way" aria-labelledby="way-project">
+        <h2 id="way-project">Need a website or a brand?</h2>
+        <p>
+          Answer a few questions and I'll reply within two business days. Or
+          you can just email me at <a href={`mailto:${email}`} class="link-underline email" id="email">{email}</a>.
+        </p>
+        <div class="cta-group">
           <Button href="/start-a-project">Start a project</Button>
-        </section>
-        <section class="way" aria-labelledby="way-email">
-          <h2 id="way-email">Just want to say hello?</h2>
-          <p>Email me at <a href={`mailto:${email}`} class="link-underline email" id="email">{email}</a>.</p>
-          <Button id="copy-email" data-email={email}>Copy email address</Button>
-          <span class="visually-hidden" role="status" id="copy-status"></span>
-        </section>
-      </div>
+          <Button id="copy-email" variant="secondary" data-email={email}>Copy email address</Button>
+        </div>
+        <span class="visually-hidden" role="status" id="copy-status"></span>
+      </section>
     </div>
   </main>
   <Footer />
@@ -63,7 +61,7 @@ const schema = [
     margin-bottom: var(--space-4);
   }
 
-  /* The headline holds the left side and the two ways in stack on the right. */
+  /* The headline holds the left side and the ways to get in touch sit on the right. */
   .contact-hero {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -71,10 +69,10 @@ const schema = [
     align-items: start;
   }
 
-  .way + .way {
-    margin-top: var(--space-6);
-    padding-top: var(--space-6);
-    border-top: var(--border-width) solid var(--color-border);
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
   }
 
   .way h2 {
