@@ -10,8 +10,8 @@ type Props = {
   variant?: "primary" | "secondary";
   size?: "sm" | "md" | "lg";
   href?: string;
-  /** Adds a trailing arrow: "right" for moving forward, "external" for leaving the site. */
-  arrow?: "right" | "external";
+  /** Opens a new tab, with a trailing ↗ that says so. Other buttons carry no arrow: the label does the work. */
+  arrow?: "external";
   type?: "button" | "submit" | "reset";
   class?: string;
 } & Omit<HTMLAttributes<"button">, "type"> &
@@ -40,12 +40,11 @@ const external = arrow === "external";
     {...rest}
   >
     <slot />
-    {arrow && <span class="arrow" aria-hidden="true">{external ? "↗" : "→"}</span>}
+    {external && <span class="arrow" aria-hidden="true">↗</span>}
     {external && <span class="visually-hidden">(opens in a new tab)</span>}
   </a>
 ) : (
   <button type={type} class:list={classes} {...rest}>
     <slot />
-    {arrow && <span class="arrow" aria-hidden="true">{external ? "↗" : "→"}</span>}
   </button>
 )}

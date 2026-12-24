@@ -654,13 +654,19 @@ const allProjects: Project[] = [
       {
         type: "text",
         heading: "The project",
-        body: `<p>Sharon Skye offers companion care and help at home for seniors in the south Denver area. She works on her own, so families get the same person every visit. I designed and built her website, which launched in December 2026.</p><p>The person reading it is usually a son or daughter, often on a phone. They want to know who will be with their parent, what she can help with, and what it costs. The site has one job: help them feel comfortable enough to get in touch.</p>`,
+        body: `<p>Sharon Skye offers companion care and help at home for seniors in the south Denver area. She works on her own, so families get the same person every visit. I designed and built her website, which launched in December 2026.</p><p>The person reading it is usually a son or daughter, often on a phone. They want to know who will be with their parent, what she can help with, and what it costs. The site has one job: help them feel comfortable enough to get in touch.</p><p>Each slide shows the top of a page. Select one to see the full page.</p>`,
       },
       {
-        type: "imageGrid",
-        framed: true,
+        type: "carousel",
+        perView: 1,
+        ratio: "16 / 10",
+        cropTop: true,
         images: [
-          { src: "/project-skye-home.webp", alt: "The Skye Senior Care homepage, with the headline Present with your loved one, a short introduction, a Contact me button and a photo of a sunny room with a small table and two chairs" },
+          { src: "/project-skye-home.webp", alt: "Full Skye Senior Care homepage, with the headline Present with your loved one, her open days, what a visit looks like, what she helps with, her story, how care starts, the cost, and common questions", caption: "Home" },
+          { src: "/project-skye-services.webp", alt: "Full services page, headed What can you help with at home?", caption: "Services" },
+          { src: "/project-skye-how.webp", alt: "Full how it works page, headed How does care get started?", caption: "How it works" },
+          { src: "/project-skye-rates.webp", alt: "Full rates page, headed How much does home care cost?", caption: "Rates" },
+          { src: "/project-skye-about.webp", alt: "Full about page, headed Who will be with my parent?", caption: "About me" },
         ],
       },
       {
