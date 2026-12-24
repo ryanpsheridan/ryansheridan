@@ -12,19 +12,19 @@ const pageTitle = "Start a Project | Ryan Sheridan, Austin Web & Brand Designer"
 const pageDescription =
   "Need a new website, a redesign, or a logo? Tell me about your business and goals. Web design, development, and branding from Austin, TX, with technical SEO built in.";
 
-// A small taste of the work for someone arriving from the business card:
-// three sites and a brand, each with its animated thumbnail. Unexpected
-// Detail (off the homepage and /work until the podcast launches) and Simply
-// Sheets are drafts but shown here on purpose, so this list
-// looks drafts up too. Four cards sit two by two on wider screens.
+// A small taste of the work for someone arriving from the business card,
+// shown above the form. Each card is a still cropped 4:5 for a phone (the
+// desktop thumbnails were too small to read there); `alt` says what it shows.
+// Skye Senior Care and Simply Sheets are drafts, so off the homepage and /work,
+// but shown here on purpose: this list looks drafts up too.
 const workPreview = [
-  { slug: "ohio-golf-club", kind: "Website" },
-  { slug: "rhow-coffee", kind: "Brand identity" },
-  { slug: "unexpected-detail", kind: "Brand and website, in progress" },
-  { slug: "simply-sheets", kind: "Website and design system" },
+  { slug: "ohio-golf-club", kind: "Website", image: "/card-ohio-golf-club.webp" },
+  { slug: "skye-senior-care", kind: "Website", image: "/card-skye-senior-care.webp" },
+  { slug: "rhow-coffee", kind: "Brand identity", image: "/card-rhow-coffee.webp" },
+  { slug: "simply-sheets", kind: "Website and design system", image: "/card-simply-sheets.webp" },
 ].flatMap((item) => {
   const project = projectsWithDrafts.find((p) => p.slug === item.slug);
-  return project ? [{ ...item, title: project.title, image: project.thumbnail }] : [];
+  return project ? [{ ...item, title: project.title }] : [];
 });
 
 const faqs = [
@@ -107,19 +107,50 @@ const structuredData = [
         Let's talk about your project.
       </h1>
       <p class="intro">
-        Tell me what you're working on. Websites are my main focus, but I also
-        take on branding and marketing design.
+        I'm Ryan, an independent designer near Austin. I design and build
+        websites for small businesses, and take on branding and marketing
+        design too.
       </p>
-      {workPreview.length > 0 && (
-        <a class="see-work" href="#recent-work">
-          See recent work
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
-            <path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" />
-          </svg>
-        </a>
-      )}
+      <a class="start-button btn btn-primary" href="#start">
+        Start a project
+      </a>
     </header>
 
+    {workPreview.length > 0 && (
+      <section class="work-preview" aria-labelledby="work-heading">
+        <div class="work-head">
+          <h2 id="work-heading">Selected work</h2>
+          <div class="work-arrows">
+            <button type="button" class="icon-btn" data-work-prev aria-label="Previous project" aria-controls="work-list" disabled>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                <path d="M13.5 8H2.5M7 3.5 2.5 8 7 12.5" />
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" data-work-next aria-label="Next project" aria-controls="work-list">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <ul id="work-list">
+          {workPreview.map((item) => (
+            <li>
+              <a href={`/work/${item.slug}`}>
+                <img src={item.image} alt="" width="720" height="900" decoding="async" />
+                <h3 class="work-name">{item.title}</h3>
+                <span class="work-kind">{item.kind}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p class="form-lead" id="start">
+      No need to have everything figured out. Send me what you have, and I'll
+      be in touch within two business days.
+    </p>
 
     <form
       id="questions-form"
@@ -184,9 +215,8 @@ const structuredData = [
           <div class="field">
             <label class="field-label" for="brain-dump">What are you working on? <span class="required-marker">*</span></label>
             <p class="field-note">
-              Paste in a brief, use your phone's dictation, or just tell me
-              what you're thinking. Include whatever details you have. No need
-              to have everything figured out.
+              What your business does, what you need, and any deadline are a
+              good start.
             </p>
             <textarea class="input" id="brain-dump" name="Brain dump" rows="8" required></textarea>
           </div>
@@ -198,7 +228,7 @@ const structuredData = [
 
         <section class="form-section" aria-labelledby="step-business">
           <h2 id="step-business">Your business</h2>
-          <p class="field-note section-note">Every question from here on is optional.</p>
+          <p class="field-note section-note">Everything is optional except your name and email.</p>
 
           <div class="field">
             <label class="field-label" for="business-description">What do you do, and who is it for?</label>
@@ -272,19 +302,19 @@ const structuredData = [
           <h2 id="step-look">Look &amp; feel</h2>
 
           <fieldset class="field">
-            <legend class="field-label">Where is your branding at? (logo, colors, fonts)</legend>
+            <legend class="field-label">Do you have a logo, colors, and fonts?</legend>
             <div class="choice-group">
               <label class="choice">
                 <input type="radio" name="Branding" value="Have it, ready to use" />
-                I have it and I'm happy with it
+                Yes, and I'm happy with them
               </label>
               <label class="choice">
                 <input type="radio" name="Branding" value="Have some, could use a refresh" />
-                I have some, but it could use a refresh
+                Some, but they could use a refresh
               </label>
               <label class="choice">
                 <input type="radio" name="Branding" value="Starting from scratch" />
-                Starting from scratch, I'd like help with it
+                No, I'm starting from scratch
               </label>
             </div>
           </fieldset>
@@ -292,9 +322,8 @@ const structuredData = [
           <div class="field">
             <label class="field-label" for="reference-sites">Examples you like the look of</label>
             <p class="field-note">
-              One of the most useful things you can share. A couple of links to
-              websites, logos, or brands you like, even just for a color or
-              layout, tells me more than a description alone.
+              Paste a couple of links to websites, logos, or brands. Even
+              liking one just for its colors or layout helps me.
             </p>
             <textarea class="input"
               id="reference-sites"
@@ -332,7 +361,7 @@ const structuredData = [
 
           <fieldset class="field">
             <legend class="field-label">Rough budget</legend>
-            <p class="field-note">Helps me suggest the right scope. No wrong answers.</p>
+            <p class="field-note">This helps me suggest the right scope.</p>
             <div class="choice-group cols-2">
               <label class="choice">
                 <input type="radio" name="Budget" value="Under $1k" />
@@ -363,7 +392,6 @@ const structuredData = [
 
           <div class="field">
             <label class="field-label" for="anything-else">Anything else you'd like me to know?</label>
-            <p class="field-note">Anything you haven't covered above is welcome.</p>
             <textarea class="input" id="anything-else" name="Anything else" rows="5"></textarea>
           </div>
         </section>
@@ -398,47 +426,20 @@ const structuredData = [
         </section>
 
         <button type="submit" class="submit-button btn btn-primary btn-lg">
-          Send it over <span class="arrow" aria-hidden="true">&rarr;</span>
+          Send it over
         </button>
         <p class="submit-status" role="status" aria-live="polite"></p>
       </div>
     </form>
 
     <div class="thank-you" hidden tabindex="-1">
-      <h2>Thanks, got it.</h2>
-      <p class="intro">I'll read through everything and follow up within two business days.</p>
+      <h2>Thanks, your project is in my inbox.</h2>
+      <p class="intro">
+        I'll read it myself and email you within two business days with any
+        questions and a time to talk. After we talk, I'll send a proposal with
+        scope, timeline, and cost.
+      </p>
     </div>
-
-    {workPreview.length > 0 && (
-      <section class="work-preview" id="recent-work" aria-labelledby="work-heading">
-        <div class="work-head">
-          <h2 id="work-heading">Recent work</h2>
-          <div class="work-arrows">
-            <button type="button" class="icon-btn" data-work-prev aria-label="Previous project" aria-controls="work-list" disabled>
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
-                <path d="M13.5 8H2.5M7 3.5 2.5 8 7 12.5" />
-              </svg>
-            </button>
-            <button type="button" class="icon-btn" data-work-next aria-label="Next project" aria-controls="work-list">
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
-                <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
-              </svg>
-            </button>
-          </div>
-        </div>
-        <ul id="work-list">
-          {workPreview.map((item) => (
-            <li>
-              <a href={`/work/${item.slug}`}>
-                <img src={item.image} alt="" width="1600" height="1000" loading="lazy" decoding="async" />
-                <h3 class="work-name">{item.title}</h3>
-                <span class="work-kind">{item.kind}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
 
     <section class="faq" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Common questions</h2>
@@ -457,7 +458,12 @@ const structuredData = [
   // Links printed on the business card carry ?ref=card. Tag the inquiry so
   // it's clear where the lead came from.
   const params = new URLSearchParams(location.search);
-  const ref = (params.get("ref") || params.get("utm_source") || "").trim().slice(0, 60);
+  // Kept for the visit, so it survives a detour through a case study.
+  let ref = (params.get("ref") || params.get("utm_source") || "").trim().slice(0, 60);
+  try {
+    if (ref) sessionStorage.setItem("ref", ref);
+    else ref = sessionStorage.getItem("ref") || "";
+  } catch {}
   if (ref && form) {
     const source = document.createElement("input");
     source.type = "hidden";
@@ -466,7 +472,7 @@ const structuredData = [
     form.prepend(source);
   }
 
-  // Recent work arrows (phones only, where the list is a carousel): step one
+  // Selected work arrows (phones only, where the list is a carousel): step one
   // card at a time, and go quiet at either end.
   const workList = document.getElementById("work-list");
   const workPrev = document.querySelector<HTMLButtonElement>("[data-work-prev]");
@@ -490,6 +496,19 @@ const structuredData = [
     syncArrows();
   }
 
+  // Bring a section to the top of the screen, just under the sticky nav (the
+  // gap is the section's own scroll-margin-top). Lenis runs the scroll when
+  // it's on; it caches the page height, so it has to remeasure first.
+  function scrollToSection(target: HTMLElement, immediate = false) {
+    const lenis = window.__lenis;
+    if (lenis) {
+      lenis.resize();
+      lenis.scrollTo(target, { immediate });
+    } else {
+      target.scrollIntoView({ block: "start" });
+    }
+  }
+
   const emailField = document.getElementById("reply-email") as HTMLInputElement | null;
   const emailError = document.getElementById("email-error");
   function syncEmailError() {
@@ -509,11 +528,11 @@ const structuredData = [
   const typeError = document.getElementById("type-error");
   function syncTypeValidity() {
     const picked = typeBoxes.some((b) => b.checked);
-    typeBoxes[0]?.setCustomValidity(picked ? "" : "Pick at least one, or Not sure yet.");
+    typeBoxes[0]?.setCustomValidity(picked ? "" : "Pick at least one. Not sure yet is fine too.");
     if (picked && typeError) typeError.textContent = "";
   }
   typeBoxes[0]?.addEventListener("invalid", () => {
-    if (typeError) typeError.textContent = "Pick at least one, or Not sure yet.";
+    if (typeError) typeError.textContent = "Pick at least one. Not sure yet is fine too.";
   });
 
   // Inactive route panels stay disabled so their fields never reach Formspree
@@ -523,6 +542,16 @@ const structuredData = [
     "Guided questions": document.getElementById("route-guided") as HTMLFieldSetElement | null,
     "Brain dump": document.getElementById("route-dump") as HTMLFieldSetElement | null,
   };
+  // On a phone the next question opens below the fold, so a tap on a route
+  // card scrolls to it. Arrow keys change the choice too, and moving the page
+  // on every press would pull the cards away, so only a tap or click scrolls.
+  // Focus stays put, so the phone's keyboard doesn't jump up.
+  const phone = matchMedia("(max-width: 640px)");
+  let routeTapped = false;
+  const routePicker = document.querySelector(".route-picker");
+  routePicker?.addEventListener("pointerdown", () => (routeTapped = true));
+  routePicker?.addEventListener("keydown", () => (routeTapped = false));
+
   document.querySelectorAll<HTMLInputElement>('input[name="Route"]').forEach((radio) => {
     radio.addEventListener("change", () => {
       for (const [route, panel] of Object.entries(panels)) {
@@ -531,6 +560,9 @@ const structuredData = [
         if (panel) panel.disabled = !active;
       }
       submitWrap?.removeAttribute("hidden");
+
+      const next = panels[radio.value]?.querySelector<HTMLElement>(".form-section");
+      if (next && routeTapped && phone.matches) scrollToSection(next);
     });
   });
 
@@ -593,8 +625,12 @@ const structuredData = [
 
       if (response.ok) {
         form.hidden = true;
+        document.querySelector(".form-lead")?.setAttribute("hidden", "");
         thankYou?.removeAttribute("hidden");
-        thankYou?.focus();
+        // The form was most of the page's height. Without this the browser
+        // keeps its old position and lands the visitor down in the FAQ.
+        thankYou?.focus({ preventScroll: true });
+        if (thankYou) scrollToSection(thankYou, true);
       } else {
         const body = await response.json().catch(() => null);
         const serverMessage = body?.errors?.map((e: { message: string }) => e.message).join(", ") ?? body?.error;
@@ -616,6 +652,7 @@ const structuredData = [
   .page-crumbs,
   .questions-hero,
   .work-preview,
+  .form-lead,
   .questions-form,
   .thank-you,
   .faq {
@@ -626,9 +663,9 @@ const structuredData = [
   /* Headings on this page, one style per level, all from the design system:
      H1   the page title (Heading 1), with the overline inside it so the
           page's one H1 names the service as well as the invitation.
-     H2   every section: the form's steps, Recent work, Common questions
+     H2   every section: the form's steps, Selected work, Common questions
           (Heading 4).
-     H3   project names under Recent work and the FAQ's questions (Type L,
+     H3   project names under Selected work and the FAQ's questions (Type L,
           regular). The form's questions are labels, not headings, but take
           the same size so they read at the same level.
      The thank-you line is the one exception: it stands in for the whole
@@ -655,32 +692,19 @@ const structuredData = [
     margin-bottom: var(--space-6);
   }
 
-  /* A quiet link down to Recent work, for anyone who wants to look before
-     they start. The form stays the first thing on the page. */
-  .see-work {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
+  /* Straight to the form, for anyone who doesn't need to see the work. */
+  .start-button {
     margin-top: var(--space-4);
-    font-size: var(--text-s);
-    font-weight: var(--weight-medium);
-    color: var(--color-text);
-    text-underline-offset: 3px;
   }
 
-  .see-work:focus-visible {
-    outline: var(--focus-width) solid var(--color-text);
-    outline-offset: 4px;
-    border-radius: var(--radius-xs);
-  }
-
-  /* Recent work: three animated thumbnails after the form, before the FAQ.
-     The link in the intro lands here. */
-  .work-preview {
-    margin-top: var(--space-8);
-    padding-top: var(--space-7);
-    border-top: var(--border-width) solid var(--color-border);
-    scroll-margin-top: var(--space-6);
+  /* Reassurance on the way into the form. The button in the intro lands here. */
+  .form-lead {
+    margin-top: var(--space-7);
+    margin-bottom: var(--space-4);
+    font-size: var(--text-m);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-muted);
+    scroll-margin-top: calc(var(--nav-height) + var(--space-4));
   }
 
   /* The form sits in its own panel, so it reads as one thing to fill in.
@@ -726,8 +750,8 @@ const structuredData = [
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5) var(--space-4);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
   }
 
   .work-preview a {
@@ -740,9 +764,10 @@ const structuredData = [
   .work-preview img {
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: var(--radius-xs);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
     background: var(--color-surface);
     margin-bottom: var(--space-2);
   }
@@ -785,6 +810,14 @@ const structuredData = [
     margin-top: 0;
     padding-top: 0;
     border-top: none;
+  }
+
+  /* The first question after the route cards follows straight on from the
+     choice, so it gets space but no rule. */
+  .route-panel > legend + .form-section {
+    margin-top: 0;
+    border-top: none;
+    scroll-margin-top: var(--nav-height);
   }
 
   /* Heading 4 from the design system, at every width. */
@@ -859,6 +892,7 @@ const structuredData = [
 
   .thank-you {
     padding-top: var(--space-6);
+    scroll-margin-top: var(--nav-height);
     outline: none;
   }
 
@@ -881,8 +915,25 @@ const structuredData = [
   }
 
   @media (max-width: 640px) {
+    /* The menu covers Home and Contact; the space goes to the work. */
+    .questions-page :global(.page-crumbs) {
+      display: none;
+    }
+
+    .questions-page {
+      padding-top: var(--space-6);
+    }
+
+    .questions-hero {
+      margin-bottom: var(--space-5);
+    }
+
     .work-arrows {
       display: flex;
+    }
+
+    .form-lead {
+      margin-top: var(--space-6);
     }
 
     .questions-form {
@@ -899,7 +950,7 @@ const structuredData = [
     .work-preview ul {
       grid-template-columns: none;
       grid-auto-flow: column;
-      grid-auto-columns: 80%;
+      grid-auto-columns: 58%;
       gap: var(--space-3);
       overflow-x: auto;
       overscroll-behavior-x: contain;

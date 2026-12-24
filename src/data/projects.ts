@@ -635,6 +635,65 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: "skye-senior-care",
+    // Like Simply Sheets, the page builds at /work/skye-senior-care and is
+    // linked from /start-a-project, but stays off the homepage and /work.
+    draft: true,
+    title: "Skye Senior Care",
+    year: 2026,
+    description: "Designing and building the website for Skye Senior Care, a one-person companion care business in the south Denver area.",
+    thumbnail: "/project-skye-featured.webp",
+    ogImage: "/project-skye-featured.jpg",
+    showOnHomepage: false,
+    tags: ["Web Design", "Design System"],
+    tools: ["Claude Code", "Astro", "GitHub", "Vercel"],
+    client: "Skye Senior Care",
+    clientUrl: "https://skyeseniorcare.com/",
+    links: [{ label: "Live site", href: "https://skyeseniorcare.com/" }],
+    content: [
+      {
+        type: "text",
+        heading: "The project",
+        body: `<p>Sharon Skye offers companion care and help at home for seniors in the south Denver area. She works on her own, so families get the same person every visit. I designed and built her website, which launched in December 2026.</p><p>The person reading it is usually a son or daughter, often on a phone. They want to know who will be with their parent, what she can help with, and what it costs. The site has one job: help them feel comfortable enough to get in touch.</p><p>Each slide shows the top of a page. Select one to see the full page.</p>`,
+      },
+      {
+        type: "carousel",
+        perView: 1,
+        ratio: "16 / 10",
+        cropTop: true,
+        images: [
+          { src: "/project-skye-home.webp", alt: "Full Skye Senior Care homepage, with the headline Present with your loved one, her open days, what a visit looks like, what she helps with, her story, how care starts, the cost, and common questions", caption: "Home" },
+          { src: "/project-skye-services.webp", alt: "Full services page, headed What can you help with at home?", caption: "Services" },
+          { src: "/project-skye-how.webp", alt: "Full how it works page, headed How does care get started?", caption: "How it works" },
+          { src: "/project-skye-rates.webp", alt: "Full rates page, headed How much does home care cost?", caption: "Rates" },
+          { src: "/project-skye-about.webp", alt: "Full about page, headed Who will be with my parent?", caption: "About me" },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Answers first",
+        body: `<p>Most pages open with a question a family would ask, and the first sentence answers it. The rate is on the site, along with the days she has open and what she does and doesn't do. It's all written in her voice, as "I".</p>`,
+      },
+      {
+        type: "imageGrid",
+        fourUp: true,
+        framed: true,
+        zoom: false,
+        images: [
+          { src: "/project-skye-mobile-home.webp", alt: "The homepage on a phone, with the headline Present with your loved one", caption: "Home" },
+          { src: "/project-skye-mobile-services.webp", alt: "The services page on a phone, headed What can you help with at home?", caption: "Services" },
+          { src: "/project-skye-mobile-how.webp", alt: "The how it works page on a phone, headed How does care get started?", caption: "How it works" },
+          { src: "/project-skye-mobile-rates.webp", alt: "The rates page on a phone, headed How much does home care cost?, with a table of costs per visit", caption: "Rates" },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Warm and easy to read",
+        body: `<p>Many of the readers are older, so body text runs larger than usual. It's set in Atkinson Hyperlegible, a typeface the Braille Institute designed for people with low vision. Deep berry on a warm off-white keeps the site friendly without looking clinical, and photos of sunny, lived-in rooms do the rest.</p>`,
+      },
+    ],
+  },
+  {
     slug: "simply-sheets",
     // Like Unexpected Detail, the page builds at
     // /work/simply-sheets and is linked from /start-a-project, but stays off

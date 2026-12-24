@@ -25,20 +25,18 @@ const schema = [
 
     <div class="contact-hero">
       <h1>Let's work together.</h1>
-      <p class="intro">
-        Have a project in mind? The fastest way to reach me is email. Send
-        over a few details and I'll get back to you. Need a website or a logo?
-        Start a project and tell me what you need.
-      </p>
-      <div class="cta-group">
-        <Button href={`mailto:${email}`} size="lg">
-          Email me <span class="arrow" aria-hidden="true">&nearr;</span>
-        </Button>
-        <a href="/start-a-project" class="questionnaire-link link-quiet">
-          Start a project <span class="arrow" aria-hidden="true">&rarr;</span>
-        </a>
-      </div>
-      <p class="email-plain">{email}</p>
+      <section class="way" aria-labelledby="way-project">
+        <h2 id="way-project">Need a website or a brand?</h2>
+        <p>
+          Answer a few questions and I'll reply within two business days. Or
+          you can just email me at <a href={`mailto:${email}`} class="link-underline email" id="email">{email}</a>.
+        </p>
+        <div class="cta-group">
+          <Button href="/start-a-project">Start a project</Button>
+          <Button id="copy-email" variant="secondary" data-email={email}>Copy email address</Button>
+        </div>
+        <span class="visually-hidden" role="status" id="copy-status"></span>
+      </section>
     </div>
   </main>
   <Footer />
@@ -63,37 +61,73 @@ const schema = [
     margin-bottom: var(--space-4);
   }
 
-  .intro {
-    font-size: var(--text-m);
-    line-height: var(--leading-relaxed);
-    color: var(--color-text-muted);
-    max-width: 480px;
-    margin-bottom: var(--space-5);
+  /* The headline holds the left side and the ways to get in touch sit on the right. */
+  .contact-hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+    align-items: start;
   }
 
   .cta-group {
     display: flex;
-    align-items: center;
-    gap: var(--space-5);
     flex-wrap: wrap;
+    gap: var(--space-3);
   }
 
-  .questionnaire-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--text-s);
-    font-weight: var(--weight-medium);
+  .way h2 {
+    font-size: var(--text-h4);
+    font-weight: var(--weight-light);
     letter-spacing: var(--tracking-snug);
+    line-height: var(--leading-snug);
+    margin-bottom: var(--space-3);
   }
 
-  .questionnaire-link .arrow {
-    font-size: var(--text-xs);
-  }
-
-  .email-plain {
-    font-size: var(--text-s);
+  .way p {
+    font-size: var(--text-m);
+    line-height: var(--leading-relaxed);
     color: var(--color-text-muted);
-    margin-top: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  /* Holds its width while the label reads "Copied". */
+  .way :global(#copy-email) {
+    min-width: 184px;
+  }
+
+  .email {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 768px) {
+    .contact-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
   }
 </style>
+
+<script>
+  const button = document.getElementById("copy-email");
+  const address = document.getElementById("email");
+  const status = document.getElementById("copy-status");
+  const label = button?.textContent?.trim() ?? "";
+  let timer: ReturnType<typeof setTimeout>;
+
+  button?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.email ?? "");
+      button.textContent = "Copied";
+      if (status) status.textContent = "Email address copied";
+    } catch {
+      // No clipboard access: select the address so it can be copied by hand.
+      if (address) getSelection()?.selectAllChildren(address);
+      if (status) status.textContent = "Couldn't copy. The address is selected.";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      button.textContent = label;
+      if (status) status.textContent = "";
+    }, 2500);
+  });
+</script>

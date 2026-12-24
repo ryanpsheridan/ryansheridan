@@ -45,14 +45,12 @@ import Button from "../../../components/ui/Button.astro";
     </Example>
 
     <Example
-      title="With an arrow"
-      description="Add an arrow when the button takes you somewhere. External links open a new tab and say so to screen readers."
-      code={`<Button href="/start-a-project" arrow="right">Start a project</Button>
-<Button href="https://www.linkedin.com/in/ryansheridandesign/" variant="secondary" arrow="external">
+      title="Opens a new tab"
+      description="The only arrow a button carries. It shows that the link leaves the site, and screen readers hear that it opens a new tab. Every other button relies on its label."
+      code={`<Button href="https://www.linkedin.com/in/ryansheridandesign/" variant="secondary" arrow="external">
   LinkedIn
 </Button>`}
     >
-      <Button href="#examples" arrow="right">Start a project</Button>
       <Button href="https://www.linkedin.com/in/ryansheridandesign/" variant="secondary" arrow="external">LinkedIn</Button>
     </Example>
 
@@ -84,7 +82,7 @@ import Button from "../../../components/ui/Button.astro";
         { name: "variant", type: '"primary" | "secondary"', default: '"primary"', description: "Filled or outlined." },
         { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "40, 48, or 56px tall." },
         { name: "href", type: "string", description: "Renders an <code>&lt;a&gt;</code>. Without it, a <code>&lt;button&gt;</code>." },
-        { name: "arrow", type: '"right" | "external"', description: "Trailing arrow. <code>external</code> also opens a new tab and announces it." },
+        { name: "arrow", type: '"external"', description: "Opens a new tab, adds a trailing arrow and announces it." },
         { name: "type", type: '"button" | "submit" | "reset"', default: '"button"', description: "For <code>&lt;button&gt;</code> only. Defaults to button so it never submits a form by accident." },
       ]}
     />
