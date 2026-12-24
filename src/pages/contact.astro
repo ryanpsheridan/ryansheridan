@@ -25,7 +25,7 @@ const schema = [
 
     <div class="contact-hero">
       <h1>Let's work together.</h1>
-      <!-- Clients and employers both land here, so the two ways in carry equal weight. -->
+      <!-- Not everyone here has a project, so the two ways in carry equal weight. -->
       <div class="ways">
         <section class="way" aria-labelledby="way-project">
           <h2 id="way-project">Need a website or a brand?</h2>
@@ -33,7 +33,7 @@ const schema = [
           <Button href="/start-a-project">Start a project</Button>
         </section>
         <section class="way" aria-labelledby="way-email">
-          <h2 id="way-email">Hiring, or just want to say hello?</h2>
+          <h2 id="way-email">Just want to say hello?</h2>
           <p>Email me at <a href={`mailto:${email}`} class="link-underline email" id="email">{email}</a>.</p>
           <Button id="copy-email" data-email={email}>Copy email address</Button>
           <span class="visually-hidden" role="status" id="copy-status"></span>
@@ -63,19 +63,17 @@ const schema = [
     margin-bottom: var(--space-4);
   }
 
-  .ways {
+  /* The headline holds the left side and the two ways in stack on the right. */
+  .contact-hero {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6);
-    max-width: 880px;
-    margin-top: var(--space-6);
+    gap: var(--space-8);
+    align-items: start;
   }
 
-  .way {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-top: var(--space-5);
+  .way + .way {
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
     border-top: var(--border-width) solid var(--color-border);
   }
 
@@ -94,11 +92,6 @@ const schema = [
     margin-bottom: var(--space-4);
   }
 
-  /* Both buttons sit on one line, however the copy above them wraps. */
-  .way :global(.btn) {
-    margin-top: auto;
-  }
-
   /* Holds its width while the label reads "Copied". */
   .way :global(#copy-email) {
     min-width: 184px;
@@ -109,8 +102,9 @@ const schema = [
   }
 
   @media (max-width: 768px) {
-    .ways {
-      grid-template-columns: 1fr;
+    .contact-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
     }
   }
 </style>
