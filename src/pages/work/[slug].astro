@@ -554,6 +554,11 @@ const schema = [
           }
         </div>
 
+        <section class="project-cta" aria-labelledby="cta-heading">
+          <h2 id="cta-heading">Have a project in mind?</h2>
+          <a href="/start-a-project" class="btn btn-primary">Start a project <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </section>
+
         <div class="back-link-wrapper">
           <a href="/work" class="back-link link-quiet"><span aria-hidden="true">&larr;</span> All work</a>
         </div>
@@ -1967,6 +1972,13 @@ const schema = [
     margin-top: var(--space-3);
     font-size: var(--text-xs);
     color: var(--color-text-muted);
+  }
+
+  .project-cta {
+    max-width: var(--content-width);
+    padding-top: var(--space-6);
+    margin-bottom: var(--space-6);
+    border-top: var(--border-width) solid var(--color-border);
   }
 
   .back-link-wrapper {
